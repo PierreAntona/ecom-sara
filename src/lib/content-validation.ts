@@ -1,0 +1,44 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import type { Content } from "./content";
+
+/**
+ * Vérifie la cohérence du contenu (lancé par `pnpm test`, donc en CI) :
+ * ce que l'admin ne peut pas garantir seule (images présentes, liens entre
+ * contenus, déclinaisons en double…). Renvoie la liste des problèmes.
+ */
+export function validateContent(c: Content): string[] {
+  const errors: string[] = [];
+  const dup = (list: string[]) => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
+  const reserved = ["products", "categories", "collections", "panier", "commande", "api", "keystatic"];
+  const publicFile = (src: string) => existsSync(path.join(process.cwd(), "public", decodeURI(src)));
+
+  for (const p of c.pages) if (reserved.includes(p.slug)) errors.push(`Page « ${p.title} » : l'adresse /${p.slug} est réservée`);
+
+  const categories = new Set(c.categories.map((x) => x.slug));
+  const collections = new Set(c.collections.map((x) => x.slug));
+  for (const p of c.products) {
+    const where = `Produit « ${p.slug} »`;
+    if (!p.images.length) errors.push(`${where} : aucune image`);
+    for (const img of p.images) if (!publicFile(img.src)) errors.push(`${where} : image introuvable ${img.src}`);
+    if (!p.variants.length) errors.push(`${where} : aucun prix`);
+    for (const id of dup(p.variants.map((v) => v.id))) errors.push(`${where} : deux choix portent le même libellé (« ${id} »)`);
+    if (p.variants.length > 1 && p.variants.some((v) => !v.label)) errors.push(`${where} : chaque choix doit avoir un libellé`);
+    for (const v of p.variants) {
+      if (!(v.price > 0)) errors.push(`${where} / ${v.label || "choix unique"} : prix invalide`);
+      if (Math.round(v.price * 100) !== Math.round(v.price * 1000) / 10) errors.push(`${where} / ${v.label} : plus de 2 décimales`);
+    }
+    if (!categories.has(p.category)) errors.push(`${where} : catégorie inconnue « ${p.category} »`);
+    for (const col of p.collections) if (!collections.has(col)) errors.push(`${where} : collection inconnue « ${col} »`);
+  }
+
+  for (const page of [c.home, ...c.pages])
+    for (const s of page.sections) {
+      const imgs = s.type === "hero" || s.type === "textImage" ? [s.image] : s.type === "offers" ? s.items.map((i) => i.image) : [];
+      for (const img of imgs) if (!img.src || !publicFile(img.src)) errors.push(`Page « ${page.slug || "accueil"} » : image introuvable ${img.src}`);
+    }
+
+  if (!c.settings.shippingRates.length) errors.push("Réglages : au moins un tarif de livraison");
+  if (c.settings.shippingRates.length > 5) errors.push("Réglages : 5 tarifs de livraison maximum (limite Stripe)");
+  return errors;
+}

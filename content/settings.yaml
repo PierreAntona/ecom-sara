@@ -1,0 +1,43 @@
+name: Sa.Ra Atelier
+announcement: Bienvenue à l'atelier ! Chaque pièce est cousue main.
+description: >-
+  Sacs, pochettes, trousses et chouchous cousus main par Sa.Ra Atelier : des pièces pratiques et
+  colorées, fabriquées en petites séries.
+contactEmail: contact@exemple.fr
+socials: []
+mainNav:
+  - label: La boutique
+    href: /products
+  - label: L'atelier
+    href: /a-propos
+footerNav:
+  - label: La boutique
+    href: /products
+  - label: L'atelier
+    href: /a-propos
+  - label: Conditions générales de vente
+    href: /conditions-generales-de-vente
+  - label: Mentions légales
+    href: /mentions-legales
+orderEmail:
+  intro: >-
+    Ta commande est bien arrivée à l'atelier, merci pour ta confiance ! Chaque pièce est préparée
+    avec soin avant de partir vers toi.
+
+
+    J'espère qu'elle t'accompagnera longtemps.
+  nextSteps: >-
+    Je prépare ta commande dans les prochains jours. Dès qu'elle part, je t'envoie le message avec
+    le suivi du colis.
+  signOff: À très vite,
+  signature: Sa.Ra Atelier
+shippingRates:
+  - label: Lettre suivie
+    price: 4.5
+    minDays: 3
+    maxDays: 5
+  - label: Colissimo
+    price: 7.9
+    freeAbove: 60
+    minDays: 2
+    maxDays: 4

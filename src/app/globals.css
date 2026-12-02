@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  html {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    /* Hauteur du header collant, mesurée en direct (HeaderHeight) ; valeur de repli ici */
+    --header-height: 5rem;
+    /* Les ancres (#article-3…) s'arrêtent juste sous le header, avec un peu d'air */
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* Panier ouvert : on bloque le défilement de la page derrière */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Désactive les animations pour qui le demande (vestibulaire, migraines…) */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Texte Markdown */
+@utility prose-site {
+  line-height: 1.7;
+  max-width: 68ch;
+  & > * + * {
+    margin-top: 1em;
+  }
+  & h2 {
+    font-size: 1.75rem;
+    margin-top: 2em;
+  }
+  & h3 {
+    font-size: 1.3rem;
+    margin-top: 1.5em;
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  & li + li {
+    margin-top: 0.35em;
+  }
+  & strong {
+    font-weight: 600;
+  }
+}
+
+/*
+ * Apparition douce au défilement, en CSS pur (scroll-driven animations).
+ * Amélioration progressive : sans support navigateur ou si l'utilisateur
+ * demande moins d'animations, le contenu est simplement affiché.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/*
+ * Cadre « signature » des images et des contours décoratifs (fil conducteur
+ * visuel). Forme et style de trait définis dans theme.css (--arch-shape,
+ * --arch-line-style) : arche, coussin, cercle… selon la boutique.
+ */
+@utility arch {
+  border-radius: var(--arch-shape, 999px 999px var(--radius-card) var(--radius-card));
+  overflow: hidden;
+  /* Style du trait quand l'élément a aussi la classe `border` (solid, dashed…) */
+  --tw-border-style: var(--arch-line-style, solid);
+}

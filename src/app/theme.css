@@ -1,0 +1,50 @@
+/*
+ * ─── THÈME DE LA BOUTIQUE ────────────────────────────────────
+ * Seul fichier de style à modifier pour décliner le site sur un autre projet.
+ * Les composants n'utilisent QUE ces tokens (bg-background, text-accent,
+ * font-serif, rounded-card…), jamais de couleurs en dur.
+ * Les polices sont chargées dans src/app/fonts.ts.
+ * Les emails reprennent ces couleurs dans src/config/site.ts (emailColors).
+ *
+ * Accessibilité (WCAG AA) — à revérifier si on change les couleurs :
+ *  - texte (foreground, muted, accent) sur background : ≥ 4.5:1
+ *  - control-border (bordures de champs/boutons) sur background : ≥ 3:1
+ */
+@theme {
+  /* Couleurs — palette Sa.Ra Atelier : lin, fil terracotta, sauge */
+  --color-background: #f6efe6; /* lin */
+  --color-surface: #fcf8f3; /* cartes, panneaux */
+  --color-foreground: #3a2521; /* brun — 12.6:1 */
+  --color-muted: #3a2521bf; /* texte secondaire — 5.9:1 */
+  --color-accent: #9a3d27; /* terracotta : boutons, liens — 6.0:1 */
+  --color-accent-foreground: #fcf8f3; /* sur terracotta — 6.5:1 */
+  --color-secondary: #b5c2a3; /* sauge (texte foncé dessus : 7.6:1) */
+  --color-highlight: #efcdc0; /* rose argile */
+  --color-border: #3a252133; /* séparateurs décoratifs */
+  --color-control-border: #3a252199; /* bordures de contrôles — 3.8:1 */
+  --color-danger: #b42318; /* 5.8:1 */
+
+  /* Typo (variables définies par next/font dans fonts.ts) */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+
+  /* Formes */
+  --radius-card: 1.25rem;
+  --radius-button: 0.75rem;
+
+  /* Photos produits : ratio des vignettes et de la galerie */
+  --aspect-product: 4 / 5;
+
+  /* Mise en page */
+  --container-site: 80rem;
+}
+
+:root {
+  /*
+   * Cadre « signature » (utilitaire `arch`, cf. globals.css) : coins de coussin
+   * et contours en pointillés, comme une couture.
+   */
+  --arch-shape: 2.5rem;
+  --arch-line-style: dashed;
+}

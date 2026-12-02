@@ -1,0 +1,53 @@
+@AGENTS.md
+
+# Projet
+
+Boutique e-commerce de Sa.Ra Atelier (couture : sacs, pochettes, trousses, chouchous),
+issue de la base de la boutique SaPoésie (repo `ecom-sapoesie`). Les améliorations
+génériques peuvent être reportées d'un repo à l'autre (cf. docs/DUPLICATION.md).
+Stack : Next.js 16 (App Router, SSG, **sans** Cache Components), Tailwind v4, Stripe
+Checkout, Resend, Keystatic (admin `/keystatic`, contenu en fichiers dans `content/`,
+images dans `public/images/`). Pas de base de données : les commandes sont dans Stripe.
+Docs : docs/PLAN.md (avancement), docs/ARCHITECTURE.md, docs/CONTENU.md, docs/DUPLICATION.md.
+
+# Conventions
+
+- Langue : textes UI, commentaires et docs en **français** ; noms dans le code en anglais.
+- pnpm. Avant de rendre la main : `pnpm check` (lint + typecheck + tests) et `pnpm build`.
+- **Template-first** : rien de spécifique à la boutique dans `src/components` ou `src/lib`.
+  Ce qui varie d'une boutique à l'autre va dans `content/`, `public/images/`,
+  `src/assets/`, `src/config/site.ts`, `src/app/theme.css`, `src/app/fonts.ts`.
+- Contenu : schéma dans `keystatic.config.tsx` ; lecture/conversion dans
+  `src/lib/content.ts` → types `src/lib/types.ts` ; les pages passent par
+  `src/lib/catalog.ts`. Les composants ne dépendent jamais du format Keystatic.
+- Nouvelle règle de cohérence → `src/lib/content-validation.ts` (lancée par `pnpm build`).
+- Identité visuelle (atelier de couture) : palette lin / terracotta / sauge, Fraunces +
+  DM Sans. Cadre signature = utilitaire `arch` (forme et trait réglés dans `theme.css` :
+  coins de coussin, contours en pointillés « cousus »), à doser. Médaillons ronds pour
+  les catégories, `*mot*` en italique dans les titres (`withEmphasis`). Pas d'ornements
+  décoratifs gratuits.
+- Couleurs des emails : `emailColors` dans `src/config/site.ts` (copie de `theme.css`).
+- Routes dynamiques : `generateStaticParams` + `dynamicParams = false` (vraies 404).
+- Prix en euros dans le contenu, centimes seulement pour Stripe (`toCents`). Le serveur
+  relit TOUJOURS les prix dans le catalogue au checkout.
+- Secrets (`STRIPE_SECRET_KEY`, `RESEND_API_KEY`) : seulement dans des modules `import "server-only"`.
+- Styles : uniquement les tokens de `theme.css` (`bg-background`, `text-muted`,
+  `border-control-border`…), jamais de couleur en dur.
+
+# Accessibilité et responsive (exigences, pas des options)
+
+- WCAG 2.2 AA : contrastes (texte ≥ 4,5:1, bordures de contrôles ≥ 3:1), cibles ≥ 44 px
+  (`min-h-11`), focus visible, un seul `h1` par page sans saut de niveau.
+- Éléments natifs d'abord : `<button>`, `<dialog>`, `<details>`, radios dans `fieldset`/`legend`.
+- Tout bouton icône a un texte `sr-only` ; liens externes via `SmartLink`/`ButtonLink`
+  (annonce « nouvel onglet ») ; changements dynamiques annoncés (`aria-live`/`role="status"`).
+- Animations derrière `motion-safe:` ; pas d'autoplay.
+- Vérifier à 320, 390, 768 et 1440 px : aucun débordement horizontal.
+
+# Ajouter un type de section de page
+
+1. Schéma : bloc dans `sections` de `keystatic.config.tsx`
+2. Type : union `Section` de `src/lib/types.ts`
+3. Conversion : `case` dans `toSections` de `src/lib/content.ts`
+4. Rendu : composant dans `src/components/sections/` + `case` dans `section-renderer.tsx`
+   (titre : h1 si 1re section, sinon h2)
