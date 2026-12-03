@@ -62,7 +62,7 @@ Chaque page est une pile de **sections** (bouton *Add*, glisser-déposer pour r�
 
 | Section | Usage |
 | --- | --- |
-| Bandeau d'ouverture | `split` (texte + image), `editorial` (grand titre centré + photo large), `arch` (photo dans le cadre signature : coins de coussin, contour cousu), `overlay` (photo pleine largeur, texte par-dessus sur un voile sombre : photo en paysage, ≥ 2400 px de large, sujet plutôt à droite) |
+| Bandeau d'ouverture | `split` (texte + image), `editorial` (grand titre centré + photo large), `arch` (photo dans le cadre signature : coins de coussin, contour cousu), `overlay` (photo pleine largeur, texte par-dessus sur un voile sombre : photo en paysage, ≥ 2400 px de large, sujet plutôt à droite), `framed` (texte + photo dans le cadre ornemental à rinceaux de `--frame-ornament`, theme.css ; photo en portrait) |
 | Texte + image | photo dans le cadre signature, petite fiche optionnelle (ex. Tissus : lin, coton) |
 | Texte | standard ou « titre à gauche », intro mise en avant, sommaire (CGV) |
 | Citation / verset | encadré ou bandeau pleine largeur |

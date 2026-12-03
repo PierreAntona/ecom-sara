@@ -88,6 +88,28 @@ export function HeroSection({ section, as, priority }: { section: HeroData; as: 
     );
   }
 
+  // Texte + photo dans un cadre ornemental (motif réglé dans theme.css : --frame-ornament)
+  if (section.variant === "framed") {
+    return (
+      <section className="container-site grid items-center gap-8 py-10 md:grid-cols-2 md:gap-12 md:py-16 lg:py-20">
+        <div className="reveal space-y-5 md:space-y-6">
+          <Eyebrow>{section.eyebrow}</Eyebrow>
+          <SectionTitle as={as} className="text-4xl sm:text-5xl lg:text-7xl">
+            {section.title}
+          </SectionTitle>
+          {section.text && <p className="text-muted max-w-md text-lg">{section.text}</p>}
+          <Cta link={section.cta} />
+        </div>
+        <div className="relative mx-auto aspect-(--frame-ornament-ratio) w-full max-w-md lg:max-w-lg">
+          <div className="absolute inset-x-(--frame-ornament-inset-x) inset-y-(--frame-ornament-inset-y)">
+            <Image src={section.image.src} alt={section.image.alt} fill priority={priority} sizes="(min-width: 768px) 35vw, 80vw" className="object-cover" />
+          </div>
+          <div aria-hidden className="ornament-frame text-accent/80 absolute inset-0" />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="container-site grid items-center gap-8 py-10 md:grid-cols-2 md:gap-12 md:py-16 lg:py-20">
       <div className="reveal space-y-5 md:space-y-6">

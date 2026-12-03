@@ -143,6 +143,19 @@
 }
 
 /*
+ * Cadre ornemental : calque posé sur une image, qui dessine le motif SVG de
+ * --frame-ornament (theme.css) dans la couleur du texte : `ornament-frame text-accent`.
+ * Sans motif défini, le calque reste invisible.
+ */
+@utility ornament-frame {
+  background-color: currentColor;
+  mask-image: var(--frame-ornament, linear-gradient(transparent, transparent));
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/*
  * Motif vichy en CSS pur, dans la couleur du texte : `vichy text-accent`.
  * Décoratif uniquement (jamais de texte dessus) ; taille via --vichy-size.
  */

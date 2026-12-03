@@ -52,7 +52,7 @@ export type Collection = { slug: string; title: string; description: string };
 
 export type HeroSection = {
   type: "hero";
-  variant: "split" | "editorial" | "arch" | "overlay";
+  variant: "split" | "editorial" | "arch" | "overlay" | "framed";
   eyebrow?: string;
   title: string;
   text?: string;

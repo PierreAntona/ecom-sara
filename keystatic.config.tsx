@@ -54,6 +54,7 @@ const sections = fields.blocks(
             { label: "Grand titre centré + photo large", value: "editorial" },
             { label: "Texte + photo en arche", value: "arch" },
             { label: "Photo pleine largeur, texte par-dessus", value: "overlay" },
+            { label: "Texte + photo dans un cadre ornemental", value: "framed" },
           ],
           defaultValue: "split",
         }),
