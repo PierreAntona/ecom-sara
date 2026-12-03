@@ -6,7 +6,6 @@ sections:
   - discriminant: hero
     value:
       variant: arch
-      eyebrow: Cousu main, en petites séries
       title: Des sacs et des petites choses *cousues main*
       text: >-
         Sacs, pochettes, trousses et chouchous imaginés et fabriqués à l'atelier, pour t'accompagner
@@ -15,15 +14,15 @@ sections:
         label: Découvrir la boutique
         href: /products
       image:
-        src: /images/pages/accueil-hero.jpg
-        alt: L'atelier, avec ses tissus et sa machine à coudre (photo à venir)
+        src: /images/pages/accueil-sac-raye.jpg
+        alt: >-
+          Jeune femme souriante portant en bandoulière un sac banane à rayures vertes et blanches
+          bordé d'un volant
   - discriminant: categories
     value:
-      eyebrow: La boutique
       title: Que cherches-tu *aujourd'hui* ?
   - discriminant: productGrid
     value:
-      eyebrow: Coups de cœur
       title: Les *favoris* de l'atelier
       source: featured
       limit: 8
@@ -33,14 +32,15 @@ sections:
         href: /products
   - discriminant: textImage
     value:
-      eyebrow: Bienvenue à l'atelier
       title: Chaque pièce est *cousue main*
       body: >-
         À compléter : quelques phrases pour présenter l'atelier, la personne derrière Sa.Ra et sa
         façon de travailler (choix des tissus, petites séries, pièces uniques…).
       image:
-        src: /images/pages/accueil-atelier.jpg
-        alt: Mains guidant un tissu sous le pied de la machine à coudre (photo à venir)
+        src: /images/pages/accueil-sac-escalier.jpg
+        alt: >-
+          Sac matelassé à petites fleurs porté à la main, garni de tulipes blanches, dans un
+          escalier en bois
       imagePosition: left
       cta:
         label: Découvrir l'atelier
@@ -49,18 +49,14 @@ sections:
     value:
       title: L'esprit de l'*atelier*
       items:
-        - icon: scissors
-          label: Cousu main
+        - label: Cousu main
           text: Chaque pièce est coupée et cousue à l'atelier.
-        - icon: heart
-          label: Petites séries
+        - label: Petites séries
           text: Des modèles fabriqués en quelques exemplaires seulement.
-        - icon: gift
-          label: Prêt à offrir
+        - label: Prêt à offrir
           text: Des petites choses utiles, faciles à glisser dans un cadeau.
   - discriminant: productGrid
     value:
-      eyebrow: Nouveautés
       title: Tout juste *sorties de l'atelier*
       source: latest
       limit: 4

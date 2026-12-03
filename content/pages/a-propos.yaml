@@ -5,16 +5,16 @@ description: >-
 sections:
   - discriminant: hero
     value:
-      variant: editorial
-      eyebrow: L'atelier
+      variant: split
       title: Derrière chaque pièce, du *fil*, du tissu et beaucoup d'attention
       text: "À compléter : une phrase d'accroche sur l'atelier."
       image:
-        src: /images/pages/a-propos-atelier.jpg
-        alt: Portrait à l'atelier (photo à venir)
+        src: /images/pages/a-propos-sacs-bananes.jpg
+        alt: >-
+          Sacs bananes à volants, rayés, à pois, vichy et fleuris, suspendus à un séchoir sous un
+          arbre
   - discriminant: text
     value:
-      eyebrow: Mon histoire
       title: La naissance de *Sa.Ra Atelier*
       body: >-
         À compléter : l'histoire de l'atelier, comment est née l'envie de coudre, d'où vient le nom
@@ -23,7 +23,6 @@ sections:
       toc: false
   - discriminant: productGrid
     value:
-      eyebrow: Les créations
       title: Un aperçu de l'*atelier*
       body: >-
         À compléter : les tissus préférés de l'atelier, les couleurs, ce qui rend une pièce Sa.Ra

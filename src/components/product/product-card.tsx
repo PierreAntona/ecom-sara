@@ -15,8 +15,8 @@ export function ProductCard({ product, headingLevel: Heading = "h3", priority }:
   const from = priceFrom(product);
   const soldOut = from == null;
   return (
-    <Link href={siteConfig.routes.product(product.slug)} className="group block rounded-card">
-      <div className="rounded-card bg-surface relative aspect-product overflow-hidden">
+    <Link href={siteConfig.routes.product(product.slug)} className="group arch border-heading/45 flex h-full flex-col border p-2 sm:p-3">
+      <div className="bg-surface relative aspect-product overflow-hidden">
         <Image
           src={product.images[0].src}
           alt=""
@@ -27,10 +27,12 @@ export function ProductCard({ product, headingLevel: Heading = "h3", priority }:
         />
         {soldOut && <span className="bg-background absolute top-3 left-3 rounded-full px-3 py-1 text-xs">Indisponible</span>}
       </div>
-      <div className="mt-3 space-y-0.5">
-        <Heading className="font-serif text-lg leading-tight underline-offset-4 group-hover:underline sm:text-xl">{product.title}</Heading>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-1 pt-3 pb-1">
+        <Heading className="font-serif text-sm leading-snug font-medium tracking-[0.12em] uppercase underline-offset-4 group-hover:underline sm:text-base">
+          {product.title}
+        </Heading>
         {!soldOut && (
-          <p className="text-muted text-sm">
+          <p className="text-muted font-serif text-base italic">
             {product.variants.length > 1 ? "À partir de " : ""}
             {formatPrice(from)}
           </p>

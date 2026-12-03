@@ -43,13 +43,10 @@ export function AnnouncementBar({ message }: { message: string }) {
   };
 
   return (
-    <div className="bg-secondary relative flex items-center justify-center px-10 py-1.5 text-center text-xs sm:text-sm">
+    <div className="bg-secondary relative flex items-center justify-center px-16 py-1.5 text-center text-xs sm:text-sm">
       <p>{message}</p>
-      <button type="button" onClick={dismiss} className="absolute right-2 grid size-8 place-items-center rounded-full hover:bg-black/5">
-        <span className="sr-only">Fermer le message</span>
-        <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
+      <button type="button" onClick={dismiss} className="absolute right-2 min-h-8 px-2 font-serif italic underline underline-offset-4 hover:decoration-2">
+        Fermer<span className="sr-only"> le message</span>
       </button>
     </div>
   );

@@ -4,6 +4,7 @@
 @layer base {
   html {
     background: var(--color-background);
+    background-image: var(--paper-texture, none);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -26,10 +27,18 @@
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    color: var(--color-heading, inherit);
+    font-weight: var(--heading-weight, 400);
+    font-style: var(--heading-style, normal);
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--heading-tracking, -0.02em);
+    /* Pas de faux italique/gras si la police n'en a pas (ex. manuscrite) */
+    font-synthesis: none;
     text-wrap: balance;
+  }
+  /* Petits intitulés en police de texte (pied de page…) : jamais en italique */
+  :is(h1, h2, h3).font-sans {
+    font-style: normal;
   }
   p {
     text-wrap: pretty;
@@ -123,7 +132,23 @@
  */
 @utility arch {
   border-radius: var(--arch-shape, 999px 999px var(--radius-card) var(--radius-card));
+  corner-shape: var(--arch-corner-shape, round);
   overflow: hidden;
-  /* Style du trait quand l'élément a aussi la classe `border` (solid, dashed…) */
+  /* Style et épaisseur du trait quand l'élément a aussi la classe `border`
+     (solid, dashed… ; « double » demande au moins 3 px) */
   --tw-border-style: var(--arch-line-style, solid);
+  &.border {
+    border-width: var(--arch-line-width, 1px);
+  }
+}
+
+/*
+ * Motif vichy en CSS pur, dans la couleur du texte : `vichy text-accent`.
+ * Décoratif uniquement (jamais de texte dessus) ; taille via --vichy-size.
+ */
+@utility vichy {
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, currentColor 45%, transparent) 50%, transparent 50%),
+    linear-gradient(color-mix(in srgb, currentColor 45%, transparent) 50%, transparent 50%);
+  background-size: var(--vichy-size, 1rem) var(--vichy-size, 1rem);
 }

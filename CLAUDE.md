@@ -21,11 +21,16 @@ Docs : docs/PLAN.md (avancement), docs/ARCHITECTURE.md, docs/CONTENU.md, docs/DU
   `src/lib/content.ts` → types `src/lib/types.ts` ; les pages passent par
   `src/lib/catalog.ts`. Les composants ne dépendent jamais du format Keystatic.
 - Nouvelle règle de cohérence → `src/lib/content-validation.ts` (lancée par `pnpm build`).
-- Identité visuelle (atelier de couture) : palette lin / terracotta / sauge, Fraunces +
-  DM Sans. Cadre signature = utilitaire `arch` (forme et trait réglés dans `theme.css` :
-  coins de coussin, contours en pointillés « cousus »), à doser. Médaillons ronds pour
-  les catégories, `*mot*` en italique dans les titres (`withEmphasis`). Pas d'ornements
-  décoratifs gratuits.
+- Identité visuelle (atelier de couture, tissus fleuris vintage) : palette crème +
+  déclinaisons du bordeaux du logo (titres bordeaux, accent lie-de-vin, fonds rose thé et
+  rose poudré), sans autre couleur ; EB Garamond italique + DM Sans.
+  Cadre signature = utilitaire `arch` (forme et trait réglés dans `theme.css` : étiquette
+  ancienne, coins coupés, double filet), à doser. Boutons sans fond, même double filet ;
+  liens « voir plus » en Garamond italique soulignés en pointillés. Médaillons ronds pour
+  les catégories ; titres entièrement en italique, d'une seule couleur (`*mot*` via
+  `withEmphasis` n'a aucun effet visible, réglable dans `theme.css`). Codes de l'ancien :
+  du texte plutôt que des icônes (« Mon panier (2) », « Menu », « Fermer »), chiffres
+  romains. Pas d'ornements décoratifs gratuits.
 - Couleurs des emails : `emailColors` dans `src/config/site.ts` (copie de `theme.css`).
 - Routes dynamiques : `generateStaticParams` + `dynamicParams = false` (vraies 404).
 - Prix en euros dans le contenu, centimes seulement pour Stripe (`toCents`). Le serveur

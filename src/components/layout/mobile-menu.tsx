@@ -41,12 +41,10 @@ export function MobileMenu({ links }: { links: LinkValue[] }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="menu-mobile"
-        className="-ml-2 grid size-11 place-items-center rounded-full"
+        className="-ml-2 flex min-h-11 items-center px-2 font-serif text-lg underline-offset-8 hover:underline"
       >
-        <span className="sr-only">{open ? "Fermer le menu" : "Ouvrir le menu"}</span>
-        <svg aria-hidden width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-        </svg>
+        {open ? "Fermer" : "Menu"}
+        {open && <span className="sr-only"> le menu</span>}
       </button>
       <nav id="menu-mobile" aria-label="Menu principal" hidden={!open} className="bg-background border-border absolute inset-x-0 top-full border-b shadow-sm">
         <NavLinks links={links} className="container-site flex flex-col py-4 font-serif text-2xl" linkClassName="flex min-h-12 items-center" />

@@ -28,6 +28,36 @@ export function HeroSection({ section, as, priority }: { section: HeroData; as: 
     );
   }
 
+  // Photo pleine largeur, texte clair par-dessus.
+  // Le voile (couleur foreground) garde ≥ 65 % d'opacité derrière le texte, pour un contraste
+  // AA même sur une photo très claire. Sous lg, le texte peut occuper toute la hauteur : voile
+  // dense partout, plus foncé en bas. En grand écran : dégradé depuis la gauche (côté texte).
+  if (section.variant === "overlay") {
+    return (
+      <section className="relative isolate flex min-h-[clamp(30rem,85svh,52rem)] items-end overflow-hidden lg:items-center">
+        <Image src={section.image.src} alt={section.image.alt} fill priority={priority} sizes="100vw" className="-z-10 object-cover" />
+        <div
+          aria-hidden
+          className="from-foreground/85 via-foreground/70 to-foreground/65 lg:to-foreground/10 absolute inset-0 -z-10 bg-linear-to-t via-60% lg:bg-linear-to-r lg:via-55%"
+        />
+        <div className="container-site py-12 md:py-16 lg:py-24 [&_:focus-visible]:outline-surface">
+          <div className="reveal max-w-xl space-y-5 md:space-y-6 lg:max-w-lg xl:max-w-xl">
+            <Eyebrow color="text-surface">{section.eyebrow}</Eyebrow>
+            <SectionTitle as={as} className="text-surface text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-7xl">
+              {section.title}
+            </SectionTitle>
+            {section.text && <p className="text-surface max-w-md text-lg md:text-xl">{section.text}</p>}
+            {section.cta && (
+              <div className="pt-2">
+                <Cta link={section.cta} />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   // Texte + photo en arche (fenêtre de chapelle), avec un tracé décalé
   if (section.variant === "arch") {
     return (

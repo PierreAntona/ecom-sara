@@ -39,11 +39,8 @@ export function CartDrawer() {
           <h2 id="cart-title" className="text-3xl">
             Mon panier
           </h2>
-          <button type="button" onClick={close} className="-mr-2 grid size-11 place-items-center rounded-full">
-            <span className="sr-only">Fermer le panier</span>
-            <svg aria-hidden width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
+          <button type="button" onClick={close} className="-mr-2 flex min-h-11 items-center px-2 font-serif text-lg italic underline underline-offset-4 hover:decoration-2">
+            Fermer<span className="sr-only"> le panier</span>
           </button>
         </div>
         <div className="min-h-0 flex-1">

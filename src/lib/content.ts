@@ -4,7 +4,6 @@ import keystaticConfig from "../../keystatic.config";
 import type {
   Category,
   Collection,
-  IconName,
   ImageRef,
   Link,
   Page,
@@ -183,7 +182,7 @@ async function load(): Promise<Content> {
         }
         case "values": {
           const b = block.value as Extract<RawSections[number], { discriminant: "values" }>["value"];
-          return { type: "values", title: b.title, intro: opt(b.intro), items: b.items.map((i) => ({ icon: i.icon as IconName, label: i.label, text: opt(i.text) })) };
+          return { type: "values", title: b.title, intro: opt(b.intro), items: b.items.map((i) => ({ label: i.label, text: opt(i.text) })) };
         }
         case "manifesto": {
           const b = block.value as Extract<RawSections[number], { discriminant: "manifesto" }>["value"];
@@ -194,7 +193,7 @@ async function load(): Promise<Content> {
             text: opt(b.text),
             signature: opt(b.signature),
             valuesTitle: opt(b.valuesTitle),
-            values: b.values.map((i) => ({ icon: i.icon as IconName, label: i.label, text: opt(i.text) })),
+            values: b.values.map((i) => ({ label: i.label, text: opt(i.text) })),
           };
         }
         case "cta": {

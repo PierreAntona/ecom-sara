@@ -16,8 +16,9 @@ fichiers, admin `/keystatic`, paiement Stripe Checkout, emails Resend), nouvelle
 
 ## À faire avec la gérante
 
-1. **Identité** : valider couleurs, polices et logo, ou fournir un vrai logo
-   (`src/assets/logo.png` sur fond clair, `logo-on-dark.png` pour le pied de page).
+1. **Identité** : logo fourni (`src/assets/logo.svg` dans l'en-tête,
+   `logo-vertical.svg` dans le pied de page ; favicon = le bouton du logo).
+   Reste à valider couleurs et polices.
 2. **Produits** : supprimer les 8 exemples et saisir les vrais produits avec leurs photos
    (admin `/keystatic` → Produits). Photos au format portrait 4:5 de préférence.
 3. **Catégories** : ajuster la liste (ex. ajouter « Accessoires ») et compléter les blocs

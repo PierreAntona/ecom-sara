@@ -53,6 +53,7 @@ const sections = fields.blocks(
             { label: "Texte et image côte à côte", value: "split" },
             { label: "Grand titre centré + photo large", value: "editorial" },
             { label: "Texte + photo en arche", value: "arch" },
+            { label: "Photo pleine largeur, texte par-dessus", value: "overlay" },
           ],
           defaultValue: "split",
         }),
@@ -193,11 +194,6 @@ const sections = fields.blocks(
         valuesTitle: fields.text({ label: "Titre des valeurs" }),
         values: fields.array(
           fields.object({
-            icon: fields.select({
-              label: "Icône",
-              options: ["sparkle", "heart", "pencil", "dove", "flower", "gift", "truck", "leaf", "cross", "sun", "scissors"].map((v) => ({ label: v, value: v })),
-              defaultValue: "heart",
-            }),
             label: fields.text({ label: "Valeur" }),
             text: fields.text({ label: "Explication (optionnel)", multiline: true }),
           }),
@@ -222,11 +218,6 @@ const sections = fields.blocks(
         intro: fields.text({ label: "Introduction", multiline: true }),
         items: fields.array(
           fields.object({
-            icon: fields.select({
-              label: "Icône",
-              options: ["sparkle", "heart", "pencil", "dove", "flower", "gift", "truck", "leaf", "cross", "sun", "scissors"].map((v) => ({ label: v, value: v })),
-              defaultValue: "heart",
-            }),
             label: fields.text({ label: "Valeur" }),
             text: fields.text({ label: "Explication (optionnel)", multiline: true }),
           }),

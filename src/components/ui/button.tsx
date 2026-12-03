@@ -3,11 +3,17 @@ import type { ComponentProps } from "react";
 
 /** min-h-11 = 44 px : taille minimale recommandée des cibles tactiles (WCAG 2.5.5). */
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-button px-6 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-button [corner-shape:var(--button-corner-shape,round)] transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+/** Trait du bouton principal (style, épaisseur, forme des coins : theme.css) */
+const frame =
+  "min-h-11 px-6 py-2.5 text-sm font-medium [letter-spacing:var(--button-tracking,normal)] [text-transform:var(--button-transform,none)] border [border-style:var(--button-line-style,solid)] [border-width:var(--button-line-width,1px)]";
 const variants = {
-  primary: "bg-accent text-accent-foreground hover:bg-accent/90",
-  outline: "border border-accent text-accent hover:bg-accent hover:text-accent-foreground",
-  link: "min-h-0 px-0 py-1 text-accent underline underline-offset-4 decoration-1 hover:decoration-2",
+  primary: `${frame} border-accent text-accent hover:bg-accent/10`,
+  /** Sur fond foncé (bg-accent) */
+  inverse: `${frame} border-accent-foreground text-accent-foreground hover:bg-accent-foreground/10 focus-visible:outline-accent-foreground`,
+  outline:
+    "min-h-11 px-1 font-serif text-lg italic text-accent underline decoration-1 underline-offset-[6px] [text-decoration-style:var(--link-line-style,solid)] hover:decoration-2 hover:[text-decoration-style:solid]",
+  link: "py-1 font-serif text-lg italic text-accent underline underline-offset-4 decoration-1 hover:decoration-2",
 };
 export type ButtonVariant = keyof typeof variants;
 

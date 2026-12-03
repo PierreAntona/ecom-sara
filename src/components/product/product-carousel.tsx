@@ -40,7 +40,7 @@ export function ProductCarousel({ label, children }: { label: string; children: 
     el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: reduce ? "auto" : "smooth" });
   };
 
-  const arrow = "grid size-11 place-items-center rounded-full border border-control-border transition-opacity disabled:opacity-30 hover:bg-accent hover:text-accent-foreground disabled:hover:bg-transparent disabled:hover:text-current";
+  const nav = "flex min-h-11 items-center px-2 font-serif text-lg italic underline-offset-4 transition-opacity hover:underline disabled:opacity-30 disabled:hover:no-underline";
 
   return (
     <div role="region" aria-roledescription="carrousel" aria-label={label}>
@@ -55,18 +55,12 @@ export function ProductCarousel({ label, children }: { label: string; children: 
         {children}
       </ul>
       {/* Masqué quand tout tient à l'écran (rien à faire défiler) */}
-      <div className={`mt-2 flex justify-end gap-2 ${!canPrev && !canNext ? "hidden" : ""}`}>
-        <button type="button" className={arrow} onClick={() => scroll(-1)} disabled={!canPrev} aria-controls={id}>
-          <span className="sr-only">Créations précédentes</span>
-          <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M15 6l-6 6 6 6" />
-          </svg>
+      <div className={`mt-2 flex justify-end gap-4 ${!canPrev && !canNext ? "hidden" : ""}`}>
+        <button type="button" className={nav} onClick={() => scroll(-1)} disabled={!canPrev} aria-controls={id} aria-label="Créations précédentes">
+          ‹&nbsp;Précédentes
         </button>
-        <button type="button" className={arrow} onClick={() => scroll(1)} disabled={!canNext} aria-controls={id}>
-          <span className="sr-only">Créations suivantes</span>
-          <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+        <button type="button" className={nav} onClick={() => scroll(1)} disabled={!canNext} aria-controls={id} aria-label="Créations suivantes">
+          Suivantes&nbsp;›
         </button>
       </div>
     </div>

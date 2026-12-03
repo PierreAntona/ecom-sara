@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.svg";
 import type { Settings } from "@/lib/types";
 import { CartButton } from "../cart/cart-button";
 import { AnnouncementBar } from "./announcement-bar";
@@ -19,13 +19,13 @@ export function Header({ settings }: { settings: Settings }) {
           <MobileMenu links={settings.mainNav} />
 
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0">
-            <Image src={logo} alt={`${settings.name} — accueil`} priority className="h-10 w-auto md:h-12" sizes="160px" />
+            <Image src={logo} alt={`${settings.name} — accueil`} priority unoptimized className="h-11 w-auto md:h-14" />
           </Link>
 
           <nav aria-label="Menu principal" className="hidden md:block">
             <NavLinks
               links={settings.mainNav}
-              className="flex items-center gap-8 text-sm"
+              className="flex items-center gap-8 font-serif text-lg"
               linkClassName="flex min-h-11 items-center underline-offset-8 hover:underline"
             />
           </nav>

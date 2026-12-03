@@ -48,11 +48,11 @@ export const siteConfig = {
    * site : reprendre ici les valeurs de src/app/theme.css (couleurs opaques).
    */
   emailColors: {
-    background: "#f6efe6",
-    surface: "#fcf8f3",
-    foreground: "#3a2521",
-    muted: "#695852",
-    border: "#e6d9cb",
+    background: "#faf3ea",
+    surface: "#fffaf4",
+    foreground: "#33262b",
+    muted: "#65595b",
+    border: "#e0d8d1",
   },
 
   routes: {

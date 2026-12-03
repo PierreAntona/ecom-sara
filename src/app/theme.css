@@ -11,18 +11,20 @@
  *  - control-border (bordures de champs/boutons) sur background : ≥ 3:1
  */
 @theme {
-  /* Couleurs — palette Sa.Ra Atelier : lin, fil terracotta, sauge */
-  --color-background: #f6efe6; /* lin */
-  --color-surface: #fcf8f3; /* cartes, panneaux */
-  --color-foreground: #3a2521; /* brun — 12.6:1 */
-  --color-muted: #3a2521bf; /* texte secondaire — 5.9:1 */
-  --color-accent: #9a3d27; /* terracotta : boutons, liens — 6.0:1 */
-  --color-accent-foreground: #fcf8f3; /* sur terracotta — 6.5:1 */
-  --color-secondary: #b5c2a3; /* sauge (texte foncé dessus : 7.6:1) */
-  --color-highlight: #efcdc0; /* rose argile */
-  --color-border: #3a252133; /* séparateurs décoratifs */
-  --color-control-border: #3a252199; /* bordures de contrôles — 3.8:1 */
-  --color-danger: #b42318; /* 5.8:1 */
+  /* Couleurs — palette Sa.Ra Atelier : crème et déclinaisons du bordeaux du logo
+     (bordeaux, lie-de-vin, rose thé, rose poudré) */
+  --color-background: #faf3ea; /* crème */
+  --color-surface: #fffaf4; /* cartes, panneaux */
+  --color-foreground: #33262b; /* brun prune — 13.1:1 */
+  --color-heading: #660033; /* bordeaux du logo : titres h1–h3 — 11.8:1 */
+  --color-muted: #33262bbf; /* texte secondaire — 6.1:1 */
+  --color-accent: #8a2c4a; /* lie-de-vin : boutons, liens, sélection — 7.5:1 */
+  --color-accent-foreground: #fffaf4; /* sur lie-de-vin — 8:1 */
+  --color-secondary: #f3e2de; /* rose thé : bandeau d'annonce, pied de page (texte : 11.5:1, texte secondaire : 5.6:1) */
+  --color-highlight: #f3c8d2; /* rose poudré : bandeaux de section, halos (lie-de-vin dessus : 5.5:1) */
+  --color-border: #33262b33; /* séparateurs décoratifs */
+  --color-control-border: #33262b99; /* bordures de contrôles — 3.9:1 */
+  --color-danger: #b42318; /* 6:1 */
 
   /* Typo (variables définies par next/font dans fonts.ts) */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -30,8 +32,8 @@
   --font-display: var(--font-heading), ui-serif, Georgia, serif;
 
   /* Formes */
-  --radius-card: 1.25rem;
-  --radius-button: 0.75rem;
+  --radius-card: 0.125rem;
+  --radius-button: 0.5rem; /* taille du coin coupé des boutons */
 
   /* Photos produits : ratio des vignettes et de la galerie */
   --aspect-product: 4 / 5;
@@ -42,9 +44,35 @@
 
 :root {
   /*
-   * Cadre « signature » (utilitaire `arch`, cf. globals.css) : coins de coussin
-   * et contours en pointillés, comme une couture.
+   * Cadre « signature » (utilitaire `arch`, cf. globals.css) : étiquette ancienne,
+   * coins coupés et double filet. Les coins coupés (corner-shape) sont récents :
+   * les navigateurs qui ne les connaissent pas affichent des coins arrondis.
    */
-  --arch-shape: 2.5rem;
-  --arch-line-style: dashed;
+  --arch-shape: 0.9rem;
+  --arch-corner-shape: bevel;
+  --arch-line-style: double;
+  --arch-line-width: 4px;
+
+  /* Titres h1–h3 (police --font-heading) : graisse, style et approche */
+  --heading-weight: 400;
+  --heading-style: italic;
+  --heading-tracking: -0.01em;
+
+  /* Mots entre *astérisques* des titres : aucune distinction visuelle (même couleur,
+     même italique que le reste du titre). Ex. accent, normal pour un autre rendu. */
+  --emphasis-color: inherit;
+  --emphasis-style: italic;
+
+  /* Boutons : capitales espacées, sans fond, en « étiquette » (double filet,
+     coins coupés) comme le cadre signature */
+  --button-transform: uppercase;
+  --button-tracking: 0.14em;
+  --button-line-style: double;
+  --button-line-width: 3px;
+  --button-corner-shape: bevel;
+  /* Liens « voir plus » : soulignement en pointillés, comme un point de couture */
+  --link-line-style: dashed;
+
+  /* Grain de papier très léger sur le fond (none pour un fond uni) */
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .12 .11 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

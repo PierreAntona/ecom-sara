@@ -11,8 +11,9 @@ import type {
   ValueItem,
   ValuesSection as ValuesData,
 } from "@/lib/types";
+import { buttonClass } from "../ui/button";
 import { SmartLink } from "../ui/smart-link";
-import { ArrowIcon, Eyebrow, type HeadingTag, Icon, SectionTitle, withEmphasis } from "./shared";
+import { Eyebrow, type HeadingTag, SectionTitle, toRoman, withEmphasis } from "./shared";
 
 // ─── Citation / verset ───────────────────────────────────────
 
@@ -56,8 +57,6 @@ function CenteredHeader({ eyebrow, title, intro, as }: { eyebrow?: string; title
 
 // ─── Offres : diptyque d'arches (comme deux vitraux) ─────────
 
-const ROMAN = ["I", "II", "III"];
-
 export function OffersSection({ section, as }: { section: OffersData; as: HeadingTag }) {
   return (
     <section className="bg-highlight/25 py-16 md:py-24">
@@ -77,15 +76,14 @@ export function OffersSection({ section, as }: { section: OffersData; as: Headin
                   aria-hidden
                   className="bg-background text-accent border-accent/30 absolute -bottom-6 left-1/2 grid size-12 -translate-x-1/2 place-items-center rounded-full border font-serif text-xl italic"
                 >
-                  {ROMAN[i]}
+                  {toRoman(i + 1)}
                 </span>
               </div>
               <h3 className="mt-12 text-3xl md:text-4xl">{withEmphasis(item.title)}</h3>
               <p className="text-muted mt-3 max-w-sm text-lg">{item.text}</p>
               {item.cta && (
-                <SmartLink href={item.cta.href} className="group mt-5 inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-8 decoration-1 hover:decoration-2">
+                <SmartLink href={item.cta.href} className={buttonClass("outline", "mt-5")}>
                   {item.cta.label}
-                  <ArrowIcon />
                 </SmartLink>
               )}
             </li>
@@ -101,11 +99,14 @@ export function OffersSection({ section, as }: { section: OffersData; as: Headin
 function ValueList({ items, columns }: { items: ValueItem[]; columns?: boolean }) {
   return (
     <ul role="list" className={columns ? "grid gap-8 sm:grid-cols-3" : "divide-border divide-y"}>
-      {items.map((item) => (
+      {items.map((item, i) => (
         <li key={item.label} className={columns ? "reveal flex flex-col items-center gap-4 text-center" : "flex items-center gap-5 py-5 first:pt-0 last:pb-0"}>
-          {/* Icône dans une petite arche */}
-          <span className={`arch bg-highlight/70 text-accent grid shrink-0 place-items-center ${columns ? "h-24 w-20" : "h-16 w-13"}`}>
-            <Icon name={item.icon} className={columns ? "size-8" : "size-6"} />
+          {/* Numéro en chiffres romains dans une petite étiquette */}
+          <span
+            aria-hidden
+            className={`arch bg-background border-heading/35 text-heading grid shrink-0 place-items-center border font-serif italic ${columns ? "h-24 w-20 text-4xl" : "h-16 w-13 text-2xl"}`}
+          >
+            {toRoman(i + 1)}
           </span>
           <div>
             <p className={`font-serif leading-tight ${columns ? "text-3xl" : "text-2xl md:text-3xl"}`}>{item.label}</p>
@@ -119,9 +120,12 @@ function ValueList({ items, columns }: { items: ValueItem[]; columns?: boolean }
 
 export function ValuesSection({ section, as }: { section: ValuesData; as: HeadingTag }) {
   return (
-    <section className="container-site py-14 md:py-20">
-      <CenteredHeader title={section.title} intro={section.intro} as={as} />
-      <ValueList items={section.items} columns />
+    // Bandeau teinté : rompt la suite de sections sur fond crème
+    <section className="bg-highlight/30 py-14 md:py-20">
+      <div className="container-site">
+        <CenteredHeader title={section.title} intro={section.intro} as={as} />
+        <ValueList items={section.items} columns />
+      </div>
     </section>
   );
 }
@@ -222,7 +226,7 @@ export function CtaSection({ section, as }: { section: CtaData; as: HeadingTag }
         {/* Arches décoratives en filigrane */}
         <div aria-hidden className="arch border-accent-foreground/10 absolute -bottom-24 -left-10 hidden h-80 w-56 border md:block" />
         <div aria-hidden className="arch border-accent-foreground/10 absolute -top-10 -right-8 hidden h-72 w-48 border md:block" />
-        <SectionTitle as={as} className="relative text-4xl sm:text-5xl [&_em]:text-highlight">
+        <SectionTitle as={as} className="relative text-current text-4xl sm:text-5xl">
           {section.title}
         </SectionTitle>
         {section.text && <p className="relative mx-auto max-w-xl text-lg opacity-90">{section.text}</p>}
@@ -230,7 +234,7 @@ export function CtaSection({ section, as }: { section: CtaData; as: HeadingTag }
           {section.cta && (
             <SmartLink
               href={section.cta.href}
-              className="bg-accent-foreground text-accent inline-flex min-h-11 items-center rounded-button px-6 text-sm font-medium transition-opacity hover:opacity-90 focus-visible:outline-accent-foreground"
+              className={buttonClass("inverse")}
             >
               {section.cta.label}
             </SmartLink>

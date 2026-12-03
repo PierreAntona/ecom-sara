@@ -49,11 +49,10 @@ export type Collection = { slug: string; title: string; description: string };
 // ─── Pages ───────────────────────────────────────────────────
 // Dans les titres, *un mot* entre astérisques s'affiche en italique.
 
-export type IconName = "sparkle" | "heart" | "pencil" | "dove" | "flower" | "gift" | "truck" | "leaf" | "cross" | "sun" | "scissors";
 
 export type HeroSection = {
   type: "hero";
-  variant: "split" | "editorial" | "arch";
+  variant: "split" | "editorial" | "arch" | "overlay";
   eyebrow?: string;
   title: string;
   text?: string;
@@ -107,7 +106,7 @@ export type OffersSection = {
 
 export type StatementSection = { type: "statement"; eyebrow?: string; statement: string; text?: string };
 
-export type ValueItem = { icon: IconName; label: string; text?: string };
+export type ValueItem = { label: string; text?: string };
 
 export type ValuesSection = { type: "values"; title: string; intro?: string; items: ValueItem[] };
 
