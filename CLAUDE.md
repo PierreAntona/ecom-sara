@@ -30,7 +30,8 @@ Docs : docs/PLAN.md (avancement), docs/ARCHITECTURE.md, docs/CONTENU.md, docs/DU
   les catégories ; titres entièrement en italique, d'une seule couleur (`*mot*` via
   `withEmphasis` n'a aucun effet visible, réglable dans `theme.css`). Codes de l'ancien :
   du texte plutôt que des icônes (« Mon panier (2) », « Menu », « Fermer »), chiffres
-  romains. Pas d'ornements décoratifs gratuits.
+  romains. Pas d'ornements décoratifs gratuits ; seule exception, le cadre à rinceaux
+  (`public/images/cadre-ornement.svg`, bandeau `framed`), réservé à une image par page.
 - Couleurs des emails : `emailColors` dans `src/config/site.ts` (copie de `theme.css`).
 - Routes dynamiques : `generateStaticParams` + `dynamicParams = false` (vraies 404).
 - Prix en euros dans le contenu, centimes seulement pour Stripe (`toCents`). Le serveur

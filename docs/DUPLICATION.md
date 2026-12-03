@@ -23,6 +23,7 @@ pnpm install
 | `src/app/favicon.ico`, `icon.svg`, `apple-icon.png` | icônes d'onglet et d'écran d'accueil |
 | `public/images/email-logo.png` | logo des emails (PNG 360 px de large : les emails ne lisent pas le SVG) |
 | `public/images/og-default.jpg` | image de partage par défaut (1200×630) sur les réseaux sociaux |
+| `public/images/cadre-ornement.svg` | motif du cadre ornemental (bandeau `framed`), réglé par `--frame-ornament` dans `theme.css` |
 | `content/`, `public/images/` | le contenu : à vider puis remplir via `/keystatic` |
 | `keystatic.config.tsx` | nom affiché dans l'admin (`ui.brand.name`) |
 

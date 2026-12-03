@@ -5,7 +5,7 @@ description: >-
 sections:
   - discriminant: hero
     value:
-      variant: split
+      variant: framed
       title: Derrière chaque pièce, du *fil*, du tissu et beaucoup d'attention
       text: "À compléter : une phrase d'accroche sur l'atelier."
       image:

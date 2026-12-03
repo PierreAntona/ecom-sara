@@ -73,6 +73,15 @@
   /* Liens « voir plus » : soulignement en pointillés, comme un point de couture */
   --link-line-style: dashed;
 
+  /* Cadre ornemental à rinceaux (variante de bandeau « framed », utilitaire `ornament-frame`) :
+     motif SVG noir sur transparent, appliqué en masque dans la couleur du texte. Le format
+     et la marge intérieure (où se place la photo) suivent la géométrie du SVG (viewBox
+     400×500, photo à 56 unités du bord). */
+  --frame-ornament: url("/images/cadre-ornement.svg");
+  --frame-ornament-ratio: 4 / 5;
+  --frame-ornament-inset-x: 14%;
+  --frame-ornament-inset-y: 11.2%;
+
   /* Grain de papier très léger sur le fond (none pour un fond uni) */
   --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .12 .11 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
