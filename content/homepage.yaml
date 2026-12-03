@@ -1,15 +1,15 @@
 title: Sacs, pochettes et chouchous cousus main
 description: >-
-  Sa.Ra Atelier : sacs, pochettes, trousses et chouchous cousus main, en petites séries. Des pièces
-  pratiques et colorées pour le quotidien.
+  Sa.Ra Atelier : sacs, pochettes, trousses, chouchous et protège-livres cousus main, en petites
+  séries. Des pièces pratiques et colorées pour le quotidien.
 sections:
   - discriminant: hero
     value:
       variant: arch
       title: Des sacs et des petites choses *cousues main*
       text: >-
-        Sacs, pochettes, trousses et chouchous imaginés et fabriqués à l'atelier, pour t'accompagner
-        au quotidien.
+        Sacs, pochettes, trousses, chouchous et protège-livres imaginés et fabriqués à l'atelier,
+        pour t'accompagner au quotidien.
       cta:
         label: Découvrir la boutique
         href: /products

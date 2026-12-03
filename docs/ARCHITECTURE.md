@@ -43,7 +43,7 @@ système d'édition (autre CMS, base de données…) ne demanderait de réécrir
 
 ## Catalogue
 
-- **Catégories** (Sacs, Pochettes, Trousses, Chouchous) : 1er niveau
+- **Catégories** (Sacs, Pochettes, Trousses, Chouchous, Protège-livres) : 1er niveau
   de navigation, `/categories/<slug>`. Elles portent les **blocs d'informations par
   défaut** (caractéristiques, livraison) hérités par leurs produits.
 - **Collections** : 2e niveau, `/collections/<slug>`, affichées comme sous-filtres.

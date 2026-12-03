@@ -8,7 +8,7 @@ content/
 ├─ settings.yaml          nom, menus, email, réseaux, tarifs de livraison
 ├─ homepage.yaml          sections de la page d'accueil
 ├─ pages/*.yaml           à propos, CGV, mentions légales…
-├─ categories/*.yaml      Sacs, Pochettes, Trousses, Chouchous
+├─ categories/*.yaml      Sacs, Pochettes, Trousses, Chouchous, Protège-livres
 ├─ collections/*.yaml     sous-ensembles (ex. « Des filles et des fleurs »)
 └─ products/<slug>.md     un fichier par produit (infos en en-tête + description)
 public/images/

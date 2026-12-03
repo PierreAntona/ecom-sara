@@ -8,7 +8,7 @@ fichiers, admin `/keystatic`, paiement Stripe Checkout, emails Resend), nouvelle
 - [x] Identité de départ : palette lin / terracotta / sauge, polices Fraunces + DM Sans,
       cadres aux coins de coussin et contours « cousus », logo typographique, favicon
       « S.R », image de partage.
-- [x] Catégories : Sacs, Pochettes, Trousses, Chouchous.
+- [x] Catégories : Sacs, Pochettes, Trousses, Chouchous, Protège-livres.
 - [x] 8 **produits d'exemple** avec des visuels « Photo à venir », pour voir la mise en page.
 - [x] Accueil, page « L'atelier », CGV et mentions légales : structure prête, textes
       à compléter (repérables par « À compléter »).

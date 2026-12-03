@@ -2,7 +2,7 @@
 
 # Projet
 
-Boutique e-commerce de Sa.Ra Atelier (couture : sacs, pochettes, trousses, chouchous),
+Boutique e-commerce de Sa.Ra Atelier (couture : sacs, pochettes, trousses, chouchous, protège-livres),
 issue de la base de la boutique SaPoésie (repo `ecom-sapoesie`). Les améliorations
 génériques peuvent être reportées d'un repo à l'autre (cf. docs/DUPLICATION.md).
 Stack : Next.js 16 (App Router, SSG, **sans** Cache Components), Tailwind v4, Stripe
