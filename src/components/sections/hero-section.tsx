@@ -61,23 +61,27 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
   // Photo pleine largeur sans filtre ; le texte est posé dans une étiquette crème (cadre
   // signature) : contraste assuré par le fond de l'étiquette, pas par un voile sur la photo.
   // L'étiquette chevauche le bas de la photo (sans masquer le sujet, quel que soit le cadrage).
+  // Le bandeau occupe la hauteur de l'écran (moins le header et le bandeau d'annonce, ~7,5 rem) :
+  // la photo prend la place restante, l'étiquette finit donc toujours dans l'écran. Si l'écran
+  // est trop bas pour tout contenir, `min-h-fit` laisse le bandeau grandir plutôt que de rogner.
   if (section.variant === "panel") {
     return (
-      <section className="relative">
-        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-[clamp(30rem,72svh,46rem)]">
+      <section className="flex h-[calc(100svh-8rem)] min-h-fit flex-col md:h-[calc(100svh-7.5rem)] lg:h-[min(calc(100svh-7.5rem),56rem)]">
+        <div className="relative min-h-32 flex-1">
           <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="100vw" className="object-cover" />
         </div>
-        <div className="container-site relative -mt-16 sm:-mt-24 lg:-mt-28">
-          {/* Grand écran : étiquette large et basse, titre à gauche, texte et bouton à droite */}
-          <div className="reveal arch border-heading/45 bg-background/95 grid max-w-2xl gap-4 border p-6 sm:p-10 md:gap-5 lg:max-w-5xl lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-12 lg:px-12 lg:py-10">
-            <div className="space-y-4">
+        <div className="container-site relative -mt-12 pb-3 sm:-mt-20 md:-mt-24 lg:-mt-28">
+          {/* À partir de la tablette (ou sur écran très bas) : étiquette large et basse, titre à gauche, texte et bouton à droite */}
+          <div className="reveal arch border-heading/45 bg-background/95 grid max-w-2xl gap-3 border p-5 sm:gap-4 sm:p-8 md:max-w-5xl md:grid-cols-[1.15fr_1fr] md:items-end md:gap-10 lg:gap-12 lg:px-12 lg:py-10 [@media(max-height:30rem)]:max-w-5xl [@media(max-height:30rem)]:grid-cols-[1.15fr_1fr] [@media(max-height:30rem)]:items-end [@media(max-height:30rem)]:gap-8">
+            <div className="space-y-3 sm:space-y-4">
               <Eyebrow>{section.eyebrow}</Eyebrow>
-              <SectionTitle as={as} className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+              <SectionTitle as={as} className="text-[2rem] leading-[1.05] sm:text-5xl lg:text-6xl [@media(max-height:30rem)]:text-4xl">
                 {section.title}
               </SectionTitle>
             </div>
-            <div className="space-y-5">
-              {section.text && <p className="text-muted text-lg">{section.text}</p>}
+            <div className="space-y-4 sm:space-y-5">
+              {/* Écran très bas (téléphone en paysage) : l'accroche s'efface, titre et bouton restent */}
+              {section.text && <p className="text-muted sm:text-lg [@media(max-height:30rem)]:hidden">{section.text}</p>}
               {section.cta && <Cta link={section.cta} />}
             </div>
           </div>
