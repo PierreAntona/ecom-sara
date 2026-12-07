@@ -19,7 +19,7 @@ pnpm install
 | `src/config/site.ts` | locale, devise, pays livrés, mention TVA, mise en scène des aperçus IA |
 | `src/app/theme.css` | couleurs (revérifier les contrastes indiqués), rayons |
 | `src/app/fonts.ts` | polices Google (garder les noms de variables CSS) |
-| `src/assets/` | logos en SVG (header, footer) |
+| `src/assets/` | logos en SVG (header, footer), bouton cousu de l'étiquette d'accueil (`badge.svg`) |
 | `src/app/favicon.ico`, `icon.svg`, `apple-icon.png` | icônes d'onglet et d'écran d'accueil |
 | `public/images/email-logo.png` | logo des emails (PNG 360 px de large : les emails ne lisent pas le SVG) |
 | `public/images/og-default.jpg` | image de partage par défaut (1200×630) sur les réseaux sociaux |

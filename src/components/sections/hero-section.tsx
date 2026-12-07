@@ -1,5 +1,7 @@
 import Image from "next/image";
+import badge from "@/assets/badge.svg";
 import type { HeroSection as HeroData } from "@/lib/types";
+import { ScrollProgress } from "../ui/scroll-progress";
 import { Cta, Eyebrow, type HeadingTag, SectionTitle } from "./shared";
 
 export function HeroSection({ section, as, preload }: { section: HeroData; as: HeadingTag; preload: boolean }) {
@@ -78,17 +80,21 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
               <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
             </filter>
           </svg>
-          {/* Étiquette cousue un peu de travers, avec un ruban (le sur-titre) qui dépasse du bord */}
-          <div className="relative max-w-2xl -rotate-[0.6deg] [--stitch-filter:url(#hand-stitch)] split:max-w-5xl md:-rotate-1">
-            {section.eyebrow && (
-              <p className="stitched bg-highlight text-heading absolute -top-3.5 right-6 z-10 rotate-3 px-6 py-1 font-serif text-base italic [--stitch-color:color-mix(in_srgb,var(--color-heading)_45%,transparent)] [--stitch-inset:3px] [--stitch-radius:0] [clip-path:polygon(0_0,100%_0,calc(100%-0.6rem)_50%,100%_100%,0_100%,0.6rem_50%)] sm:right-12 sm:-top-4 sm:text-lg">
-                {section.eyebrow}
-              </p>
-            )}
+          {/* Étiquette cousue un peu de travers, avec le bouton du logo cousu à cheval sur le bord.
+              Au défilement, elle glisse et pivote légèrement, et le bouton tourne (globals.css). */}
+          <ScrollProgress />
+          <div className="scroll-drift relative mx-auto max-w-2xl -rotate-[0.6deg] [--stitch-filter:url(#hand-stitch)] split:max-w-5xl md:-rotate-1">
+            <Image
+              src={badge}
+              alt=""
+              unoptimized
+              className="scroll-spin absolute -top-6 right-5 z-10 size-12 drop-shadow-[0_2px_1.5px_color-mix(in_srgb,var(--color-foreground)_35%,transparent)] sm:-top-8 sm:right-10 sm:size-16 lg:size-[4.5rem] short:-top-5 short:size-11"
+            />
             {/* Deux colonnes (tablette et plus, ou écran très bas), centrées verticalement ;
                 la colonne du titre colle au titre, une couture la sépare du texte */}
             <div className="reveal arch stitched border-heading/45 bg-background textured relative grid gap-3 border p-5 sm:gap-4 sm:p-9 split:grid-cols-[auto_1fr] split:items-center split:gap-0 lg:px-14 lg:py-11">
-              <div className="split:pr-8 lg:pr-10">
+              <div className="space-y-3 split:pr-8 lg:pr-10">
+                <Eyebrow>{section.eyebrow}</Eyebrow>
                 <SectionTitle as={as} className="text-[2rem] leading-[1.05] sm:text-5xl split:max-w-[5.6em] lg:text-6xl short:text-4xl">
                   {section.title}
                 </SectionTitle>

@@ -32,8 +32,9 @@ Docs : docs/PLAN.md (avancement), docs/ARCHITECTURE.md, docs/CONTENU.md, docs/DU
   (navigation en Garamond, soulignée au survol, page courante en trait plein).
   Étiquette cousue du bandeau « panel » : toile de lin (`textured`, `--panel-texture`) et
   couture intérieure en tirets (`stitched`, `--stitch-*`, ondulée par le filtre SVG
-  `--stitch-filter`), étiquette posée de travers avec un ruban rose poudré (sur-titre) qui
-  dépasse du bord ; réservées à cet usage ; contraste du texte vérifié sur le pixel le plus
+  `--stitch-filter`), étiquette posée de travers avec le bouton du logo cousu à cheval sur
+  le bord (`src/assets/badge.svg`) ; au défilement, l'étiquette glisse et se redresse
+  (`scroll-drift`) et le bouton tourne (`scroll-spin`) ; réservées à cet usage ; contraste du texte vérifié sur le pixel le plus
   sombre. Variante `split:` = deux colonnes dès 48 rem de large ou sur écran très bas. Variante `short:` = écran de moins de 30 rem
   de haut (téléphone en paysage). Médaillons ronds pour
   les catégories ; titres entièrement en italique, d'une seule couleur (`*mot*` via

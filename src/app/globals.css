@@ -130,6 +130,50 @@
 }
 
 /*
+ * Mouvement au défilement : pendant le premier écran défilé, `scroll-drift`
+ * remonte un peu et se redresse (l'inclinaison de départ vient de l'élément
+ * lui-même), `scroll-spin` tourne. Ex. étiquette du bandeau d'accueil et son bouton.
+ * En CSS pur là où c'est possible ; ailleurs (Firefox…), même effet via
+ * --page-scroll publié par <ScrollProgress />. Jamais si l'utilisateur demande
+ * moins d'animations.
+ */
+@keyframes scroll-drift {
+  to {
+    translate: 0 -2.5rem;
+    rotate: 1deg;
+  }
+}
+@keyframes scroll-spin {
+  to {
+    rotate: 140deg;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-drift,
+    .scroll-spin {
+      animation: scroll-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+    .scroll-spin {
+      animation-name: scroll-spin;
+    }
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* `transform` s'ajoute à la rotation de départ (propriété `rotate`) */
+    .scroll-drift {
+      transform: translateY(calc(var(--page-scroll, 0) * -2.5rem)) rotate(calc(var(--page-scroll, 0) * 1.75deg));
+    }
+    .scroll-spin {
+      transform: rotate(calc(var(--page-scroll, 0) * 140deg));
+    }
+  }
+}
+
+/*
  * Liens : un seul trait de soulignement pour tout le site (style réglé dans
  * theme.css : --link-line-style). Deux usages seulement :
  *  - `link-action` : liens d'action (« voir plus », « Fermer », « Retirer », liens
