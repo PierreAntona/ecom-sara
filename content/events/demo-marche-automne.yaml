@@ -1,0 +1,23 @@
+title: Marché d'automne de la Croix-Rousse
+published: true
+kind: event
+label: ""
+startDate: "2026-10-11"
+hours: ""
+place: Place de la Croix-Rousse
+city: Lyon 4e
+text: >-
+  Une belle journée sous le soleil, merci à toutes celles et ceux qui sont passés au stand.
+image:
+  src: null
+  alt: ""
+photos:
+  - src: /images/events/demo-marche-automne/1.jpg
+    alt: Trousse au muguet posée sur le stand
+  - src: /images/events/demo-marche-automne/2.jpg
+    alt: Chouchou à cerises présenté sur le stand
+  - src: /images/events/demo-marche-automne/3.jpg
+    alt: Sacoche vache portée par une visiteuse
+cta:
+  label: ""
+  href: ""

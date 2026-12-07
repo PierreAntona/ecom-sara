@@ -1,0 +1,19 @@
+title: Marché de Noël des créateurs
+published: true
+kind: event
+label: ""
+startDate: "2026-12-19"
+endDate: "2026-12-20"
+hours: de 10 h à 19 h
+place: Halle aux grains
+city: Lyon 2e
+text: >-
+  Deux jours pour découvrir toute la collection en vrai, et repartir avec un cadeau cousu
+  main.
+image:
+  src: /images/events/demo-marche-de-noel/affiche.jpg
+  alt: Sacs bananes à volants, rayés, à pois et vichy, suspendus à un séchoir sous un arbre
+photos: []
+cta:
+  label: Voir l'évènement
+  href: https://example.com
