@@ -14,7 +14,7 @@ export function NavLinks({ links, className, linkClassName }: { links: LinkValue
         return (
           <li key={l.href}>
             {current ? (
-              <a href={l.href} aria-current="page" className={`${linkClassName} underline underline-offset-8`}>
+              <a href={l.href} aria-current="page" className={linkClassName}>
                 {l.label}
               </a>
             ) : (

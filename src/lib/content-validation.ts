@@ -38,6 +38,14 @@ export function validateContent(c: Content): string[] {
       for (const img of imgs) if (!img.src || !publicFile(img.src)) errors.push(`Page « ${page.slug || "accueil"} » : image introuvable ${img.src}`);
     }
 
+  for (const e of c.events) {
+    const where = `Rendez-vous « ${e.slug} »`;
+    for (const img of [...(e.image ? [e.image] : []), ...e.photos]) if (!publicFile(img.src)) errors.push(`${where} : image introuvable ${img.src}`);
+    if (e.endDate && !e.startDate) errors.push(`${where} : date de fin sans date de début`);
+    if (e.endDate && e.startDate && e.endDate < e.startDate) errors.push(`${where} : la date de fin précède la date de début`);
+    if (e.kind === "event" && !e.startDate) errors.push(`${where} : un évènement doit avoir une date`);
+  }
+
   if (!c.settings.shippingRates.length) errors.push("Réglages : au moins un tarif de livraison");
   if (c.settings.shippingRates.length > 5) errors.push("Réglages : 5 tarifs de livraison maximum (limite Stripe)");
   return errors;

@@ -46,7 +46,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
       <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl">{collection.title}</h1>
       {collection.description && <p className="text-muted mt-4 max-w-2xl">{collection.description}</p>}
       <ShopNav categories={categories} currentCategory={category?.slug} collections={collections} currentCollection={slug} />
-      <ProductGrid products={products} headingLevel="h2" />
+      <ProductGrid products={products} headingLevel="h2" aboveFold />
     </div>
   );
 }

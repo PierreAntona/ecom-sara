@@ -43,8 +43,13 @@ sections:
         vente](/conditions-generales-de-vente) pour l'exercice de tes droits.
 
 
-        Ce site n'utilise pas de cookies publicitaires ni de traceurs. Le panier est enregistré
+        Ce site n'utilise aucun cookie ni traceur publicitaire. Le panier est enregistré
         uniquement dans ton navigateur.
+
+
+        La fréquentation et la vitesse du site sont mesurées de façon anonyme et agrégée par
+        Vercel (Web Analytics et Speed Insights), sans cookie ni identifiant permanent : aucune
+        donnée ne permet de t'identifier ni de te suivre sur d'autres sites.
 
 
         ## Propriété intellectuelle

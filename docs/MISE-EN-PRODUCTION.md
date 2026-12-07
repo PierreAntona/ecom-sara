@@ -37,6 +37,8 @@ Un compte Stripe par entreprise : l'argent est versé sur l'IBAN de la gérante.
 ## 5. Vercel
 
 - [ ] Projet importé dans la **même équipe** que SaPoésie (un seul abonnement Pro).
+- [ ] Projet → **Analytics** et **Speed Insights** : cliquer *Enable* (le code est déjà
+      en place, rien n'est envoyé tant que ce n'est pas activé). Sans cookie : pas de bandeau.
 - [ ] Variables d'environnement, **environnement Production** :
 
 | Variable | Valeur |

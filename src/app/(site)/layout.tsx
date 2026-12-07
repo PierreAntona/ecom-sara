@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteChrome } from "@/components/layout/site-chrome";
+import { VercelTracking } from "@/components/layout/vercel-tracking";
 import { siteConfig } from "@/config/site";
 import { getSettings } from "@/lib/catalog";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
@@ -30,6 +31,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
     <html lang={siteConfig.lang} className={fontVariables} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         <SiteChrome settings={settings}>{children}</SiteChrome>
+        <VercelTracking />
       </body>
     </html>
   );

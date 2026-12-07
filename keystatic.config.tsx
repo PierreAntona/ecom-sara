@@ -226,6 +226,36 @@ const sections = fields.blocks(
         ),
       }),
     },
+    upcomingEvents: {
+      label: "Prochains rendez-vous / annonces",
+      itemLabel: (p) => p.fields.title.value || "Prochains rendez-vous",
+      schema: fields.object({
+        eyebrow,
+        title: title("Titre (optionnel)"),
+        source: fields.select({
+          label: "Quoi ?",
+          description: "Pris dans « Rendez-vous et annonces ». La section disparaît d'elle-même s'il n'y a rien à venir.",
+          options: [
+            { label: "Évènements et annonces", value: "all" },
+            { label: "Évènements seulement (marchés, salons…)", value: "events" },
+            { label: "Annonces seulement (collections, produits)", value: "announcements" },
+          ],
+          defaultValue: "all",
+        }),
+        limit: fields.integer({ label: "Nombre maximum", description: "1 conseillé : le prochain rendez-vous seulement.", defaultValue: 1 }),
+      }),
+    },
+    pastEvents: {
+      label: "Derniers rendez-vous (photos des stands)",
+      itemLabel: (p) => p.fields.title.value || "Derniers rendez-vous",
+      schema: fields.object({
+        eyebrow,
+        title: title(),
+        intro: fields.text({ label: "Introduction", multiline: true }),
+        limit: fields.integer({ label: "Nombre maximum", defaultValue: 3 }),
+        cta: link("Lien « voir plus »"),
+      }),
+    },
     cta: {
       label: "Appel à l'action",
       itemLabel: (p) => p.fields.title.value || "Appel à l'action",
@@ -257,6 +287,7 @@ export default config({
     navigation: {
       Boutique: ["products", "categories", "collections"],
       Pages: ["homepage", "pages"],
+      Atelier: ["events"],
       Réglages: ["settings"],
     },
   },
@@ -329,6 +360,62 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: "Nom" } }),
         description: fields.text({ label: "Description", multiline: true }),
+      },
+    }),
+
+    events: collection({
+      label: "Rendez-vous et annonces",
+      path: "content/events/*",
+      slugField: "title",
+      format: { data: "yaml" },
+      columns: ["title", "startDate"],
+      schema: {
+        title: fields.slug({
+          name: { label: "Nom", description: "Ex. Marché de Noël des créateurs, Collection printemps", validation: { isRequired: true } },
+        }),
+        published: fields.checkbox({ label: "Visible sur le site", defaultValue: true }),
+        kind: fields.select({
+          label: "Type",
+          options: [
+            { label: "Évènement (marché, salon, atelier…)", value: "event" },
+            { label: "Nouvelle collection", value: "collection" },
+            { label: "Nouveau produit", value: "product" },
+          ],
+          defaultValue: "event",
+        }),
+        label: fields.text({
+          label: "Petit intitulé",
+          description: "Au-dessus du nom. Vide : « Rendez-vous », « Nouvelle collection » ou « Nouveauté » selon le type.",
+        }),
+        startDate: fields.date({
+          label: "Date",
+          description: "Jour de l'évènement ou de la sortie. Vide si pas encore connue : affiché « Bientôt ».",
+        }),
+        endDate: fields.date({ label: "Date de fin", description: "Seulement si l'évènement dure plusieurs jours." }),
+        hours: fields.text({ label: "Horaires", description: "Ex. de 10 h à 18 h" }),
+        place: fields.text({ label: "Lieu", description: "Ex. Halle aux grains" }),
+        city: fields.text({ label: "Ville ou adresse", description: "Ex. Lyon 2e" }),
+        text: fields.text({ label: "Texte", multiline: true }),
+        image: fields.object(
+          {
+            src: fields.image({ label: "Image", directory: "public/images/events", publicPath: "/images/events/" }),
+            alt: fields.text({ label: "Description de l'image", description: "Ce que montre la photo (affiche, aperçu du produit…)." }),
+          },
+          { label: "Image d'annonce", description: "Affiche, aperçu de la collection… Optionnelle pour un évènement (sinon, 1re photo du stand)." },
+        ),
+        photos: fields.array(
+          fields.object({
+            src: fields.image({ label: "Photo", directory: "public/images/events", publicPath: "/images/events/", validation: { isRequired: true } }),
+            alt: fields.text({ label: "Description de la photo", description: "Ex. « Stand de sacs fleuris sous un barnum blanc »" }),
+          }),
+          {
+            label: "Photos du stand",
+            description: "À ajouter après l'évènement : affichées dans la section « Derniers rendez-vous » (6 max).",
+            itemLabel: (p) => p.fields.alt.value || "Photo",
+            validation: { length: { max: 6 } },
+          },
+        ),
+        cta: link("Bouton (ex. page de l'évènement, collection, produit)"),
       },
     }),
 

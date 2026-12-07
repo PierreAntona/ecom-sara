@@ -41,13 +41,13 @@ export function MobileMenu({ links }: { links: LinkValue[] }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="menu-mobile"
-        className="-ml-2 flex min-h-11 items-center px-2 font-serif text-lg underline-offset-8 hover:underline"
+        className="link-line -ml-2 flex min-h-11 items-center px-2 font-serif text-lg hover:underline"
       >
         {open ? "Fermer" : "Menu"}
         {open && <span className="sr-only"> le menu</span>}
       </button>
       <nav id="menu-mobile" aria-label="Menu principal" hidden={!open} className="bg-background border-border absolute inset-x-0 top-full border-b shadow-sm">
-        <NavLinks links={links} className="container-site flex flex-col py-4 font-serif text-2xl" linkClassName="flex min-h-12 items-center" />
+        <NavLinks links={links} className="container-site flex flex-col py-4 font-serif text-2xl" linkClassName="link-line flex min-h-12 items-center hover:underline" />
       </nav>
     </div>
   );

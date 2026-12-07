@@ -10,9 +10,11 @@ content/
 ├─ pages/*.yaml           à propos, CGV, mentions légales…
 ├─ categories/*.yaml      Sacs, Pochettes, Trousses, Chouchous, Protège-livres
 ├─ collections/*.yaml     sous-ensembles (ex. « Des filles et des fleurs »)
-└─ products/<slug>.md     un fichier par produit (infos en en-tête + description)
+├─ products/<slug>.md     un fichier par produit (infos en en-tête + description)
+└─ events/*.yaml          rendez-vous (marchés…) et annonces (collection, produit à venir)
 public/images/
 ├─ products/<slug>/       images des produits
+├─ events/<slug>/         affiches et photos des stands
 └─ pages/                 photos des pages
 ```
 
@@ -56,6 +58,30 @@ l'accueil**, **Disponible** (par choix), **Prix barré**, **Frais de port inclus
 > ⚠️ Ne pas renommer le libellé d'un choix (ex. « A4 ») d'un produit en ligne : il sert
 > d'identifiant dans les paniers en cours.
 
+## Rendez-vous et annonces
+
+Admin → **Rendez-vous et annonces** → **Ajouter**. Un même type de fiche sert pour :
+- un **évènement** (marché de créateurs, salon…) : nom, **date** (et date de fin s'il dure
+  plusieurs jours), horaires, lieu, ville, texte, éventuellement un bouton (page de
+  l'évènement) ;
+- l'annonce d'une **nouvelle collection** ou d'un **nouveau produit** : la date est
+  optionnelle (sans date, le site affiche « Bientôt »).
+
+Où ça s'affiche, sans rien faire de plus :
+
+| Section | Page | Contenu |
+| --- | --- | --- |
+| Prochains rendez-vous / annonces | accueil, sous les catégories | le prochain rendez-vous (ou plusieurs, du plus proche au plus lointain : nombre réglable), en carte paysage ; la section disparaît s'il n'y a rien à venir |
+| Derniers rendez-vous | L'atelier | les derniers évènements passés, avec les **photos du stand** (6 max par évènement) |
+
+Après un marché : rouvrir sa fiche et ajouter les **photos du stand** (avec leur
+description). Il passe tout seul de l'accueil à la page « L'atelier » le lendemain de sa
+date de fin.
+
+> Les pages sont générées à chaque mise en ligne. Un rendez-vous terminé est masqué
+> d'office dans le navigateur, mais n'apparaît dans « Derniers rendez-vous » qu'à la mise
+> en ligne suivante (n'importe quelle modification enregistrée dans l'admin suffit).
+
 ## Pages et sections
 
 Chaque page est une pile de **sections** (bouton *Add*, glisser-déposer pour réordonner) :
@@ -72,6 +98,8 @@ Chaque page est une pile de **sections** (bouton *Add*, glisser-déposer pour r�
 | Manifeste | une lettre signée avec cachet + les valeurs |
 | Grande phrase / Valeurs | variantes plus simples |
 | Appel à l'action | bloc foncé avec bouton |
+| Prochains rendez-vous / annonces | évènements et/ou annonces à venir (cf. ci-dessus) |
+| Derniers rendez-vous | évènements passés et photos des stands (cf. ci-dessus) |
 
 Dans les titres, `*un mot*` s'affiche en italique (accent typographique).
 

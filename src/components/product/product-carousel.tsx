@@ -40,7 +40,7 @@ export function ProductCarousel({ label, children }: { label: string; children: 
     el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: reduce ? "auto" : "smooth" });
   };
 
-  const nav = "flex min-h-11 items-center px-2 font-serif text-lg italic underline-offset-4 transition-opacity hover:underline disabled:opacity-30 disabled:hover:no-underline";
+  const nav = "link-action flex min-h-11 items-center px-2 text-lg transition-opacity disabled:no-underline disabled:opacity-30";
 
   return (
     <div role="region" aria-roledescription="carrousel" aria-label={label}>

@@ -28,7 +28,7 @@ export function TextImageSection({ section, as }: { section: TextImageData; as: 
         ) : null}
         {section.cta && (
           <div className="pt-2">
-            <Cta link={section.cta} variant="outline" />
+            <Cta link={section.cta} variant="link" />
           </div>
         )}
       </div>

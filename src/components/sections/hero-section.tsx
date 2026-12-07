@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { HeroSection as HeroData } from "@/lib/types";
 import { Cta, Eyebrow, type HeadingTag, SectionTitle } from "./shared";
 
-export function HeroSection({ section, as, priority }: { section: HeroData; as: HeadingTag; priority: boolean }) {
+export function HeroSection({ section, as, preload }: { section: HeroData; as: HeadingTag; preload: boolean }) {
   // Grand titre centré puis photo panoramique
   if (section.variant === "editorial") {
     return (
@@ -21,7 +21,7 @@ export function HeroSection({ section, as, priority }: { section: HeroData; as: 
         </div>
         <div className="container-site mt-10 md:mt-16">
           <div className="rounded-card relative aspect-[4/5] overflow-hidden sm:aspect-[3/2] lg:aspect-[21/9]">
-            <Image src={section.image.src} alt={section.image.alt} fill priority={priority} sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
+            <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -35,7 +35,7 @@ export function HeroSection({ section, as, priority }: { section: HeroData; as: 
   if (section.variant === "overlay") {
     return (
       <section className="relative isolate flex min-h-[clamp(30rem,85svh,52rem)] items-end overflow-hidden lg:items-center">
-        <Image src={section.image.src} alt={section.image.alt} fill priority={priority} sizes="100vw" className="-z-10 object-cover" />
+        <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="100vw" className="-z-10 object-cover" />
         <div
           aria-hidden
           className="from-foreground/85 via-foreground/70 to-foreground/65 lg:to-foreground/10 absolute inset-0 -z-10 bg-linear-to-t via-60% lg:bg-linear-to-r lg:via-55%"
@@ -80,7 +80,7 @@ export function HeroSection({ section, as, priority }: { section: HeroData; as: 
             <div aria-hidden className="arch border-accent/25 absolute inset-0 translate-x-4 -translate-y-4 border md:translate-x-6 md:-translate-y-6" />
             <div aria-hidden className="bg-highlight/60 absolute -bottom-6 -left-6 size-28 rounded-full blur-2xl md:size-40" />
             <div className="arch relative aspect-[4/5]">
-              <Image src={section.image.src} alt={section.image.alt} fill priority={priority} sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
+              <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@ export function HeroSection({ section, as, priority }: { section: HeroData; as: 
         </div>
         <div className="relative mx-auto aspect-(--frame-ornament-ratio) w-full max-w-md lg:max-w-lg">
           <div className="absolute inset-x-(--frame-ornament-inset-x) inset-y-(--frame-ornament-inset-y)">
-            <Image src={section.image.src} alt={section.image.alt} fill priority={priority} sizes="(min-width: 768px) 35vw, 80vw" className="object-cover" />
+            <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="(min-width: 768px) 35vw, 80vw" className="object-cover" />
           </div>
           <div aria-hidden className="ornament-frame text-accent/80 absolute inset-0" />
         </div>
@@ -121,7 +121,7 @@ export function HeroSection({ section, as, priority }: { section: HeroData; as: 
         <Cta link={section.cta} />
       </div>
       <div className="rounded-card relative aspect-[4/5] overflow-hidden">
-        <Image src={section.image.src} alt={section.image.alt} fill priority={priority} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
       </div>
     </section>
   );

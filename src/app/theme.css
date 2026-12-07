@@ -63,14 +63,15 @@
   --emphasis-color: inherit;
   --emphasis-style: italic;
 
-  /* Boutons : capitales espacées, sans fond, en « étiquette » (double filet,
-     coins coupés) comme le cadre signature */
-  --button-transform: uppercase;
-  --button-tracking: 0.14em;
+  /* Boutons : texte courant (police du corps, casse normale), sans fond, en
+     « étiquette » (double filet, coins coupés) comme le cadre signature */
+  --button-transform: none;
+  --button-tracking: normal;
   --button-line-style: double;
   --button-line-width: 3px;
   --button-corner-shape: bevel;
-  /* Liens « voir plus » : soulignement en pointillés, comme un point de couture */
+  /* Liens (utilitaires link-action / link-line) : soulignement en tirets, comme un
+     point de couture ; trait plein au survol des liens d'action */
   --link-line-style: dashed;
 
   /* Cadre ornemental à rinceaux (variante de bandeau « framed », utilitaire `ornament-frame`) :

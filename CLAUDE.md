@@ -25,8 +25,11 @@ Docs : docs/PLAN.md (avancement), docs/ARCHITECTURE.md, docs/CONTENU.md, docs/DU
   déclinaisons du bordeaux du logo (titres bordeaux, accent lie-de-vin, fonds rose thé et
   rose poudré), sans autre couleur ; EB Garamond italique + DM Sans.
   Cadre signature = utilitaire `arch` (forme et trait réglés dans `theme.css` : étiquette
-  ancienne, coins coupés, double filet), à doser. Boutons sans fond, même double filet ;
-  liens « voir plus » en Garamond italique soulignés en pointillés. Médaillons ronds pour
+  ancienne, coins coupés, double filet), à doser. Boutons sans fond, même double filet,
+  texte en DM Sans casse normale. Liens : deux styles seulement (utilitaires de
+  `globals.css`, trait réglé dans `theme.css`) — `link-action` (« voir plus », « Fermer »,
+  liens des textes : Garamond italique souligné en tirets) et `link-line` + `hover:underline`
+  (navigation en Garamond, soulignée au survol, page courante en trait plein). Médaillons ronds pour
   les catégories ; titres entièrement en italique, d'une seule couleur (`*mot*` via
   `withEmphasis` n'a aucun effet visible, réglable dans `theme.css`). Codes de l'ancien :
   du texte plutôt que des icônes (« Mon panier (2) », « Menu », « Fermer »), chiffres

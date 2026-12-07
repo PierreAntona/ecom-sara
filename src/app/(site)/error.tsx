@@ -17,7 +17,7 @@ export default function SiteError({ error, reset }: { error: Error & { digest?: 
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button onClick={reset}>Réessayer</Button>
-        <ButtonLink href="/" variant="outline">
+        <ButtonLink href="/" variant="link">
           Retour à l&apos;accueil
         </ButtonLink>
       </div>

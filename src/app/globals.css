@@ -85,8 +85,7 @@
     margin-top: 1.5em;
   }
   & a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    @apply link-action text-accent;
   }
   & ul {
     list-style: disc;
@@ -122,6 +121,40 @@
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
     }
+  }
+}
+
+/*
+ * Liens : un seul trait de soulignement pour tout le site (style réglé dans
+ * theme.css : --link-line-style). Deux usages seulement :
+ *  - `link-action` : liens d'action (« voir plus », « Fermer », « Retirer », liens
+ *    dans les textes…) — police des titres en italique, toujours soulignés,
+ *    trait plein et plus épais au survol ;
+ *  - `link-line` + `hover:underline` (ou `group-hover:underline`) : navigation
+ *    (menus, pied de page, fil d'Ariane, filtres, titres de cartes), soulignée
+ *    seulement au survol ou pour la page courante.
+ */
+@utility link-line {
+  text-decoration-style: var(--link-line-style, solid);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  /* Page courante : toujours soulignée, trait plein (distinct du survol) */
+  &[aria-current="page"] {
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+  }
+}
+
+@utility link-action {
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-decoration-line: underline;
+  text-decoration-style: var(--link-line-style, solid);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  &:hover {
+    text-decoration-style: solid;
+    text-decoration-thickness: 2px;
   }
 }
 

@@ -20,7 +20,7 @@ export default async function GlobalNotFound() {
             <p className="text-muted mt-4">Cette page n&apos;existe pas, ou plus.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ButtonLink href="/">Retour à l&apos;accueil</ButtonLink>
-              <ButtonLink href={siteConfig.routes.shop} variant="outline">
+              <ButtonLink href={siteConfig.routes.shop} variant="link">
                 Voir les créations
               </ButtonLink>
             </div>

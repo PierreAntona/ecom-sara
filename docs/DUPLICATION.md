@@ -28,7 +28,7 @@ pnpm install
 | `keystatic.config.tsx` | nom affiché dans l'admin (`ui.brand.name`) |
 
 Pour repartir de zéro : supprimer `content/products/*`, `content/collections/*`,
-`public/images/products/*`, adapter catégories, pages et réglages via `pnpm dev` +
+`content/events/*`, `public/images/products/*`, `public/images/events/*`, adapter catégories, pages et réglages via `pnpm dev` +
 `/keystatic`. `pnpm test` signale tout ce qui manque ou est incohérent.
 
 ## 3. Services
@@ -46,7 +46,8 @@ Pour repartir de zéro : supprimer `content/products/*`, `content/collections/*`
 3. Ajouter le domaine.
 4. Webhook Stripe → `https://<domaine>/api/webhooks/stripe`
    (événements `checkout.session.completed`, `checkout.session.async_payment_succeeded`).
-5. Mettre à jour les **mentions légales** (éditeur, hébergeur) et les **CGV**.
+5. Projet Vercel → activer **Analytics** et **Speed Insights** (déjà intégrés au code).
+6. Mettre à jour les **mentions légales** (éditeur, hébergeur, mesure d'audience) et les **CGV**.
 
 ## Partager les améliorations entre boutiques
 
