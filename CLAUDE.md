@@ -31,8 +31,10 @@ Docs : docs/PLAN.md (avancement), docs/ARCHITECTURE.md, docs/CONTENU.md, docs/DU
   liens des textes : Garamond italique souligné en tirets) et `link-line` + `hover:underline`
   (navigation en Garamond, soulignée au survol, page courante en trait plein).
   Étiquette cousue du bandeau « panel » : toile de lin (`textured`, `--panel-texture`) et
-  couture intérieure en tirets (`stitched`, `--stitch-*`), réservées à cet usage ; contraste
-  du texte vérifié sur le pixel le plus sombre. Variante `short:` = écran de moins de 30 rem
+  couture intérieure en tirets (`stitched`, `--stitch-*`, ondulée par le filtre SVG
+  `--stitch-filter`), étiquette posée de travers avec un ruban rose poudré (sur-titre) qui
+  dépasse du bord ; réservées à cet usage ; contraste du texte vérifié sur le pixel le plus
+  sombre. Variante `split:` = deux colonnes dès 48 rem de large ou sur écran très bas. Variante `short:` = écran de moins de 30 rem
   de haut (téléphone en paysage). Médaillons ronds pour
   les catégories ; titres entièrement en italique, d'une seule couleur (`*mot*` via
   `withEmphasis` n'a aucun effet visible, réglable dans `theme.css`). Codes de l'ancien :

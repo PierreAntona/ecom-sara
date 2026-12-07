@@ -3,6 +3,8 @@
 
 /* Écran très bas (téléphone en paysage) : mises en page compactes, ex. `short:hidden` */
 @custom-variant short (@media (max-height: 30rem));
+/* Mise en page en deux colonnes dès la tablette, ou sur écran très bas (ex. étiquette du bandeau) */
+@custom-variant split (@media (width >= 48rem) or (max-height: 30rem));
 
 @layer base {
   html {
@@ -194,11 +196,11 @@
 /*
  * Couture intérieure : un point de couture qui suit la forme de l'élément, en
  * retrait du bord, comme une étiquette cousue (style, retrait, couleur et arrondi
- * dans theme.css : --stitch-*). L'élément doit avoir la forme `arch` pour que la
- * couture suive ses coins.
+ * dans theme.css : --stitch-*). L'élément doit être positionné (`relative`,
+ * `absolute`…) ; avec la forme `arch`, la couture suit ses coins. --stitch-filter
+ * peut pointer vers un filtre SVG de la page (couture irrégulière, faite main).
  */
 @utility stitched {
-  position: relative;
   &::before {
     content: "";
     position: absolute;
@@ -206,6 +208,7 @@
     border: 1px var(--stitch-style, dashed) var(--stitch-color, currentColor);
     border-radius: var(--stitch-radius, 0);
     corner-shape: var(--arch-corner-shape, round);
+    filter: var(--stitch-filter, none);
     pointer-events: none;
   }
 }

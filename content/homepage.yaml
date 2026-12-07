@@ -6,6 +6,7 @@ sections:
   - discriminant: hero
     value:
       variant: panel
+      eyebrow: Petites séries
       title: Des sacs et des petites choses *cousues main*
       text: >-
         Sacs, pochettes, trousses, chouchous et protège-livres imaginés et fabriqués à l'atelier,

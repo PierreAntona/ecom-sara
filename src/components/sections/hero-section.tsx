@@ -71,20 +71,33 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
           <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="100vw" className="object-cover" />
         </div>
         <div className="container-site relative -mt-12 pb-3 sm:-mt-20 md:-mt-24 lg:-mt-28">
-          {/* Étiquette cousue : couture intérieure, une couture sépare le titre du texte.
-              À partir de la tablette (ou sur écran très bas) : large et basse, deux colonnes
-              centrées verticalement l'une par rapport à l'autre. */}
-          <div className="reveal arch stitched border-heading/45 bg-background textured grid max-w-2xl gap-3 border p-5 sm:gap-4 sm:p-9 md:max-w-5xl md:grid-cols-[1.15fr_1fr] md:items-center md:gap-0 lg:px-14 lg:py-11 short:max-w-5xl short:grid-cols-[1.15fr_1fr] short:items-center short:gap-0">
-            <div className="space-y-3 sm:space-y-4 md:pr-10 lg:pr-12 short:pr-8">
-              <Eyebrow>{section.eyebrow}</Eyebrow>
-              <SectionTitle as={as} className="text-[2rem] leading-[1.05] sm:text-5xl lg:text-6xl short:text-4xl">
-                {section.title}
-              </SectionTitle>
-            </div>
-            <div className="border-accent/45 space-y-3 border-t border-dashed pt-3 sm:space-y-5 sm:pt-5 md:border-t-0 md:border-l md:py-2 md:pl-10 lg:pl-12 short:border-t-0 short:border-l short:pt-0 short:pl-8">
-              {/* Accroche à la façon d'un mot écrit à la main ; s'efface sur écran très bas */}
-              {section.text && <p className="text-muted font-serif text-lg leading-snug italic sm:text-2xl short:hidden">{section.text}</p>}
-              {section.cta && <Cta link={section.cta} />}
+          {/* Filtre « fait main » : ondule légèrement les coutures (jamais le texte) */}
+          <svg aria-hidden focusable="false" className="absolute size-0">
+            <filter id="hand-stitch" filterUnits="userSpaceOnUse" x="-20" y="-20" width="4000" height="4000">
+              <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" />
+              <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </svg>
+          {/* Étiquette cousue un peu de travers, avec un ruban (le sur-titre) qui dépasse du bord */}
+          <div className="relative max-w-2xl -rotate-[0.6deg] [--stitch-filter:url(#hand-stitch)] split:max-w-5xl md:-rotate-1">
+            {section.eyebrow && (
+              <p className="stitched bg-highlight text-heading absolute -top-3.5 right-6 z-10 rotate-3 px-6 py-1 font-serif text-base italic [--stitch-color:color-mix(in_srgb,var(--color-heading)_45%,transparent)] [--stitch-inset:3px] [--stitch-radius:0] [clip-path:polygon(0_0,100%_0,calc(100%-0.6rem)_50%,100%_100%,0_100%,0.6rem_50%)] sm:right-12 sm:-top-4 sm:text-lg">
+                {section.eyebrow}
+              </p>
+            )}
+            {/* Deux colonnes (tablette et plus, ou écran très bas), centrées verticalement ;
+                la colonne du titre colle au titre, une couture la sépare du texte */}
+            <div className="reveal arch stitched border-heading/45 bg-background textured relative grid gap-3 border p-5 sm:gap-4 sm:p-9 split:grid-cols-[auto_1fr] split:items-center split:gap-0 lg:px-14 lg:py-11">
+              <div className="split:pr-8 lg:pr-10">
+                <SectionTitle as={as} className="text-[2rem] leading-[1.05] sm:text-5xl split:max-w-[5.6em] lg:text-6xl short:text-4xl">
+                  {section.title}
+                </SectionTitle>
+              </div>
+              <div className="before:border-accent/45 relative space-y-3 pt-4 before:absolute before:inset-x-0 before:top-0 before:border-t before:border-dashed before:[filter:var(--stitch-filter)] sm:space-y-5 sm:pt-5 split:py-2 split:pl-8 split:before:inset-x-auto split:before:inset-y-0 split:before:left-0 split:before:border-t-0 split:before:border-l lg:pl-10">
+                {/* Accroche à la façon d'un mot écrit à la main ; s'efface sur écran très bas */}
+                {section.text && <p className="text-muted font-serif text-lg leading-snug italic sm:text-2xl short:hidden">{section.text}</p>}
+                {section.cta && <Cta link={section.cta} />}
+              </div>
             </div>
           </div>
         </div>
