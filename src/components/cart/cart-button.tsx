@@ -11,7 +11,7 @@ export function CartButton() {
       type="button"
       onClick={open}
       aria-haspopup="dialog"
-      className="-mr-2 flex min-h-11 items-center gap-1 px-2 font-serif text-lg underline-offset-8 hover:underline"
+      className="-mr-2 flex min-h-11 items-center gap-1 px-2 font-serif text-lg link-line hover:underline"
     >
       <span aria-hidden>
         <span className="hidden sm:inline">Mon panier</span>

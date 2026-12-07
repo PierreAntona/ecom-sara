@@ -23,7 +23,7 @@ export default async function ShopPage() {
         {products.length} création{products.length > 1 ? "s" : ""}
       </p>
       <ShopNav categories={categories} />
-      <ProductGrid products={products} headingLevel="h2" />
+      <ProductGrid products={products} headingLevel="h2" aboveFold />
     </div>
   );
 }

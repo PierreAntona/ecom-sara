@@ -19,14 +19,14 @@ export function Header({ settings }: { settings: Settings }) {
           <MobileMenu links={settings.mainNav} />
 
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0">
-            <Image src={logo} alt={`${settings.name} — accueil`} priority unoptimized className="h-11 w-auto md:h-14" />
+            <Image src={logo} alt={`${settings.name} — accueil`} loading="eager" unoptimized className="h-11 w-auto md:h-14" />
           </Link>
 
           <nav aria-label="Menu principal" className="hidden md:block">
             <NavLinks
               links={settings.mainNav}
               className="flex items-center gap-8 font-serif text-lg"
-              linkClassName="flex min-h-11 items-center underline-offset-8 hover:underline"
+              linkClassName="link-line flex min-h-11 items-center hover:underline"
             />
           </nav>
 

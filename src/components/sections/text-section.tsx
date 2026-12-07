@@ -58,7 +58,7 @@ function Toc({ headings }: { headings: { text: string; id: string }[] }) {
     <ol className="border-border space-y-1 border-l text-sm">
       {headings.map((h) => (
         <li key={h.id}>
-          <a href={`#${h.id}`} className="hover:border-accent -ml-px block border-l-2 border-transparent py-1.5 pl-3 hover:underline">
+          <a href={`#${h.id}`} className="link-line hover:border-accent -ml-px block border-l-2 border-transparent py-1.5 pl-3 hover:underline">
             {h.text}
           </a>
         </li>

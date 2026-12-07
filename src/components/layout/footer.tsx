@@ -19,10 +19,10 @@ export function Footer({ settings }: { settings: Settings }) {
 
         <nav aria-label="Pied de page">
           <h2 className="mb-2 text-xl">Informations</h2>
-          <ul className="space-y-1 text-sm">
+          <ul className="space-y-1 font-serif text-lg">
             {settings.footerNav.map((l) => (
               <li key={l.href}>
-                <SmartLink href={l.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline md:min-h-8">
+                <SmartLink href={l.href} className="inline-flex min-h-11 items-center link-line hover:underline md:min-h-8">
                   {l.label}
                 </SmartLink>
               </li>
@@ -32,15 +32,15 @@ export function Footer({ settings }: { settings: Settings }) {
 
         <div>
           <h2 className="mb-2 text-xl">Contact</h2>
-          <ul className="space-y-1 text-sm">
+          <ul className="space-y-1 font-serif text-lg">
             <li>
-              <a href={`mailto:${settings.contactEmail}`} className="inline-flex min-h-11 items-center break-all underline-offset-4 hover:underline md:min-h-8">
+              <a href={`mailto:${settings.contactEmail}`} className="inline-flex min-h-11 items-center break-all link-line hover:underline md:min-h-8">
                 {settings.contactEmail}
               </a>
             </li>
             {settings.socials.map((s) => (
               <li key={s.href}>
-                <SmartLink href={s.href} className="min-h-11 underline-offset-4 hover:underline md:min-h-8">
+                <SmartLink href={s.href} className="min-h-11 link-line hover:underline md:min-h-8">
                   {s.label}
                 </SmartLink>
               </li>

@@ -45,7 +45,7 @@ export function AnnouncementBar({ message }: { message: string }) {
   return (
     <div className="bg-secondary relative flex items-center justify-center px-16 py-1.5 text-center text-xs sm:text-sm">
       <p>{message}</p>
-      <button type="button" onClick={dismiss} className="absolute right-2 min-h-8 px-2 font-serif italic underline underline-offset-4 hover:decoration-2">
+      <button type="button" onClick={dismiss} className="link-action absolute right-2 min-h-8 px-2">
         Fermer<span className="sr-only"> le message</span>
       </button>
     </div>

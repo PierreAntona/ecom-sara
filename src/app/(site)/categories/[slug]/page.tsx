@@ -28,7 +28,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
       <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl">{category.title}</h1>
       {category.description && <p className="text-muted mt-4 max-w-2xl text-lg">{category.description}</p>}
       <ShopNav categories={categories} currentCategory={slug} collections={collections} />
-      <ProductGrid products={products} headingLevel="h2" />
+      <ProductGrid products={products} headingLevel="h2" aboveFold />
     </div>
   );
 }

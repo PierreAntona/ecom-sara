@@ -21,6 +21,11 @@ sections:
   - discriminant: categories
     value:
       title: Que cherches-tu *aujourd'hui* ?
+  - discriminant: upcomingEvents
+    value:
+      title: Le prochain *rendez-vous*
+      source: all
+      limit: 1
   - discriminant: productGrid
     value:
       title: Les *favoris* de l'atelier

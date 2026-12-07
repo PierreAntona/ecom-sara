@@ -43,7 +43,7 @@ export function QuoteSection({ section }: { section: QuoteData }) {
 
 // ─── En-tête de section centré, réutilisé ────────────────────
 
-function CenteredHeader({ eyebrow, title, intro, as }: { eyebrow?: string; title: string; intro?: string; as: HeadingTag }) {
+export function CenteredHeader({ eyebrow, title, intro, as }: { eyebrow?: string; title: string; intro?: string; as: HeadingTag }) {
   return (
     <div className="reveal mx-auto mb-10 max-w-2xl text-center md:mb-16">
       <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
@@ -82,7 +82,7 @@ export function OffersSection({ section, as }: { section: OffersData; as: Headin
               <h3 className="mt-12 text-3xl md:text-4xl">{withEmphasis(item.title)}</h3>
               <p className="text-muted mt-3 max-w-sm text-lg">{item.text}</p>
               {item.cta && (
-                <SmartLink href={item.cta.href} className={buttonClass("outline", "mt-5")}>
+                <SmartLink href={item.cta.href} className={buttonClass("link", "mt-5")}>
                   {item.cta.label}
                 </SmartLink>
               )}
@@ -205,7 +205,7 @@ export function CategoriesSection({ section, as }: { section: CategoriesData; as
                   />
                 )}
               </div>
-              <h3 className="mt-4 text-2xl underline-offset-4 group-hover:underline">{c.title}</h3>
+              <h3 className="link-line mt-4 text-2xl group-hover:underline">{c.title}</h3>
               <p className="text-muted text-sm">
                 {c.count} création{c.count > 1 ? "s" : ""}
               </p>
@@ -240,7 +240,7 @@ export function CtaSection({ section, as }: { section: CtaData; as: HeadingTag }
             </SmartLink>
           )}
           {section.secondaryCta && (
-            <SmartLink href={section.secondaryCta.href} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 focus-visible:outline-accent-foreground">
+            <SmartLink href={section.secondaryCta.href} className="link-action inline-flex min-h-11 items-center text-lg focus-visible:outline-accent-foreground">
               {section.secondaryCta.label}
             </SmartLink>
           )}

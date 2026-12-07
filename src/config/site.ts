@@ -25,6 +25,8 @@ function resolveSiteUrl() {
 export const siteConfig = {
   url: resolveSiteUrl(),
   locale: "fr-FR",
+  /** Fuseau de la boutique : décide si un rendez-vous est passé ou à venir. */
+  timeZone: "Europe/Paris",
   /** Langue HTML + langue de la page Stripe Checkout. */
   lang: "fr" as const,
   currency: "eur" as const,

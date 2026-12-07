@@ -47,7 +47,7 @@ export function ShopNav({
       </nav>
       {collections.length > 1 && (
         <nav aria-label="Collections">
-          <ul role="list" className="-mx-4 flex gap-x-5 overflow-x-auto px-4 text-sm md:mx-0 md:flex-wrap md:px-0">
+          <ul role="list" className="-mx-4 flex gap-x-5 overflow-x-auto px-4 font-serif text-lg md:mx-0 md:flex-wrap md:px-0">
             {collections.map((c) => {
               const active = c.slug === currentCollection;
               return (
@@ -55,7 +55,7 @@ export function ShopNav({
                   <Link
                     href={r.collection(c.slug)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-11 items-center underline-offset-8 hover:underline ${active ? "underline decoration-2" : "text-muted"}`}
+                    className={`link-line flex min-h-11 items-center hover:underline ${active ? "" : "text-muted"}`}
                   >
                     {c.title}
                   </Link>

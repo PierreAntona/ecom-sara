@@ -33,6 +33,14 @@ sections:
       cta:
         label: Découvrir la boutique
         href: /products
+  - discriminant: pastEvents
+    value:
+      eyebrow: Sur les marchés
+      title: Les derniers *rendez-vous*
+      intro: >-
+        L'atelier sort parfois de chez lui : quelques souvenirs des derniers marchés de
+        créateurs.
+      limit: 3
   - discriminant: cta
     value:
       title: Une envie, une *question* ?

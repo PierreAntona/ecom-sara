@@ -18,7 +18,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
     return (
       <div className="py-12 text-center">
         <p className="text-muted">Ton panier est vide.</p>
-        <Link href={siteConfig.routes.shop} onClick={onNavigate} className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">
+        <Link href={siteConfig.routes.shop} onClick={onNavigate} className="link-action text-accent mt-4 inline-flex min-h-11 items-center text-lg">
           Découvrir les créations
         </Link>
       </div>
@@ -37,7 +37,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex items-start justify-between gap-2">
-                  <Link href={siteConfig.routes.product(l.slug)} onClick={onNavigate} className="font-serif text-lg leading-tight underline-offset-4 hover:underline">
+                  <Link href={siteConfig.routes.product(l.slug)} onClick={onNavigate} className="link-line font-serif text-lg leading-tight hover:underline">
                     {l.title}
                   </Link>
                   <span className="shrink-0 text-sm tabular-nums">{formatPrice(l.unitPrice * l.quantity)}</span>
@@ -71,7 +71,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
                       <span className="sr-only">Augmenter la quantité</span>
                     </button>
                   </div>
-                  <button type="button" onClick={() => remove(l.slug, l.variantId)} className="text-muted min-h-11 px-1 text-sm underline underline-offset-4">
+                  <button type="button" onClick={() => remove(l.slug, l.variantId)} className="link-action text-muted min-h-11 px-1">
                     Retirer<span className="sr-only"> {name} du panier</span>
                   </button>
                 </div>

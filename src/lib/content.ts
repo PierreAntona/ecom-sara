@@ -1,6 +1,8 @@
 import "server-only";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../keystatic.config";
+import { siteConfig } from "@/config/site";
+import { selectPast, selectUpcoming, todayIso, type UpcomingSource } from "./events";
 import type {
   Category,
   Collection,
@@ -11,6 +13,7 @@ import type {
   ProductDetail,
   Section,
   Settings,
+  ShopEvent,
 } from "./types";
 
 /**
@@ -44,16 +47,19 @@ export type Content = {
   collections: Collection[];
   pages: Page[];
   home: Page;
+  /** Rendez-vous et annonces publiés (à venir et passés). */
+  events: ShopEvent[];
 };
 
 async function load(): Promise<Content> {
-  const [settingsRaw, homeRaw, productEntries, categoryEntries, collectionEntries, pageEntries] = await Promise.all([
+  const [settingsRaw, homeRaw, productEntries, categoryEntries, collectionEntries, pageEntries, eventEntries] = await Promise.all([
     reader.singletons.settings.readOrThrow(),
     reader.singletons.homepage.readOrThrow(),
     reader.collections.products.all({ resolveLinkedFiles: true }),
     reader.collections.categories.all(),
     reader.collections.collections.all(),
     reader.collections.pages.all(),
+    reader.collections.events.all(),
   ]);
 
   const categoriesBase = categoryEntries
@@ -104,6 +110,29 @@ async function load(): Promise<Content> {
     .sort((a, b) => a.title.localeCompare(b.title));
 
   const bySlug = new Map(products.map((p) => [p.slug, p]));
+
+  const events: ShopEvent[] = eventEntries
+    .filter(({ entry }) => entry.published)
+    .map(({ slug, entry }) => {
+      const image = entry.image.src ? toImage(entry.image) : undefined;
+      return {
+        slug,
+        kind: entry.kind as ShopEvent["kind"],
+        label: opt(entry.label),
+        title: entry.title,
+        startDate: entry.startDate ?? undefined,
+        endDate: entry.endDate ?? undefined,
+        hours: opt(entry.hours),
+        place: opt(entry.place),
+        city: opt(entry.city),
+        text: opt(entry.text),
+        image,
+        photos: entry.photos.map(toImage).filter((i) => i.src),
+        cta: toLink(entry.cta),
+      };
+    });
+  // « À venir » / « passé » décidé au build (le navigateur masque ensuite ce qui est dépassé)
+  const today = todayIso(siteConfig.timeZone);
 
   type RawSections = (typeof homeRaw)["sections"];
   const toSections = (raw: RawSections): Section[] =>
@@ -200,6 +229,26 @@ async function load(): Promise<Content> {
           const b = block.value as Extract<RawSections[number], { discriminant: "cta" }>["value"];
           return { type: "cta", title: b.title, text: opt(b.text), cta: toLink(b.cta), secondaryCta: toLink(b.secondaryCta) };
         }
+        case "upcomingEvents": {
+          const b = block.value as Extract<RawSections[number], { discriminant: "upcomingEvents" }>["value"];
+          return {
+            type: "upcomingEvents",
+            eyebrow: opt(b.eyebrow),
+            title: opt(b.title),
+            events: selectUpcoming(events, today, b.source as UpcomingSource, b.limit ?? 1),
+          };
+        }
+        case "pastEvents": {
+          const b = block.value as Extract<RawSections[number], { discriminant: "pastEvents" }>["value"];
+          return {
+            type: "pastEvents",
+            eyebrow: opt(b.eyebrow),
+            title: opt(b.title),
+            intro: opt(b.intro),
+            events: selectPast(events, today, b.limit ?? 3),
+            cta: toLink(b.cta),
+          };
+        }
       }
     });
 
@@ -233,7 +282,7 @@ async function load(): Promise<Content> {
     },
   };
 
-  return { settings, products, categories, collections, pages, home };
+  return { settings, products, categories, collections, pages, home, events };
 }
 
 let cached: Promise<Content> | null = null;

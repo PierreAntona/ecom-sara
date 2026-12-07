@@ -46,6 +46,30 @@ export type Category = { slug: string; title: string; description: string; order
 
 export type Collection = { slug: string; title: string; description: string };
 
+// ─── Rendez-vous et annonces ─────────────────────────────────
+
+/**
+ * Évènement (marché de créateurs, salon…) ou annonce (future collection, futur produit).
+ * Dates ISO « AAAA-MM-JJ ». Sans date : annonce « Bientôt », affichée tant qu'elle est publiée.
+ */
+export type ShopEvent = {
+  slug: string;
+  kind: "event" | "collection" | "product";
+  /** Petit intitulé au-dessus du nom (sinon, libellé par défaut selon le type). */
+  label?: string;
+  title: string;
+  startDate?: string;
+  endDate?: string;
+  hours?: string;
+  place?: string;
+  city?: string;
+  text?: string;
+  image?: ImageRef;
+  /** Photos du stand, ajoutées après l'évènement. */
+  photos: ImageRef[];
+  cta?: Link;
+};
+
 // ─── Pages ───────────────────────────────────────────────────
 // Dans les titres, *un mot* entre astérisques s'affiche en italique.
 
@@ -122,6 +146,12 @@ export type ManifestoSection = {
 
 export type CtaSection = { type: "cta"; title: string; text?: string; cta?: Link; secondaryCta?: Link };
 
+/** Prochains rendez-vous / annonces (déjà sélectionnés au build ; vide → section masquée). */
+export type UpcomingEventsSection = { type: "upcomingEvents"; eyebrow?: string; title?: string; events: ShopEvent[] };
+
+/** Derniers évènements passés, avec les photos du stand (vide → section masquée). */
+export type PastEventsSection = { type: "pastEvents"; eyebrow?: string; title?: string; intro?: string; events: ShopEvent[]; cta?: Link };
+
 export type Section =
   | HeroSection
   | TextImageSection
@@ -133,7 +163,9 @@ export type Section =
   | StatementSection
   | ValuesSection
   | ManifestoSection
-  | CtaSection;
+  | CtaSection
+  | UpcomingEventsSection
+  | PastEventsSection;
 
 export type Page = { slug: string; title: string; description?: string; sections: Section[] };
 

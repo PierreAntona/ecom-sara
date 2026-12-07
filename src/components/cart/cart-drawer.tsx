@@ -39,7 +39,7 @@ export function CartDrawer() {
           <h2 id="cart-title" className="text-3xl">
             Mon panier
           </h2>
-          <button type="button" onClick={close} className="-mr-2 flex min-h-11 items-center px-2 font-serif text-lg italic underline underline-offset-4 hover:decoration-2">
+          <button type="button" onClick={close} className="link-action -mr-2 flex min-h-11 items-center px-2 text-lg">
             Fermer<span className="sr-only"> le panier</span>
           </button>
         </div>

@@ -1,4 +1,5 @@
 import type { Section } from "@/lib/types";
+import { PastEventsSection, UpcomingEventsSection } from "./event-sections";
 import { HeroSection } from "./hero-section";
 import { CategoriesSection, CtaSection, ManifestoSection, OffersSection, QuoteSection, StatementSection, ValuesSection } from "./misc-sections";
 import { ProductGridSection } from "./product-grid-section";
@@ -21,7 +22,7 @@ export function SectionRenderer({ sections }: { sections: Section[] }) {
         const key = `${section.type}-${i}`;
         switch (section.type) {
           case "hero":
-            return <HeroSection key={key} section={section} as={as} priority={i === 0} />;
+            return <HeroSection key={key} section={section} as={as} preload={i === 0} />;
           case "textImage":
             return <TextImageSection key={key} section={section} as={as} />;
           case "text":
@@ -42,6 +43,10 @@ export function SectionRenderer({ sections }: { sections: Section[] }) {
             return <ManifestoSection key={key} section={section} as={as} />;
           case "cta":
             return <CtaSection key={key} section={section} as={as} />;
+          case "upcomingEvents":
+            return <UpcomingEventsSection key={key} section={section} as={as} />;
+          case "pastEvents":
+            return <PastEventsSection key={key} section={section} as={as} />;
         }
       })}
     </>

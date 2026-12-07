@@ -24,7 +24,7 @@ export function ProductGridSection({ section, as, id }: { section: GridData; as:
           {section.body && <MarkdownText>{section.body}</MarkdownText>}
           {section.cta && (
             <div className="pt-2">
-              <Cta link={section.cta} variant="outline" />
+              <Cta link={section.cta} variant="link" />
             </div>
           )}
         </div>
