@@ -14,6 +14,7 @@ content/
 └─ events/*.yaml          rendez-vous (marchés…) et annonces (collection, produit à venir)
 public/images/
 ├─ products/<slug>/       images des produits
+├─ categories/            images des catégories (médaillons de l'accueil)
 ├─ events/<slug>/         affiches et photos des stands
 └─ pages/                 photos des pages
 ```
@@ -72,7 +73,7 @@ Où ça s'affiche, sans rien faire de plus :
 | Section | Page | Contenu |
 | --- | --- | --- |
 | Prochains rendez-vous / annonces | accueil, sous les catégories | le prochain rendez-vous (ou plusieurs, du plus proche au plus lointain : nombre réglable), en carte paysage ; la section disparaît s'il n'y a rien à venir |
-| Derniers rendez-vous | L'atelier | les derniers évènements passés, avec les **photos du stand** (6 max par évènement) |
+| Derniers rendez-vous | L'atelier | les derniers évènements passés, avec les **photos du stand** (6 max par évènement) ; pour le plus récent, à partir de 3 photos, la **1re s'affiche en grand** : y mettre la plus belle |
 
 Après un marché : rouvrir sa fiche et ajouter les **photos du stand** (avec leur
 description). Il passe tout seul de l'accueil à la page « L'atelier » le lendemain de sa
@@ -112,7 +113,7 @@ description, son adresse canonique et son image de partage (réseaux sociaux, Wh
 | --- | --- | --- |
 | Accueil | Accueil → *Description pour Google* | image par défaut (`public/images/og-default.jpg`) |
 | Pages | Pages → *Description pour Google* | 1re photo de la page |
-| Catégories | Catégories → *Description* | vignette du produit le plus récent |
+| Catégories | Catégories → *Description* | *Image* de la catégorie, sinon vignette du produit le plus récent |
 | Collections | *Description*, sinon générée (nombre et noms des produits) | 1re image de la collection |
 | Produits | accroche + nom + choix et prix (toujours unique) | 1re image du produit |
 

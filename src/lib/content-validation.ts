@@ -15,6 +15,8 @@ export function validateContent(c: Content): string[] {
 
   for (const p of c.pages) if (reserved.includes(p.slug)) errors.push(`Page « ${p.title} » : l'adresse /${p.slug} est réservée`);
 
+  for (const cat of c.categories) if (cat.cover && !publicFile(cat.cover.src)) errors.push(`Catégorie « ${cat.slug} » : image introuvable ${cat.cover.src}`);
+
   const categories = new Set(c.categories.map((x) => x.slug));
   const collections = new Set(c.collections.map((x) => x.slug));
   for (const p of c.products) {

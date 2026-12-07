@@ -141,8 +141,10 @@ export function PastEventsSection({ section, as }: { section: PastEventsData; as
       <div className="container-site">
         <SectionHeader eyebrow={section.eyebrow} title={section.title} intro={section.intro} as={as} fallback="Derniers rendez-vous" />
         <ol role="list" className="divide-border border-border divide-y border-y">
-          {events.map((e) => {
+          {events.map((e, eventIndex) => {
             const where = placeLine(e);
+            // Dernier évènement en date, 3 photos ou plus : la 1re en grand (mosaïque)
+            const featured = eventIndex === 0 && e.photos.length >= 3;
             return (
               <li key={e.slug} className="reveal grid gap-6 py-10 md:grid-cols-12 md:gap-10 md:py-12">
                 <div className="space-y-3 md:col-span-4">
@@ -158,18 +160,28 @@ export function PastEventsSection({ section, as }: { section: PastEventsData; as
                 </div>
                 {e.photos.length > 0 && (
                   // Mobile : défilement horizontal ; à partir de sm : grille de 3
+                  // (mosaïque : 1re photo sur 2 colonnes et 2 rangées, les suivantes à côté)
                   <ul
                     role="list"
                     aria-label={`Photos du stand — ${e.title}`}
                     className="scrollbar-thin flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0 md:col-span-8 lg:gap-4"
                   >
-                    {e.photos.map((photo) => (
-                      <li key={photo.src} className="w-[62%] shrink-0 snap-start sm:w-auto">
-                        <div className="bg-surface rounded-card relative aspect-[4/5] overflow-hidden">
-                          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 20vw, (min-width: 640px) 30vw, 62vw" className="object-cover" />
-                        </div>
-                      </li>
-                    ))}
+                    {e.photos.map((photo, i) => {
+                      const big = featured && i === 0;
+                      return (
+                        <li key={photo.src} className={`shrink-0 snap-start sm:w-auto ${big ? "w-[80%] sm:col-span-2 sm:row-span-2" : "w-[62%]"}`}>
+                          <div className={`bg-surface rounded-card relative overflow-hidden ${big ? "aspect-[4/5] sm:aspect-auto sm:h-full" : "aspect-[4/5]"}`}>
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              sizes={big ? "(min-width: 768px) 42vw, (min-width: 640px) 62vw, 80vw" : "(min-width: 768px) 20vw, (min-width: 640px) 30vw, 62vw"}
+                              className="object-cover"
+                            />
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </li>

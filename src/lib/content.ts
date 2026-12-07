@@ -69,6 +69,7 @@ async function load(): Promise<Content> {
       description: entry.description,
       order: entry.order ?? 10,
       details: toDetails(entry.details),
+      image: entry.image ? { src: entry.image, alt: entry.title } : undefined,
     }))
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   const catDetails = new Map(categoriesBase.map((c) => [c.slug, c.details]));
@@ -102,8 +103,8 @@ async function load(): Promise<Content> {
     })
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title));
 
-  // Couverture de catégorie = vignette de son produit le plus récent
-  const categories: Category[] = categoriesBase.map((c) => ({ ...c, cover: products.find((p) => p.category === c.slug)?.images[0] }));
+  // Couverture de catégorie = son image, sinon la vignette de son produit le plus récent
+  const categories: Category[] = categoriesBase.map(({ image, ...c }) => ({ ...c, cover: image ?? products.find((p) => p.category === c.slug)?.images[0] }));
 
   const collections: Collection[] = collectionEntries
     .map(({ slug, entry }) => ({ slug, title: entry.title, description: entry.description }))

@@ -49,7 +49,7 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
             {section.text && <p className="text-surface max-w-md text-lg md:text-xl">{section.text}</p>}
             {section.cta && (
               <div className="pt-2">
-                <Cta link={section.cta} />
+                <Cta link={section.cta} variant="inverse" />
               </div>
             )}
           </div>

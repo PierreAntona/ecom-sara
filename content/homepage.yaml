@@ -5,7 +5,7 @@ description: >-
 sections:
   - discriminant: hero
     value:
-      variant: arch
+      variant: overlay
       title: Des sacs et des petites choses *cousues main*
       text: >-
         Sacs, pochettes, trousses, chouchous et protège-livres imaginés et fabriqués à l'atelier,
@@ -14,10 +14,10 @@ sections:
         label: Découvrir la boutique
         href: /products
       image:
-        src: /images/pages/accueil-sac-raye.jpg
+        src: /images/pages/accueil-trousses-banc.jpg
         alt: >-
-          Jeune femme souriante portant en bandoulière un sac banane à rayures vertes et blanches
-          bordé d'un volant
+          Trois trousses matelassées à volants, en tissus fleuris et à marguerites, posées sur un
+          banc en bois
   - discriminant: categories
     value:
       title: Que cherches-tu *aujourd'hui* ?

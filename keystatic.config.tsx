@@ -348,6 +348,12 @@ export default config({
         title: fields.slug({ name: { label: "Nom" } }),
         description: fields.text({ label: "Description", multiline: true }),
         order: fields.integer({ label: "Ordre d'affichage", defaultValue: 10 }),
+        image: fields.image({
+          label: "Image (médaillon de l'accueil, partage)",
+          description: "Optionnelle : sinon, la vignette du produit le plus récent de la catégorie.",
+          directory: "public/images/categories",
+          publicPath: "/images/categories/",
+        }),
         details: detailBlocks("Blocs d'informations par défaut", "Affichés sur chaque produit de la catégorie (sauf s'il a les siens)."),
       },
     }),

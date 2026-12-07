@@ -12,12 +12,18 @@ image:
   src: null
   alt: ""
 photos:
-  - src: /images/events/demo-marche-automne/1.jpg
-    alt: Trousse au muguet posée sur le stand
-  - src: /images/events/demo-marche-automne/2.jpg
-    alt: Chouchou à cerises présenté sur le stand
-  - src: /images/events/demo-marche-automne/3.jpg
-    alt: Sacoche vache portée par une visiteuse
+  - src: /images/events/demo-marche-automne/stand-1.jpg
+    alt: >-
+      La créatrice souriante derrière son stand : sacs suspendus à des cintres, chouchous et
+      trousses fleuries sur la table
+  - src: /images/events/demo-marche-automne/stand-2.jpg
+    alt: >-
+      Stand sur une nappe vichy bleue : sacs accrochés à une grille, trousses sur une étagère
+      et illustrations
+  - src: /images/events/demo-marche-automne/stand-3.jpg
+    alt: >-
+      Stand en plein air sous un auvent : la créatrice derrière une table de chouchous,
+      trousses et illustrations
 cta:
   label: ""
   href: ""
