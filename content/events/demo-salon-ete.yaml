@@ -1,0 +1,23 @@
+title: Salon d'été des artisans
+published: true
+kind: event
+label: ""
+startDate: "2026-07-04"
+endDate: "2026-07-05"
+hours: ""
+place: Parc de la Tête d'Or
+city: Lyon 6e
+text: Premier salon en plein air, sous les arbres du parc.
+image:
+  src: null
+  alt: ""
+photos:
+  - src: /images/events/demo-salon-ete/1.jpg
+    alt: Sac banane rayé vert sur le stand
+  - src: /images/events/demo-salon-ete/2.jpg
+    alt: Chouchous pastel présentés sur le stand
+  - src: /images/events/demo-salon-ete/3.jpg
+    alt: Trousse en denim fleuri sur le stand
+cta:
+  label: ""
+  href: ""

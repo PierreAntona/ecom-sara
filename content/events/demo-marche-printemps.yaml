@@ -1,0 +1,25 @@
+title: Marché des créatrices de printemps
+published: true
+kind: event
+label: ""
+startDate: "2026-04-18"
+hours: ""
+place: Salle des fêtes
+city: Villeurbanne
+text: >-
+  Le tout premier marché de l'atelier : merci pour votre accueil et vos jolis mots !
+image:
+  src: null
+  alt: ""
+photos:
+  - src: /images/events/demo-marche-printemps/1.jpg
+    alt: Sac au muguet sur le stand
+  - src: /images/events/demo-marche-printemps/2.jpg
+    alt: Trousse aux roses bleues sur le stand
+  - src: /images/events/demo-marche-printemps/3.jpg
+    alt: Chouchou à rayures sur le stand
+  - src: /images/events/demo-marche-printemps/4.jpg
+    alt: Sac à petites fleurs sur le stand
+cta:
+  label: Voir les photos sur Instagram
+  href: https://example.com
