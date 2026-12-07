@@ -11,11 +11,13 @@ content/
 ├─ categories/*.yaml      Sacs, Pochettes, Trousses, Chouchous, Protège-livres
 ├─ collections/*.yaml     sous-ensembles (ex. « Des filles et des fleurs »)
 ├─ products/<slug>.md     un fichier par produit (infos en en-tête + description)
-└─ events/*.yaml          rendez-vous (marchés…) et annonces (collection, produit à venir)
+├─ events/*.yaml          rendez-vous (marchés…) et annonces (collection, produit à venir)
+└─ personnalisation/      formats/, tissus/, apercus/ (page « Personnalisation »)
 public/images/
 ├─ products/<slug>/       images des produits
 ├─ categories/            images des catégories (médaillons de l'accueil)
 ├─ events/<slug>/         affiches et photos des stands
+├─ personnalisation/      formats/, tissus/, apercus/ : un dossier par fiche
 └─ pages/                 photos des pages
 ```
 
@@ -82,6 +84,43 @@ date de fin.
 > Les pages sont générées à chaque mise en ligne. Un rendez-vous terminé est masqué
 > d'office dans le navigateur, mais n'apparaît dans « Derniers rendez-vous » qu'à la mise
 > en ligne suivante (n'importe quelle modification enregistrée dans l'admin suffit).
+
+## Personnalisation (pièce sur demande)
+
+La page `/personnalisation` (section « Personnalisation » d'une page) propose :
+I. un **format**, II. un **tissu**, III. un **aperçu**, IV. une **demande** envoyée
+par email (la boutique la reçoit à `EMAIL_SHOP_OWNER`, « Répondre » écrit au visiteur ;
+le visiteur reçoit un accusé de réception).
+
+Admin → **Personnalisation** :
+
+- **Formats personnalisables** : nom, dimensions, prix indicatif « à partir de »,
+  photo d'une pièce déjà cousue (bien de face). Décocher « Proposé sur le site » pour
+  le retirer.
+- **Tissus** : nom, courte description, **échantillon** (photo carrée du tissu à plat,
+  sans pli, bien éclairée). Décocher « En stock » quand il n'en reste plus.
+- **Aperçus** : une image par association format + tissu.
+  - *Photo d'une pièce cousue* : à privilégier dès qu'elle existe (une photo passe
+    toujours avant une image IA).
+  - *Image générée par IA* : créée par la commande ci-dessous, elle arrive
+    **décochée** ; la regarder dans l'admin et cocher « Validé, visible sur le site »
+    si elle est fidèle (sinon la supprimer ou la régénérer).
+  - Sans aperçu, le site montre le format et le tissu côte à côte.
+
+La mention « non contractuel » sous l'aperçu se règle dans la section de la page.
+
+**Générer les aperçus manquants par IA** (en local, clé `OPENAI_API_KEY` dans
+`.env.local`, quelques centimes par image) :
+
+```bash
+pnpm apercus --dry                          # liste les associations sans aperçu
+pnpm apercus                                # en génère 3 (--limit=10 pour plus)
+pnpm apercus --format=<slug> --fabric=<slug>  # une association précise
+pnpm apercus --replace --format=… --fabric=…  # refaire un aperçu IA pas encore validé
+```
+
+Puis valider dans l'admin et pousser (images + fiches). La mise en scène demandée au
+modèle se règle dans `src/config/site.ts` → `customization.aiPreviewStyle`.
 
 ## Pages et sections
 

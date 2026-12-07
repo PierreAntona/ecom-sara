@@ -26,6 +26,8 @@ Un compte Stripe par entreprise : l'argent est versé sur l'IBAN de la gérante.
 
 - [ ] Domaine ajouté et vérifié (enregistrements DNS chez le registrar). Un même compte
       Resend peut gérer plusieurs domaines.
+- [ ] Indispensable aussi pour la page Personnalisation : sans Resend en production, les
+      demandes sont refusées (le visiteur voit l'adresse de contact).
 
 ## 4. Admin en production (Keystatic + GitHub)
 

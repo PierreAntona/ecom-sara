@@ -257,6 +257,26 @@ const sections = fields.blocks(
         cta: link("Lien « voir plus »"),
       }),
     },
+    customizer: {
+      label: "Personnalisation (format + tissu + demande)",
+      itemLabel: (p) => p.fields.title.value || "Personnalisation",
+      schema: fields.object({
+        eyebrow,
+        title: title(),
+        intro: fields.text({ label: "Introduction", multiline: true }),
+        note: fields.text({
+          label: "Mention sous l'aperçu",
+          multiline: true,
+          defaultValue:
+            "Aperçu non contractuel : chaque pièce est coupée et cousue à la main, le placement des motifs et les teintes varient d'une pièce à l'autre.",
+        }),
+        requestIntro: fields.text({
+          label: "Texte au-dessus du formulaire de demande",
+          multiline: true,
+          defaultValue: "Un mot sur ton projet, une couleur pour les finitions, une date… Je te réponds par email pour en parler (délais, prix, détails).",
+        }),
+      }),
+    },
     cta: {
       label: "Appel à l'action",
       itemLabel: (p) => p.fields.title.value || "Appel à l'action",
@@ -289,6 +309,7 @@ export default config({
       Boutique: ["products", "categories", "collections"],
       Pages: ["homepage", "pages"],
       Atelier: ["events"],
+      Personnalisation: ["customFormats", "fabrics", "customPreviews"],
       Réglages: ["settings"],
     },
   },
@@ -423,6 +444,98 @@ export default config({
           },
         ),
         cta: link("Bouton (ex. page de l'évènement, collection, produit)"),
+      },
+    }),
+
+    customFormats: collection({
+      label: "Formats personnalisables",
+      path: "content/personnalisation/formats/*",
+      slugField: "title",
+      format: { data: "yaml" },
+      columns: ["title", "order"],
+      schema: {
+        title: fields.slug({ name: { label: "Nom", description: "Ex. Couverture de bible, Trousse matelassée", validation: { isRequired: true } } }),
+        published: fields.checkbox({ label: "Proposé sur le site", defaultValue: true }),
+        order: fields.integer({ label: "Ordre d'affichage", defaultValue: 10 }),
+        description: fields.text({ label: "Description courte", multiline: true }),
+        dimensions: fields.text({ label: "Dimensions", description: "Ex. Pour une bible d'environ 15 × 22 cm" }),
+        priceFrom: fields.number({ label: "Prix indicatif « à partir de » (€)", description: "Optionnel.", validation: { min: 0 } }),
+        image: fields.object(
+          {
+            src: fields.image({
+              label: "Photo",
+              directory: "public/images/personnalisation/formats",
+              publicPath: "/images/personnalisation/formats/",
+              validation: { isRequired: true },
+            }),
+            alt: fields.text({ label: "Description de la photo" }),
+          },
+          { label: "Photo du format", description: "Une pièce déjà cousue, bien de face. Sert aussi de modèle pour les aperçus générés par IA." },
+        ),
+      },
+    }),
+
+    fabrics: collection({
+      label: "Tissus",
+      path: "content/personnalisation/tissus/*",
+      slugField: "title",
+      format: { data: "yaml" },
+      columns: ["title", "order"],
+      schema: {
+        title: fields.slug({ name: { label: "Nom", description: "Ex. Vichy cerises, Toile de Jouy bleue", validation: { isRequired: true } } }),
+        available: fields.checkbox({ label: "En stock (proposé sur le site)", defaultValue: true }),
+        order: fields.integer({ label: "Ordre d'affichage", defaultValue: 10 }),
+        description: fields.text({ label: "Description courte", description: "Ex. coton, motif, couleur dominante" }),
+        image: fields.object(
+          {
+            src: fields.image({
+              label: "Photo",
+              directory: "public/images/personnalisation/tissus",
+              publicPath: "/images/personnalisation/tissus/",
+              validation: { isRequired: true },
+            }),
+            alt: fields.text({ label: "Description de la photo" }),
+          },
+          { label: "Échantillon", description: "Photo carrée du tissu à plat, bien éclairée, sans pli. Sert aussi de modèle pour les aperçus IA." },
+        ),
+      },
+    }),
+
+    customPreviews: collection({
+      label: "Aperçus (format + tissu)",
+      path: "content/personnalisation/apercus/*",
+      slugField: "title",
+      format: { data: "yaml" },
+      columns: ["title", "source", "published"],
+      schema: {
+        title: fields.slug({ name: { label: "Nom", description: "Ex. Couverture de bible — Vichy cerises" } }),
+        published: fields.checkbox({
+          label: "Validé, visible sur le site",
+          description: "Les aperçus générés par IA arrivent décochés : les regarder avant de les publier.",
+          defaultValue: true,
+        }),
+        format: fields.relationship({ label: "Format", collection: "customFormats", validation: { isRequired: true } }),
+        fabric: fields.relationship({ label: "Tissu", collection: "fabrics", validation: { isRequired: true } }),
+        source: fields.select({
+          label: "Origine",
+          options: [
+            { label: "Photo d'une pièce cousue", value: "photo" },
+            { label: "Image générée par IA", value: "ai" },
+          ],
+          defaultValue: "photo",
+        }),
+        image: fields.object(
+          {
+            src: fields.image({
+              label: "Image",
+              directory: "public/images/personnalisation/apercus",
+              publicPath: "/images/personnalisation/apercus/",
+              validation: { isRequired: true },
+            }),
+            alt: fields.text({ label: "Description de l'image" }),
+          },
+          { label: "Image" },
+        ),
       },
     }),
 

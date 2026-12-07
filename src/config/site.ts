@@ -46,6 +46,16 @@ export const siteConfig = {
   },
 
   /**
+   * Personnalisation : mise en scène demandée au modèle d'image quand l'atelier
+   * génère les aperçus manquants (`pnpm apercus`, scripts/generate-previews.mts).
+   * En anglais : les modèles d'image le suivent mieux.
+   */
+  customization: {
+    aiPreviewStyle:
+      "Soft natural daylight, the object styled on a light wooden table with a few fresh flowers softly blurred behind, warm cream tones, realistic product photography from a small sewing workshop.",
+  },
+
+  /**
    * Couleurs des emails de commande. Les messageries ne lisent pas le CSS du
    * site : reprendre ici les valeurs de src/app/theme.css (couleurs opaques).
    */

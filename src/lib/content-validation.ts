@@ -48,6 +48,14 @@ export function validateContent(c: Content): string[] {
     if (e.kind === "event" && !e.startDate) errors.push(`${where} : un évènement doit avoir une date`);
   }
 
+  // Personnalisation
+  const { formats, fabrics, previews } = c.customization;
+  for (const f of formats) if (!f.image.src || !publicFile(f.image.src)) errors.push(`Format « ${f.slug} » : photo introuvable ${f.image.src}`);
+  for (const t of fabrics) if (!t.image.src || !publicFile(t.image.src)) errors.push(`Tissu « ${t.slug} » : photo introuvable ${t.image.src}`);
+  for (const p of previews) if (!publicFile(p.image.src)) errors.push(`Aperçu ${p.format} + ${p.fabric} : image introuvable ${p.image.src}`);
+  const usesCustomizer = [c.home, ...c.pages].some((page) => page.sections.some((s) => s.type === "customizer"));
+  if (usesCustomizer && (!formats.length || !fabrics.length)) errors.push("Personnalisation : au moins un format proposé et un tissu en stock");
+
   if (!c.settings.shippingRates.length) errors.push("Réglages : au moins un tarif de livraison");
   if (c.settings.shippingRates.length > 5) errors.push("Réglages : 5 tarifs de livraison maximum (limite Stripe)");
   return errors;

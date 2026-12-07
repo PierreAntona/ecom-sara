@@ -1,4 +1,5 @@
 import type { Section } from "@/lib/types";
+import { CustomizerSection } from "./customizer-section";
 import { PastEventsSection, UpcomingEventsSection } from "./event-sections";
 import { HeroSection } from "./hero-section";
 import { CategoriesSection, CtaSection, ManifestoSection, OffersSection, QuoteSection, StatementSection, ValuesSection } from "./misc-sections";
@@ -47,6 +48,8 @@ export function SectionRenderer({ sections }: { sections: Section[] }) {
             return <UpcomingEventsSection key={key} section={section} as={as} />;
           case "pastEvents":
             return <PastEventsSection key={key} section={section} as={as} />;
+          case "customizer":
+            return <CustomizerSection key={key} section={section} as={as} />;
         }
       })}
     </>

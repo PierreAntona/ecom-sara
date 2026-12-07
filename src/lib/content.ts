@@ -6,6 +6,9 @@ import { selectPast, selectUpcoming, todayIso, type UpcomingSource } from "./eve
 import type {
   Category,
   Collection,
+  CustomFormat,
+  CustomPreview,
+  Fabric,
   ImageRef,
   Link,
   Page,
@@ -49,10 +52,12 @@ export type Content = {
   home: Page;
   /** Rendez-vous et annonces publiés (à venir et passés). */
   events: ShopEvent[];
+  /** Personnalisation : formats proposés, tissus en stock, aperçus validés. */
+  customization: { formats: CustomFormat[]; fabrics: Fabric[]; previews: CustomPreview[] };
 };
 
 async function load(): Promise<Content> {
-  const [settingsRaw, homeRaw, productEntries, categoryEntries, collectionEntries, pageEntries, eventEntries] = await Promise.all([
+  const [settingsRaw, homeRaw, productEntries, categoryEntries, collectionEntries, pageEntries, eventEntries, formatEntries, fabricEntries, previewEntries] = await Promise.all([
     reader.singletons.settings.readOrThrow(),
     reader.singletons.homepage.readOrThrow(),
     reader.collections.products.all({ resolveLinkedFiles: true }),
@@ -60,6 +65,9 @@ async function load(): Promise<Content> {
     reader.collections.collections.all(),
     reader.collections.pages.all(),
     reader.collections.events.all(),
+    reader.collections.customFormats.all(),
+    reader.collections.fabrics.all(),
+    reader.collections.customPreviews.all(),
   ]);
 
   const categoriesBase = categoryEntries
@@ -132,6 +140,36 @@ async function load(): Promise<Content> {
         cta: toLink(entry.cta),
       };
     });
+  const byOrder = <T extends { entry: { order: number | null; title: string } }>(a: T, b: T) =>
+    (a.entry.order ?? 10) - (b.entry.order ?? 10) || a.entry.title.localeCompare(b.entry.title);
+  const formats: CustomFormat[] = formatEntries
+    .filter(({ entry }) => entry.published)
+    .sort(byOrder)
+    .map(({ slug, entry }) => ({
+      slug,
+      title: entry.title,
+      description: opt(entry.description),
+      dimensions: opt(entry.dimensions),
+      priceFrom: entry.priceFrom ?? undefined,
+      image: toImage(entry.image),
+    }));
+  const fabrics: Fabric[] = fabricEntries
+    .filter(({ entry }) => entry.available)
+    .sort(byOrder)
+    .map(({ slug, entry }) => ({ slug, title: entry.title, description: opt(entry.description), image: toImage(entry.image) }));
+  const customization = {
+    formats,
+    fabrics,
+    previews: previewEntries
+      .filter(({ entry }) => entry.published && entry.format && entry.fabric && entry.image.src)
+      .map(({ entry }): CustomPreview => ({
+        format: entry.format ?? "",
+        fabric: entry.fabric ?? "",
+        image: toImage(entry.image),
+        source: entry.source === "ai" ? "ai" : "photo",
+      })),
+  };
+
   // « À venir » / « passé » décidé au build (le navigateur masque ensuite ce qui est dépassé)
   const today = todayIso(siteConfig.timeZone);
 
@@ -250,6 +288,12 @@ async function load(): Promise<Content> {
             cta: toLink(b.cta),
           };
         }
+        case "customizer": {
+          const b = block.value as Extract<RawSections[number], { discriminant: "customizer" }>["value"];
+          // Seulement les aperçus dont le format et le tissu sont encore proposés
+          const previews = customization.previews.filter((p) => formats.some((f) => f.slug === p.format) && fabrics.some((t) => t.slug === p.fabric));
+          return { type: "customizer", eyebrow: opt(b.eyebrow), title: b.title, intro: opt(b.intro), note: b.note.trim(), requestIntro: opt(b.requestIntro), formats, fabrics, previews };
+        }
       }
     });
 
@@ -283,7 +327,7 @@ async function load(): Promise<Content> {
     },
   };
 
-  return { settings, products, categories, collections, pages, home, events };
+  return { settings, products, categories, collections, pages, home, events, customization };
 }
 
 let cached: Promise<Content> | null = null;

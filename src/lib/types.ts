@@ -70,6 +70,30 @@ export type ShopEvent = {
   cta?: Link;
 };
 
+// ─── Personnalisation (pièce sur demande) ────────────────────
+
+/** Format proposé à la personnalisation (couverture de bible, trousse…). */
+export type CustomFormat = {
+  slug: string;
+  title: string;
+  description?: string;
+  /** Ex. « Pour une bible d'environ 15 × 22 cm ». */
+  dimensions?: string;
+  /** Prix indicatif « à partir de », en euros. */
+  priceFrom?: number;
+  /** Photo du format (une pièce déjà cousue). */
+  image: ImageRef;
+};
+
+/** Tissu disponible pour la personnalisation. */
+export type Fabric = { slug: string; title: string; description?: string; image: ImageRef };
+
+/**
+ * Aperçu d'une association format + tissu : photo d'une pièce déjà cousue, ou
+ * image générée par IA (scripts/generate-previews.mts) puis validée dans l'admin.
+ */
+export type CustomPreview = { format: string; fabric: string; image: ImageRef; source: "photo" | "ai" };
+
 // ─── Pages ───────────────────────────────────────────────────
 // Dans les titres, *un mot* entre astérisques s'affiche en italique.
 
@@ -152,6 +176,21 @@ export type UpcomingEventsSection = { type: "upcomingEvents"; eyebrow?: string; 
 /** Derniers évènements passés, avec les photos du stand (vide → section masquée). */
 export type PastEventsSection = { type: "pastEvents"; eyebrow?: string; title?: string; intro?: string; events: ShopEvent[]; cta?: Link };
 
+/** Personnalisation : choix d'un format, d'un tissu, aperçu, puis demande par email. */
+export type CustomizerSection = {
+  type: "customizer";
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  /** Mention « aperçu non contractuel », toujours affichée sous l'aperçu. */
+  note: string;
+  /** Texte au-dessus du formulaire de demande. */
+  requestIntro?: string;
+  formats: CustomFormat[];
+  fabrics: Fabric[];
+  previews: CustomPreview[];
+};
+
 export type Section =
   | HeroSection
   | TextImageSection
@@ -165,7 +204,8 @@ export type Section =
   | ManifestoSection
   | CtaSection
   | UpcomingEventsSection
-  | PastEventsSection;
+  | PastEventsSection
+  | CustomizerSection;
 
 export type Page = { slug: string; title: string; description?: string; sections: Section[] };
 

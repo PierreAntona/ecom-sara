@@ -20,12 +20,13 @@ export type EmailContext = {
 };
 
 // Palette de la boutique (src/config/site.ts → emailColors, reprise de theme.css)
-const C = siteConfig.emailColors;
-const SERIF = "Georgia, 'Times New Roman', serif";
-const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
+// (exportés pour les autres emails : demande de personnalisation…)
+export const C = siteConfig.emailColors;
+export const SERIF = "Georgia, 'Times New Roman', serif";
+export const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const price = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
+export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const price = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
 const country = (code: string) => {
   try {
     return new Intl.DisplayNames(["fr"], { type: "region" }).of(code) ?? code;

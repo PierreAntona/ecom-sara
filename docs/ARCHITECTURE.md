@@ -26,14 +26,16 @@ src/
 │  │  ├─ page.tsx, [slug]/, products/, categories/, collections/, panier/, commande/
 │  ├─ keystatic/             ← admin (layout séparé)
 │  ├─ global-not-found.tsx   ← 404 des URL inconnues
-│  └─ api/{checkout, webhooks/stripe, keystatic}
-├─ components/{layout, product, cart, sections, ui}
+│  └─ api/{checkout, custom-request, webhooks/stripe, keystatic}
+├─ components/{layout, product, cart, customizer, sections, ui}
 └─ lib/
    ├─ content.ts             ← lit content/ et le convertit vers les types de l'app
    ├─ types.ts               ← types de l'app (indépendants du stockage)
    ├─ catalog.ts             ← API de lecture utilisée par les pages
    ├─ content-validation.ts  ← règles de cohérence (lancées au build)
+   ├─ customization.ts       ← personnalisation : aperçu, validation de la demande, consigne IA
    └─ commerce/              ← panier, argent, checkout, commandes, emails, Stripe
+scripts/generate-previews.mts ← génération des aperçus IA (`pnpm apercus`, en local)
 tests/                       ← Vitest (lancés par `pnpm build`)
 ```
 
@@ -65,6 +67,22 @@ système d'édition (autre CMS, base de données…) ne demanderait de réécrir
 
 `next.config.ts` embarque `content/**` dans la fonction `/api/checkout`
 (`outputFileTracingIncludes`), puisqu'elle lit les fichiers à l'exécution.
+
+## Personnalisation
+
+- Page statique : formats, tissus et aperçus **validés** sont lus au build ; le choix
+  se fait dans le navigateur (`components/customizer`).
+- Aperçus IA **générés à l'avance** par l'atelier (`pnpm apercus` : API Images d'OpenAI,
+  photo du format + échantillon du tissu → image 4:5), enregistrés non publiés, puis
+  validés dans l'admin. Aucun appel IA depuis le site : pas de coût par visite, aucune
+  image non relue montrée aux visiteurs.
+- Demande : `POST /api/custom-request`. Le serveur relit formats et tissus proposés dans
+  `content/`, puis envoie deux emails Resend (boutique, accusé de réception).
+  L'accusé de réception ne reprend rien de ce que le visiteur a saisi : le formulaire
+  ne peut pas servir à envoyer du texte arbitraire à un tiers. Anti-robots : champ
+  piège invisible (pas de limite de débit, faute de base de données).
+- Sans Resend : en développement, la demande est simulée (log) ; en production, l'API
+  répond 503 et le visiteur voit l'adresse de contact.
 
 ## Rendu
 

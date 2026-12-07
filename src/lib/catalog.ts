@@ -3,7 +3,8 @@ import { getContent } from "./content";
 
 /**
  * Accès au contenu pour les pages et l'API. Tout est lu au build (pages
- * statiques) ; seul /api/checkout le relit à l'exécution pour les prix.
+ * statiques) ; seuls /api/checkout (prix) et /api/custom-request
+ * (formats et tissus proposés) le relisent à l'exécution.
  */
 
 export const getSettings = async () => (await getContent()).settings;
@@ -23,6 +24,9 @@ export const getCollections = async () => {
   return collections.filter((c) => products.some((p) => p.collections.includes(c.slug)));
 };
 export const getProductsInCollection = async (slug: string) => (await getContent()).products.filter((p) => p.collections.includes(slug));
+
+/** Formats proposés, tissus en stock et aperçus validés (personnalisation). */
+export const getCustomization = async () => (await getContent()).customization;
 
 export const getHomePage = async () => (await getContent()).home;
 export const getPage = async (slug: string) => (await getContent()).pages.find((p) => p.slug === slug);

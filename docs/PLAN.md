@@ -31,6 +31,10 @@ fichiers, admin `/keystatic`, paiement Stripe Checkout, emails Resend), nouvelle
 7. **Juridique** : compléter CGV et mentions légales (statut, SIREN, adresse, médiateur
    de la consommation), vérifier la mention de TVA (`src/config/site.ts` → `taxNotice`).
 
+8. **Personnalisation** : remplacer les exemples `demo-*` (admin → Personnalisation :
+   formats, tissus, aperçus) par les vrais, avec des échantillons de tissu photographiés
+   à plat ; puis générer les aperçus manquants (`pnpm apercus`, cf. CONTENU.md).
+
 Pour vérifier qu'il ne reste rien à compléter :
 
 ```bash

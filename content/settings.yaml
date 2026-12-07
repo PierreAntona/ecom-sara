@@ -8,11 +8,15 @@ socials: []
 mainNav:
   - label: La boutique
     href: /products
+  - label: Personnalisation
+    href: /personnalisation
   - label: L'atelier
     href: /a-propos
 footerNav:
   - label: La boutique
     href: /products
+  - label: Personnalisation
+    href: /personnalisation
   - label: L'atelier
     href: /a-propos
   - label: Conditions générales de vente

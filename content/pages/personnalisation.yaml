@@ -1,0 +1,18 @@
+title: Personnalisation
+description: >-
+  Choisis un format et un tissu, découvre un aperçu, puis envoie ta demande : Sa.Ra Atelier coud
+  ta pièce sur mesure.
+sections:
+  - discriminant: customizer
+    value:
+      eyebrow: Sur demande
+      title: Ta pièce, ton *tissu*
+      intro: >-
+        Choisis un format, puis un tissu de l'atelier : un aperçu te donne une idée du résultat.
+        Si l'association te plaît, envoie-moi ta demande, je te réponds par email.
+      note: >-
+        Aperçu non contractuel : chaque pièce est coupée et cousue à la main, le placement des
+        motifs et les teintes varient d'une pièce à l'autre.
+      requestIntro: >-
+        Un mot sur ton projet : la taille de ta bible ou de ton livre, une couleur pour les
+        finitions, une date… Je te réponds par email pour en parler (délais, prix, détails).
