@@ -73,7 +73,7 @@ Où ça s'affiche, sans rien faire de plus :
 | Section | Page | Contenu |
 | --- | --- | --- |
 | Prochains rendez-vous / annonces | accueil, sous les catégories | le prochain rendez-vous (ou plusieurs, du plus proche au plus lointain : nombre réglable), en carte paysage ; la section disparaît s'il n'y a rien à venir |
-| Derniers rendez-vous | L'atelier | les derniers évènements passés, avec les **photos du stand** (6 max par évènement) ; pour le plus récent, à partir de 3 photos, la **1re s'affiche en grand** : y mettre la plus belle |
+| Derniers rendez-vous | L'atelier | les derniers évènements passés, en cartes : la 1re **photo du stand** en grand, les suivantes en vignettes (6 max par évènement) |
 
 Après un marché : rouvrir sa fiche et ajouter les **photos du stand** (avec leur
 description). Il passe tout seul de l'accueil à la page « L'atelier » le lendemain de sa
@@ -89,7 +89,7 @@ Chaque page est une pile de **sections** (bouton *Add*, glisser-déposer pour r�
 
 | Section | Usage |
 | --- | --- |
-| Bandeau d'ouverture | `split` (texte + image), `editorial` (grand titre centré + photo large), `arch` (photo dans le cadre signature : coins de coussin, contour cousu), `overlay` (photo pleine largeur, texte par-dessus sur un voile sombre : photo en paysage, ≥ 2400 px de large, sujet plutôt à droite), `framed` (texte + photo dans le cadre ornemental à rinceaux de `--frame-ornament`, theme.css ; photo en portrait) |
+| Bandeau d'ouverture | `split` (texte + image), `editorial` (grand titre centré + photo large), `arch` (photo dans le cadre signature : coins de coussin, contour cousu), `overlay` (photo pleine largeur, texte par-dessus sur un voile sombre : photo en paysage, ≥ 2400 px de large, sujet plutôt à droite), `panel` (photo pleine largeur sans filtre, texte dans une étiquette crème posée en bas à gauche : photo en paysage, ≥ 2000 px de large), `framed` (texte + photo dans le cadre ornemental à rinceaux de `--frame-ornament`, theme.css ; photo en portrait) |
 | Texte + image | photo dans le cadre signature, petite fiche optionnelle (ex. Tissus : lin, coton) |
 | Texte | standard ou « titre à gauche », intro mise en avant, sommaire (CGV) |
 | Citation / verset | encadré ou bandeau pleine largeur |

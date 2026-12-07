@@ -131,69 +131,67 @@ export function UpcomingEventsSection({ section, as }: { section: UpcomingEvents
 
 // ─── Derniers rendez-vous, avec les photos du stand ──────────
 
+/** Carte d'un évènement passé : photo du stand (les suivantes en vignettes), date, lieu, texte. */
+function PastEventCard({ event: e, as: Heading }: { event: ShopEvent; as: "h2" | "h3" }) {
+  const [main, ...more] = e.photos;
+  const where = placeLine(e);
+  return (
+    // relative : ancre les textes masqués (sr-only) dans la carte, sinon ils débordent du défilement horizontal
+    <article className="arch border-heading/45 relative flex h-full flex-col border p-2 sm:p-3">
+      {main && (
+        <div className="bg-surface relative aspect-[4/5] overflow-hidden">
+          <Image src={main.src} alt={main.alt} fill sizes="(min-width: 768px) 30vw, (min-width: 640px) 45vw, 78vw" className="object-cover" />
+        </div>
+      )}
+      {more.length > 0 && (
+        <ul role="list" aria-label="Autres photos du stand" className="mt-2 grid grid-cols-5 gap-2">
+          {more.map((photo) => (
+            <li key={photo.src} className="bg-surface relative aspect-square overflow-hidden">
+              <Image src={photo.src} alt={photo.alt} fill sizes="80px" className="object-cover" />
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="space-y-2 px-1 pt-4 pb-2">
+        {e.startDate && (
+          <p className="text-muted font-serif text-lg italic">
+            <time dateTime={e.startDate}>{formatEventDate(e.startDate, e.endDate)}</time>
+          </p>
+        )}
+        <Heading className="text-2xl sm:text-3xl">{e.title}</Heading>
+        {where && <p className="text-xs font-medium tracking-[0.15em] uppercase">{where}</p>}
+        {e.text && <p className="text-muted">{e.text}</p>}
+        {e.cta && <Cta link={e.cta} variant="link" />}
+      </div>
+    </article>
+  );
+}
+
 export function PastEventsSection({ section, as }: { section: PastEventsData; as: HeadingTag }) {
   const { events } = section;
   if (!events.length) return null;
-  const Heading = itemHeading(as);
 
   return (
     <section className="py-14 md:py-20">
       <div className="container-site">
         <SectionHeader eyebrow={section.eyebrow} title={section.title} intro={section.intro} as={as} fallback="Derniers rendez-vous" />
-        <ol role="list" className="divide-border border-border divide-y border-y">
-          {events.map((e, eventIndex) => {
-            const where = placeLine(e);
-            // Dernier évènement en date, 3 photos ou plus : la 1re en grand (mosaïque)
-            const featured = eventIndex === 0 && e.photos.length >= 3;
-            return (
-              <li key={e.slug} className="reveal grid gap-6 py-10 md:grid-cols-12 md:gap-10 md:py-12">
-                <div className="space-y-3 md:col-span-4">
-                  {e.startDate && (
-                    <p className="text-muted font-serif text-lg italic">
-                      <time dateTime={e.startDate}>{formatEventDate(e.startDate, e.endDate)}</time>
-                    </p>
-                  )}
-                  <Heading className="text-3xl sm:text-4xl">{e.title}</Heading>
-                  {where && <p className="text-sm font-medium tracking-[0.15em] uppercase">{where}</p>}
-                  {e.text && <p className="text-muted text-lg">{e.text}</p>}
-                  {e.cta && <Cta link={e.cta} variant="link" />}
-                </div>
-                {e.photos.length > 0 && (
-                  // Mobile : défilement horizontal ; à partir de sm : grille de 3
-                  // (mosaïque : 1re photo sur 2 colonnes et 2 rangées, les suivantes à côté)
-                  <ul
-                    role="list"
-                    aria-label={`Photos du stand — ${e.title}`}
-                    className="scrollbar-thin flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0 md:col-span-8 lg:gap-4"
-                  >
-                    {e.photos.map((photo, i) => {
-                      const big = featured && i === 0;
-                      return (
-                        <li key={photo.src} className={`shrink-0 snap-start sm:w-auto ${big ? "w-[80%] sm:col-span-2 sm:row-span-2" : "w-[62%]"}`}>
-                          <div className={`bg-surface rounded-card relative overflow-hidden ${big ? "aspect-[4/5] sm:aspect-auto sm:h-full" : "aspect-[4/5]"}`}>
-                            <Image
-                              src={photo.src}
-                              alt={photo.alt}
-                              fill
-                              sizes={big ? "(min-width: 768px) 42vw, (min-width: 640px) 62vw, 80vw" : "(min-width: 768px) 20vw, (min-width: 640px) 30vw, 62vw"}
-                              className="object-cover"
-                            />
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-        {section.cta && (
-          <div className="mt-10 text-center">
-            <Cta link={section.cta} variant="link" />
-          </div>
-        )}
       </div>
+      {/* Mobile : défilement horizontal (comme les catégories) ; à partir de md : grille de 3 */}
+      <ol
+        role="list"
+        className="container-site scrollbar-thin flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0 lg:gap-8"
+      >
+        {events.map((e) => (
+          <li key={e.slug} className="reveal w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto">
+            <PastEventCard event={e} as={itemHeading(as)} />
+          </li>
+        ))}
+      </ol>
+      {section.cta && (
+        <div className="container-site mt-10 text-center">
+          <Cta link={section.cta} variant="link" />
+        </div>
+      )}
     </section>
   );
 }

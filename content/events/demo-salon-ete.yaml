@@ -12,12 +12,10 @@ image:
   src: null
   alt: ""
 photos:
-  - src: /images/events/demo-salon-ete/1.jpg
-    alt: Sac banane rayé vert sur le stand
-  - src: /images/events/demo-salon-ete/2.jpg
-    alt: Chouchous pastel présentés sur le stand
-  - src: /images/events/demo-salon-ete/3.jpg
-    alt: Trousse en denim fleuri sur le stand
+  - src: /images/events/demo-salon-ete/stand.jpg
+    alt: >-
+      Stand en plein air sous un auvent : la créatrice derrière une table de chouchous,
+      trousses et illustrations
 cta:
   label: ""
   href: ""

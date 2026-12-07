@@ -7,23 +7,15 @@ hours: ""
 place: Place de la Croix-Rousse
 city: Lyon 4e
 text: >-
-  Une belle journée sous le soleil, merci à toutes celles et ceux qui sont passés au stand.
+  Une belle journée, merci à toutes celles et ceux qui sont passés au stand !
 image:
   src: null
   alt: ""
 photos:
-  - src: /images/events/demo-marche-automne/stand-1.jpg
+  - src: /images/events/demo-marche-automne/stand.jpg
     alt: >-
       La créatrice souriante derrière son stand : sacs suspendus à des cintres, chouchous et
       trousses fleuries sur la table
-  - src: /images/events/demo-marche-automne/stand-2.jpg
-    alt: >-
-      Stand sur une nappe vichy bleue : sacs accrochés à une grille, trousses sur une étagère
-      et illustrations
-  - src: /images/events/demo-marche-automne/stand-3.jpg
-    alt: >-
-      Stand en plein air sous un auvent : la créatrice derrière une table de chouchous,
-      trousses et illustrations
 cta:
   label: ""
   href: ""

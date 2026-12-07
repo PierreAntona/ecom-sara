@@ -76,7 +76,7 @@ export type ShopEvent = {
 
 export type HeroSection = {
   type: "hero";
-  variant: "split" | "editorial" | "arch" | "overlay" | "framed";
+  variant: "split" | "editorial" | "arch" | "overlay" | "panel" | "framed";
   eyebrow?: string;
   title: string;
   text?: string;
