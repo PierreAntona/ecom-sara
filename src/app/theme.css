@@ -83,6 +83,14 @@
   --frame-ornament-inset-x: 14%;
   --frame-ornament-inset-y: 11.2%;
 
+  /* Toile de lin (utilitaire `textured`, ex. étiquette du bandeau « panel ») : fibres
+     horizontales et verticales dans la couleur du texte, à très faible opacité, plus une
+     trame fine. Contraste du texte à revérifier si on l'intensifie. none pour un fond uni. */
+  --panel-texture:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .025' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .17 .09 0 0 0 -.01'/%3E%3C/filter%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.025 .8' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .17 .09 0 0 0 -.01'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23h)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-foreground) 1.5%, transparent) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-foreground) 1.5%, transparent) 0 1px, transparent 1px 3px);
+
   /* Grain de papier très léger sur le fond (none pour un fond uni) */
   --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .12 .11 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

@@ -189,6 +189,14 @@
 }
 
 /*
+ * Fond texturé (toile, papier…) défini dans theme.css (--panel-texture), posé
+ * par-dessus la couleur de fond de l'élément : `textured bg-background`.
+ */
+@utility textured {
+  background-image: var(--panel-texture, none);
+}
+
+/*
  * Motif vichy en CSS pur, dans la couleur du texte : `vichy text-accent`.
  * Décoratif uniquement (jamais de texte dessus) ; taille via --vichy-size.
  */
