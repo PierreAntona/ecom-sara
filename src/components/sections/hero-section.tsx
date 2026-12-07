@@ -71,17 +71,19 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
           <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="100vw" className="object-cover" />
         </div>
         <div className="container-site relative -mt-12 pb-3 sm:-mt-20 md:-mt-24 lg:-mt-28">
-          {/* À partir de la tablette (ou sur écran très bas) : étiquette large et basse, titre à gauche, texte et bouton à droite */}
-          <div className="reveal arch border-heading/45 bg-background textured grid max-w-2xl gap-3 border p-5 sm:gap-4 sm:p-8 md:max-w-5xl md:grid-cols-[1.15fr_1fr] md:items-end md:gap-10 lg:gap-12 lg:px-12 lg:py-10 [@media(max-height:30rem)]:max-w-5xl [@media(max-height:30rem)]:grid-cols-[1.15fr_1fr] [@media(max-height:30rem)]:items-end [@media(max-height:30rem)]:gap-8">
-            <div className="space-y-3 sm:space-y-4">
+          {/* Étiquette cousue : couture intérieure, une couture sépare le titre du texte.
+              À partir de la tablette (ou sur écran très bas) : large et basse, deux colonnes
+              centrées verticalement l'une par rapport à l'autre. */}
+          <div className="reveal arch stitched border-heading/45 bg-background textured grid max-w-2xl gap-3 border p-5 sm:gap-4 sm:p-9 md:max-w-5xl md:grid-cols-[1.15fr_1fr] md:items-center md:gap-0 lg:px-14 lg:py-11 short:max-w-5xl short:grid-cols-[1.15fr_1fr] short:items-center short:gap-0">
+            <div className="space-y-3 sm:space-y-4 md:pr-10 lg:pr-12 short:pr-8">
               <Eyebrow>{section.eyebrow}</Eyebrow>
-              <SectionTitle as={as} className="text-[2rem] leading-[1.05] sm:text-5xl lg:text-6xl [@media(max-height:30rem)]:text-4xl">
+              <SectionTitle as={as} className="text-[2rem] leading-[1.05] sm:text-5xl lg:text-6xl short:text-4xl">
                 {section.title}
               </SectionTitle>
             </div>
-            <div className="space-y-4 sm:space-y-5">
-              {/* Écran très bas (téléphone en paysage) : l'accroche s'efface, titre et bouton restent */}
-              {section.text && <p className="text-muted sm:text-lg [@media(max-height:30rem)]:hidden">{section.text}</p>}
+            <div className="border-accent/45 space-y-3 border-t border-dashed pt-3 sm:space-y-5 sm:pt-5 md:border-t-0 md:border-l md:py-2 md:pl-10 lg:pl-12 short:border-t-0 short:border-l short:pt-0 short:pl-8">
+              {/* Accroche à la façon d'un mot écrit à la main ; s'efface sur écran très bas */}
+              {section.text && <p className="text-muted font-serif text-lg leading-snug italic sm:text-2xl short:hidden">{section.text}</p>}
               {section.cta && <Cta link={section.cta} />}
             </div>
           </div>

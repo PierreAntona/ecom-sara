@@ -30,8 +30,10 @@ Docs : docs/PLAN.md (avancement), docs/ARCHITECTURE.md, docs/CONTENU.md, docs/DU
   `globals.css`, trait réglé dans `theme.css`) — `link-action` (« voir plus », « Fermer »,
   liens des textes : Garamond italique souligné en tirets) et `link-line` + `hover:underline`
   (navigation en Garamond, soulignée au survol, page courante en trait plein).
-  Texture de toile de lin (`textured`, motif `--panel-texture` de `theme.css`) réservée à
-  l'étiquette du bandeau « panel » ; contraste du texte vérifié sur le pixel le plus sombre. Médaillons ronds pour
+  Étiquette cousue du bandeau « panel » : toile de lin (`textured`, `--panel-texture`) et
+  couture intérieure en tirets (`stitched`, `--stitch-*`), réservées à cet usage ; contraste
+  du texte vérifié sur le pixel le plus sombre. Variante `short:` = écran de moins de 30 rem
+  de haut (téléphone en paysage). Médaillons ronds pour
   les catégories ; titres entièrement en italique, d'une seule couleur (`*mot*` via
   `withEmphasis` n'a aucun effet visible, réglable dans `theme.css`). Codes de l'ancien :
   du texte plutôt que des icônes (« Mon panier (2) », « Menu », « Fermer »), chiffres

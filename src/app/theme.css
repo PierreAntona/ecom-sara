@@ -83,6 +83,13 @@
   --frame-ornament-inset-x: 14%;
   --frame-ornament-inset-y: 11.2%;
 
+  /* Couture intérieure des étiquettes (utilitaire `stitched`) : point de couture en
+     tirets, en retrait du bord ; l'arrondi suit --arch-shape, moins le retrait */
+  --stitch-style: dashed;
+  --stitch-inset: 0.5rem;
+  --stitch-radius: 0.6rem;
+  --stitch-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+
   /* Toile de lin (utilitaire `textured`, ex. étiquette du bandeau « panel ») : fibres
      horizontales et verticales dans la couleur du texte, à très faible opacité, plus une
      trame fine. Contraste du texte à revérifier si on l'intensifie. none pour un fond uni. */

@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "./theme.css";
 
+/* Écran très bas (téléphone en paysage) : mises en page compactes, ex. `short:hidden` */
+@custom-variant short (@media (max-height: 30rem));
+
 @layer base {
   html {
     background: var(--color-background);
@@ -186,6 +189,25 @@
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
   pointer-events: none;
+}
+
+/*
+ * Couture intérieure : un point de couture qui suit la forme de l'élément, en
+ * retrait du bord, comme une étiquette cousue (style, retrait, couleur et arrondi
+ * dans theme.css : --stitch-*). L'élément doit avoir la forme `arch` pour que la
+ * couture suive ses coins.
+ */
+@utility stitched {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: var(--stitch-inset, 0.5rem);
+    border: 1px var(--stitch-style, dashed) var(--stitch-color, currentColor);
+    border-radius: var(--stitch-radius, 0);
+    corner-shape: var(--arch-corner-shape, round);
+    pointer-events: none;
+  }
 }
 
 /*
