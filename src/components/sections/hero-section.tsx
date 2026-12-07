@@ -60,25 +60,26 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
 
   // Photo pleine largeur sans filtre ; le texte est posé dans une étiquette crème (cadre
   // signature) : contraste assuré par le fond de l'étiquette, pas par un voile sur la photo.
-  // Grand écran : étiquette en bas à gauche, sur la photo. Mobile : sous la photo, qu'elle chevauche.
+  // L'étiquette chevauche le bas de la photo (sans masquer le sujet, quel que soit le cadrage).
   if (section.variant === "panel") {
     return (
       <section className="relative">
-        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-[clamp(34rem,82svh,52rem)]">
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-[clamp(30rem,72svh,46rem)]">
           <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="100vw" className="object-cover" />
         </div>
-        <div className="container-site relative -mt-16 sm:-mt-24 lg:absolute lg:inset-x-0 lg:bottom-12 lg:mt-0">
-          <div className="reveal arch border-heading/45 bg-background/95 max-w-xl space-y-4 border p-6 sm:p-10 md:space-y-5 lg:max-w-lg">
-            <Eyebrow>{section.eyebrow}</Eyebrow>
-            <SectionTitle as={as} className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-              {section.title}
-            </SectionTitle>
-            {section.text && <p className="text-muted text-lg">{section.text}</p>}
-            {section.cta && (
-              <div className="pt-1">
-                <Cta link={section.cta} />
-              </div>
-            )}
+        <div className="container-site relative -mt-16 sm:-mt-24 lg:-mt-28">
+          {/* Grand écran : étiquette large et basse, titre à gauche, texte et bouton à droite */}
+          <div className="reveal arch border-heading/45 bg-background/95 grid max-w-2xl gap-4 border p-6 sm:p-10 md:gap-5 lg:max-w-5xl lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-12 lg:px-12 lg:py-10">
+            <div className="space-y-4">
+              <Eyebrow>{section.eyebrow}</Eyebrow>
+              <SectionTitle as={as} className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+                {section.title}
+              </SectionTitle>
+            </div>
+            <div className="space-y-5">
+              {section.text && <p className="text-muted text-lg">{section.text}</p>}
+              {section.cta && <Cta link={section.cta} />}
+            </div>
           </div>
         </div>
       </section>

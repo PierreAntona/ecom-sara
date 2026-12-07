@@ -14,10 +14,10 @@ sections:
         label: Découvrir la boutique
         href: /products
       image:
-        src: /images/pages/accueil-trousses-banc.jpg
+        src: /images/pages/accueil-trousses-fleurs.jpg
         alt: >-
-          Trois trousses matelassées à volants, en tissus fleuris et à marguerites, posées sur un
-          banc en bois
+          Deux trousses matelassées à volants, l'une bleue fleurie, l'autre blanche à motifs
+          d'herbier, au milieu de fleurs roses
   - discriminant: categories
     value:
       title: Que cherches-tu *aujourd'hui* ?
