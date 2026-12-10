@@ -5,7 +5,7 @@ sections:
     value:
       title: Mentions légales
       body: >
-        ## Éditeur du site
+        ## *Éditeur du site*
 
 
         * À compléter : RATSIMBARISON Safidy, nom commercial « Sa.Ra Atelier »
@@ -14,28 +14,28 @@ sections:
 
         * Adresse : 3 Rue Blaise Rigaud 78520 Limay
 
-        * Email : sara.atelier00\@gmail.com
+        * Email : [sara.atelier00@gmail.com](mailto:sara.atelier00@gmail.com)
 
         * Directeur ou directrice de la publication : RATSIMBARISON Safidy
 
         * TVA non applicable, art. 293 B du CGI&#x20;
 
 
-        ## Hébergement
+        ## *Hébergement*
 
 
         Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis —
         [vercel.com](https://vercel.com)
 
 
-        ## Paiement
+        ## *Paiement*
 
 
         Les paiements sont traités par Stripe Payments Europe Ltd. Aucune donnée
         bancaire n'est stockée par Sa.Ra Atelier.
 
 
-        ## Données personnelles
+        ## *Données personnelles*
 
 
         Les données collectées lors d'une commande (nom, adresse, email) servent
@@ -54,7 +54,7 @@ sections:
         suivre sur d'autres sites.
 
 
-        ## Propriété intellectuelle
+        ## *Propriété intellectuelle*
 
 
         L'ensemble des créations, textes, photos et visuels de ce site sont la
