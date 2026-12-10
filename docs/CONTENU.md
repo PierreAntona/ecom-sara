@@ -37,8 +37,12 @@ revenir en arrière à tout moment.
 
 1. Créer un compte GitHub pour la responsable et l'ajouter comme **collaboratrice** du repo.
 2. Dans `.env.local`, renseigner `NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO=proprietaire/ecom-sara`.
-3. `pnpm dev`, puis ouvrir `/keystatic` : Keystatic propose de **créer l'app GitHub**
-   automatiquement et affiche les 4 variables `KEYSTATIC_*` à copier.
+3. `pnpm dev`, puis ouvrir `/keystatic` (Keystatic redirige vers `127.0.0.1`, autorisé
+   par `allowedDevOrigins` dans `next.config.ts`) : il propose de **créer l'app GitHub**
+   (« Deployed App URL » = adresse du site en ligne, sans `/` final) puis écrit les 4
+   variables `KEYSTATIC_*` dans un fichier **`.env`**. Les recopier dans `.env.local` et
+   supprimer `.env` : une variable vide dans `.env.local` masque celle de `.env`, et
+   l'admin redemande alors de créer l'app (une app de plus à chaque essai).
 4. Ajouter ces 5 variables dans Vercel (Settings → Environment Variables), puis redéployer.
 5. La responsable se connecte sur `/keystatic` avec son compte GitHub. C'est tout.
 
