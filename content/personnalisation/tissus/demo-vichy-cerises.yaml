@@ -5,3 +5,10 @@ description: Coton vichy rose et blanc, cerises rouges
 image:
   src: /images/personnalisation/tissus/demo-vichy-cerises/echantillon.jpg
   alt: Tissu vichy rose et blanc imprimé de cerises
+look:
+  background: "#fdf6f7"
+  ground: gingham
+  groundColor: "#f2a2b4"
+  motif: cherries
+  color: "#c62b3b"
+  accent: "#4f7d3a"

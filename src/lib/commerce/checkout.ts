@@ -88,8 +88,29 @@ export function buildShippingOptions(rates: ShippingRate[], subtotal: number, al
  * ou localhost) : il y est renvoyé après le paiement.
  */
 export async function createCheckoutSession(req: CheckoutRequest, origin: string = siteConfig.url): Promise<string> {
-  const [{ lineItems, subtotal, allShippingIncluded }, settings] = await Promise.all([buildLineItems(req, origin), getSettings()]);
+  const { lineItems, subtotal, allShippingIncluded } = await buildLineItems(req, origin);
+  return openCheckoutSession({ lineItems, subtotal, allShippingIncluded, origin, cancelPath: siteConfig.routes.cart });
+}
 
+/** Paramètre de la page de confirmation : le panier n'a pas été payé, ne pas le vider. */
+export const KEEP_CART_PARAM = "panier=conserve";
+
+type SessionInput = {
+  lineItems: Stripe.Checkout.SessionCreateParams.LineItem[];
+  subtotal: number;
+  allShippingIncluded?: boolean;
+  origin: string;
+  /** Page où revenir si le client abandonne le paiement. */
+  cancelPath: string;
+  /** Paiement hors panier (pièce personnalisée) : le panier est conservé au retour. */
+  keepCart?: boolean;
+  /** Conservé avec le paiement (repris dans les emails de commande). */
+  metadata?: Record<string, string>;
+};
+
+/** Session Stripe Checkout commune au panier et à la personnalisation. */
+export async function openCheckoutSession({ lineItems, subtotal, allShippingIncluded = false, origin, cancelPath, keepCart, metadata }: SessionInput): Promise<string> {
+  const settings = await getSettings();
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",
     locale: siteConfig.lang,
@@ -100,8 +121,11 @@ export async function createCheckoutSession(req: CheckoutRequest, origin: string
     phone_number_collection: { enabled: siteConfig.commerce.collectPhone },
     allow_promotion_codes: true,
     billing_address_collection: "auto",
-    success_url: `${origin}${siteConfig.routes.checkoutSuccess}?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}${siteConfig.routes.cart}`,
+    metadata,
+    // Aussi sur le paiement : visible dans le dashboard Stripe → Paiements
+    payment_intent_data: metadata ? { metadata } : undefined,
+    success_url: `${origin}${siteConfig.routes.checkoutSuccess}?session_id={CHECKOUT_SESSION_ID}${keepCart ? `&${KEEP_CART_PARAM}` : ""}`,
+    cancel_url: `${origin}${cancelPath}`,
   });
 
   if (!session.url) throw new Error("Stripe n'a pas renvoyé d'URL de paiement");

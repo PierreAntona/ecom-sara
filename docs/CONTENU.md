@@ -12,12 +12,12 @@ content/
 ├─ collections/*.yaml     sous-ensembles (ex. « Des filles et des fleurs »)
 ├─ products/<slug>.md     un fichier par produit (infos en en-tête + description)
 ├─ events/*.yaml          rendez-vous (marchés…) et annonces (collection, produit à venir)
-└─ personnalisation/      formats/, tissus/, apercus/ (page « Personnalisation »)
+└─ personnalisation/      modeles/, tissus/, fils/ (page « Personnalisation »)
 public/images/
 ├─ products/<slug>/       images des produits
 ├─ categories/            images des catégories (médaillons de l'accueil)
 ├─ events/<slug>/         affiches et photos des stands
-├─ personnalisation/      formats/, tissus/, apercus/ : un dossier par fiche
+├─ personnalisation/      modeles/, tissus/ : un dossier par fiche
 └─ pages/                 photos des pages
 ```
 
@@ -85,42 +85,42 @@ date de fin.
 > d'office dans le navigateur, mais n'apparaît dans « Derniers rendez-vous » qu'à la mise
 > en ligne suivante (n'importe quelle modification enregistrée dans l'admin suffit).
 
-## Personnalisation (pièce sur demande)
+## Personnalisation (pièce sur mesure)
 
 La page `/personnalisation` (section « Personnalisation » d'une page) propose :
-I. un **format**, II. un **tissu**, III. un **aperçu**, IV. une **demande** envoyée
-par email (la boutique la reçoit à `EMAIL_SHOP_OWNER`, « Répondre » écrit au visiteur ;
-le visiteur reçoit un accusé de réception).
+I. un **modèle**, II. une **taille** et les mesures du livre, III. le **tissu extérieur**
+et la **doublure**, IV. une **bordure froufrou** (ou non, dans l'un des deux tissus),
+V. une **broderie** (texte + couleur du fil), VI. un mot pour l'atelier, puis le
+**paiement** Stripe. La commande arrive comme les autres (email, dashboard Stripe), avec
+le détail des choix.
 
 Admin → **Personnalisation** :
 
-- **Formats personnalisables** : nom, dimensions, prix indicatif « à partir de »,
-  photo d'une pièce déjà cousue (bien de face). Décocher « Proposé sur le site » pour
-  le retirer.
+- **Modèles personnalisables** : nom, description, photo d'une pièce déjà cousue (bien de
+  face), silhouette de l'aperçu (couverture ou pochette), et :
+  - **Tailles** (de la plus petite à la plus grande) : libellé (S, M, L…), guide (« Livre
+    de poche, petit carnet (A6) »), dimensions maximales du livre (hauteur, largeur,
+    épaisseur, en cm) et **prix**. Avec les maxima, le site conseille la bonne taille et
+    refuse un livre trop grand pour la taille choisie.
+  - **Suppléments** bordure froufrou et broderie (€), nombre de caractères brodés maximum.
+  - Décocher « Proposé sur le site » pour le retirer.
 - **Tissus** : nom, courte description, **échantillon** (photo carrée du tissu à plat,
-  sans pli, bien éclairée). Décocher « En stock » quand il n'en reste plus.
-- **Aperçus** : une image par association format + tissu.
-  - *Photo d'une pièce cousue* : à privilégier dès qu'elle existe (une photo passe
-    toujours avant une image IA).
-  - *Image générée par IA* : créée par la commande ci-dessous, elle arrive
-    **décochée** ; la regarder dans l'admin et cocher « Validé, visible sur le site »
-    si elle est fidèle (sinon la supprimer ou la régénérer).
-  - Sans aperçu, le site montre le format et le tissu côte à côte.
+  sans pli, bien éclairée, montrée pour choisir), et **rendu dans l'aperçu dessiné**, en
+  couches (couleurs en codes `#rrggbb`) : la couleur du fond ; un fond à motif
+  facultatif (vichy, rayures, pois) et sa couleur ; le motif principal le plus proche
+  (uni, pois, rayures, vichy, écossais, fleurettes, grandes fleurs, toile, cerises,
+  fraises), sa couleur et une 2e couleur facultative (cœur des fleurs, feuilles…).
+  Ex. vichy cerises : fond blanc, fond à motif vichy rose, motif cerises rouges. Proposés pour
+  l'extérieur comme pour la doublure. Décocher
+  « En stock » quand il n'en reste plus.
+- **Fils à broder** : nom de la couleur et code couleur (`#7b2338`) pour la pastille.
+  Sans aucun fil en stock, l'étape broderie disparaît.
+- L'**aperçu** de la page se dessine tout seul à partir de ces éléments : silhouette du
+  modèle (réglage « Silhouette de l'aperçu »), rendu des tissus, couleur du fil. Rien à
+  préparer par association.
 
-La mention « non contractuel » sous l'aperçu se règle dans la section de la page.
-
-**Générer les aperçus manquants par IA** (en local, clé `OPENAI_API_KEY` dans
-`.env.local`, quelques centimes par image) :
-
-```bash
-pnpm apercus --dry                          # liste les associations sans aperçu
-pnpm apercus                                # en génère 3 (--limit=10 pour plus)
-pnpm apercus --format=<slug> --fabric=<slug>  # une association précise
-pnpm apercus --replace --format=… --fabric=…  # refaire un aperçu IA pas encore validé
-```
-
-Puis valider dans l'admin et pousser (images + fiches). La mise en scène demandée au
-modèle se règle dans `src/config/site.ts` → `customization.aiPreviewStyle`.
+La mention « non contractuel » sous l'aperçu et le texte au-dessus du bouton de paiement
+(délai de fabrication…) se règlent dans la section de la page.
 
 ## Pages et sections
 

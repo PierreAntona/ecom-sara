@@ -1,3 +1,5 @@
+import type { FabricGround, FabricMotif } from "./customization";
+
 /**
  * Types de l'application. Le contenu brut (fichiers Keystatic dans content/)
  * est converti vers ces types par src/lib/content.ts : les composants ne
@@ -72,27 +74,60 @@ export type ShopEvent = {
 
 // ─── Personnalisation (pièce sur demande) ────────────────────
 
-/** Format proposé à la personnalisation (couverture de bible, trousse…). */
-export type CustomFormat = {
+/**
+ * Taille d'un modèle (S, M, L…). Les maxima décrivent le livre qu'elle accueille :
+ * au-delà, le site conseille la taille suivante.
+ */
+export type CustomSize = {
+  /** Identifiant stable dérivé du libellé ("S" → "s"). */
+  id: string;
+  label: string;
+  /** Ex. « Livre de poche, petit carnet (A6) ». */
+  guide?: string;
+  maxHeight?: number;
+  maxWidth?: number;
+  maxThickness?: number;
+  /** Prix en euros. */
+  price: number;
+};
+
+/** Silhouette dessinée dans l'aperçu : couverture de face, ou pochette ouverte en haut. */
+export type CustomShape = "cover" | "pouch";
+
+/** Modèle proposé à la personnalisation (couverture, pochette…). */
+export type CustomModel = {
   slug: string;
   title: string;
   description?: string;
-  /** Ex. « Pour une bible d'environ 15 × 22 cm ». */
-  dimensions?: string;
-  /** Prix indicatif « à partir de », en euros. */
-  priceFrom?: number;
-  /** Photo du format (une pièce déjà cousue). */
+  shape: CustomShape;
+  /** Photo du modèle (une pièce déjà cousue). */
   image: ImageRef;
+  /** De la plus petite à la plus grande. */
+  sizes: CustomSize[];
+  /** Suppléments en euros. */
+  ruffleExtra: number;
+  embroideryExtra: number;
+  embroideryMaxLength: number;
 };
 
-/** Tissu disponible pour la personnalisation. */
-export type Fabric = { slug: string; title: string; description?: string; image: ImageRef };
-
 /**
- * Aperçu d'une association format + tissu : photo d'une pièce déjà cousue, ou
- * image générée par IA (scripts/generate-previews.mts) puis validée dans l'admin.
+ * Rendu schématique d'un tissu dans l'aperçu (couleurs #rrggbb), de bas en haut :
+ * couleur de fond, fond à motif facultatif (`ground` : vichy, rayures, pois), puis le
+ * motif principal. `accent` : 2e couleur du motif (cœur des fleurs, feuilles, queues…).
  */
-export type CustomPreview = { format: string; fabric: string; image: ImageRef; source: "photo" | "ai" };
+export type FabricLook = {
+  motif: FabricMotif;
+  background: string;
+  ground?: { motif: Exclude<FabricGround, "plain">; color: string };
+  color: string;
+  accent?: string;
+};
+
+/** Tissu disponible pour la personnalisation (extérieur ou doublure). */
+export type Fabric = { slug: string; title: string; description?: string; image: ImageRef; look: FabricLook };
+
+/** Fil à broder ; `color` = code hexadécimal de la pastille. */
+export type EmbroideryThread = { slug: string; title: string; color: string };
 
 // ─── Pages ───────────────────────────────────────────────────
 // Dans les titres, *un mot* entre astérisques s'affiche en italique.
@@ -156,7 +191,7 @@ export type StatementSection = { type: "statement"; eyebrow?: string; statement:
 
 export type ValueItem = { label: string; text?: string };
 
-export type ValuesSection = { type: "values"; title: string; intro?: string; items: ValueItem[] };
+export type ValuesSection = { type: "values"; title: string; intro?: string; items: ValueItem[]; cta?: Link };
 
 export type ManifestoSection = {
   type: "manifesto";
@@ -176,7 +211,7 @@ export type UpcomingEventsSection = { type: "upcomingEvents"; eyebrow?: string; 
 /** Derniers évènements passés, avec les photos du stand (vide → section masquée). */
 export type PastEventsSection = { type: "pastEvents"; eyebrow?: string; title?: string; intro?: string; events: ShopEvent[]; cta?: Link };
 
-/** Personnalisation : choix d'un format, d'un tissu, aperçu, puis demande par email. */
+/** Personnalisation : modèle, taille et mesures, tissus, bordure, broderie, puis paiement. */
 export type CustomizerSection = {
   type: "customizer";
   eyebrow?: string;
@@ -184,11 +219,11 @@ export type CustomizerSection = {
   intro?: string;
   /** Mention « aperçu non contractuel », toujours affichée sous l'aperçu. */
   note: string;
-  /** Texte au-dessus du formulaire de demande. */
-  requestIntro?: string;
-  formats: CustomFormat[];
+  /** Texte au-dessus du bouton de paiement. */
+  orderNote?: string;
+  models: CustomModel[];
   fabrics: Fabric[];
-  previews: CustomPreview[];
+  threads: EmbroideryThread[];
 };
 
 export type Section =

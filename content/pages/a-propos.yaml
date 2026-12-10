@@ -13,14 +13,18 @@ sections:
         alt: >-
           Sacs bananes à volants, rayés, à pois, vichy et fleuris, suspendus à un séchoir sous un
           arbre
-  - discriminant: text
+  - discriminant: textImage
     value:
       title: La naissance de *Sa.Ra Atelier*
       body: >-
-        À compléter : l'histoire de l'atelier, comment est née l'envie de coudre, d'où vient le nom
-        Sa.Ra, la façon de choisir les tissus et de fabriquer chaque pièce.
-      layout: split
-      toc: false
+        À compléter : l'histoire de l'atelier, la personne derrière Sa.Ra, comment est née l'envie
+        de coudre, d'où vient le nom, la façon de choisir les tissus et de fabriquer chaque pièce.
+      image:
+        src: /images/pages/accueil-sac-escalier.jpg
+        alt: >-
+          Sac matelassé à petites fleurs porté à la main, garni de tulipes blanches, dans un
+          escalier en bois
+      imagePosition: right
   - discriminant: productGrid
     value:
       title: Un aperçu de l'*atelier*
@@ -48,8 +52,5 @@ sections:
         Pour une couleur, une taille ou une commande particulière, écris-moi : je te réponds avec
         plaisir.
       cta:
-        label: Découvrir la boutique
-        href: /products
-      secondaryCta:
         label: M'écrire
         href: mailto:contact@exemple.fr

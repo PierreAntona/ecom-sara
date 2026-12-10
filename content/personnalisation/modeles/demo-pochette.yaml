@@ -1,0 +1,32 @@
+title: Pochette
+published: true
+order: 2
+shape: pouch
+description: >-
+  Pochette matelassée et doublée dans laquelle on glisse la bible, le carnet ou le livre pour
+  le transporter.
+image:
+  src: /images/personnalisation/modeles/demo-pochette/photo.jpg
+  alt: Protège-livre matelassé à volants jaunes en tissu fleuri aquarelle
+sizes:
+  - label: S
+    guide: Livre de poche, petit carnet (A6)
+    maxHeight: 18
+    maxWidth: 12
+    maxThickness: 3
+    price: 26
+  - label: M
+    guide: Bible compacte, carnet A5, roman grand format
+    maxHeight: 22
+    maxWidth: 16
+    maxThickness: 4
+    price: 30
+  - label: L
+    guide: Grande bible, beau livre
+    maxHeight: 26
+    maxWidth: 19
+    maxThickness: 6
+    price: 35
+ruffleExtra: 5
+embroideryExtra: 6
+embroideryMaxLength: 20

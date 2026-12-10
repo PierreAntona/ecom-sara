@@ -13,7 +13,7 @@ import type {
 } from "@/lib/types";
 import { buttonClass } from "../ui/button";
 import { SmartLink } from "../ui/smart-link";
-import { Eyebrow, type HeadingTag, SectionTitle, toRoman, withEmphasis } from "./shared";
+import { Cta, Eyebrow, type HeadingTag, SectionTitle, toRoman, withEmphasis } from "./shared";
 
 // ─── Citation / verset ───────────────────────────────────────
 
@@ -125,6 +125,11 @@ export function ValuesSection({ section, as }: { section: ValuesData; as: Headin
       <div className="container-site">
         <CenteredHeader title={section.title} intro={section.intro} as={as} />
         <ValueList items={section.items} columns />
+        {section.cta && (
+          <div className="mt-10 text-center md:mt-14">
+            <Cta link={section.cta} variant="link" />
+          </div>
+        )}
       </div>
     </section>
   );

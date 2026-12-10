@@ -5,3 +5,10 @@ description: Coton écru semé de petites fraises
 image:
   src: /images/personnalisation/tissus/demo-fraises/echantillon.jpg
   alt: Tissu écru semé de petites fraises rouges
+look:
+  motif: strawberries
+  background: "#ece6dd"
+  ground: plain
+  groundColor: ""
+  color: "#c8312f"
+  accent: "#4f7d3a"

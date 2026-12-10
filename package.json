@@ -10,8 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
     "stripe:listen": "stripe listen --forward-to localhost:3000/api/webhooks/stripe",
-    "test": "vitest run",
-    "apercus": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/generate-previews.mts"
+    "test": "vitest run"
   },
   "dependencies": {
     "@keystatic/core": "0.6.10",
@@ -36,11 +35,9 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "vitest": "5.1.2",
-    "yaml": "^2.9.1"
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@8.15.6",
   "engines": {

@@ -5,3 +5,10 @@ description: Marguerites blanches sur fond vert anis
 image:
   src: /images/personnalisation/tissus/demo-marguerites/echantillon.jpg
   alt: Tissu vert anis à grandes marguerites blanches
+look:
+  motif: smallFlowers
+  background: "#c9dea0"
+  ground: plain
+  groundColor: ""
+  color: "#fffdf6"
+  accent: "#f0c43c"

@@ -21,35 +21,20 @@ sections:
   - discriminant: categories
     value:
       title: Que cherches-tu *aujourd'hui* ?
+  - discriminant: productGrid
+    value:
+      title: Tout juste *sorties de l'atelier*
+      source: latest
+      limit: 4
+      layout: grid
+      cta:
+        label: Toute la boutique
+        href: /products
   - discriminant: upcomingEvents
     value:
       title: Le prochain *rendez-vous*
       source: all
       limit: 1
-  - discriminant: productGrid
-    value:
-      title: Les *favoris* de l'atelier
-      source: featured
-      limit: 8
-      layout: carousel
-      cta:
-        label: Toute la boutique
-        href: /products
-  - discriminant: textImage
-    value:
-      title: Chaque pièce est *cousue main*
-      body: >-
-        À compléter : quelques phrases pour présenter l'atelier, la personne derrière Sa.Ra et sa
-        façon de travailler (choix des tissus, petites séries, pièces uniques…).
-      image:
-        src: /images/pages/accueil-sac-escalier.jpg
-        alt: >-
-          Sac matelassé à petites fleurs porté à la main, garni de tulipes blanches, dans un
-          escalier en bois
-      imagePosition: left
-      cta:
-        label: Découvrir l'atelier
-        href: /a-propos
   - discriminant: values
     value:
       title: L'esprit de l'*atelier*
@@ -60,12 +45,15 @@ sections:
           text: Des modèles fabriqués en quelques exemplaires seulement.
         - label: Prêt à offrir
           text: Des petites choses utiles, faciles à glisser dans un cadeau.
+      cta:
+        label: Découvrir l'atelier
+        href: /a-propos
   - discriminant: productGrid
     value:
-      title: Tout juste *sorties de l'atelier*
-      source: latest
-      limit: 4
-      layout: grid
+      title: Les *favoris* de l'atelier
+      source: featured
+      limit: 8
+      layout: carousel
       cta:
         label: Toute la boutique
         href: /products

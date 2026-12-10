@@ -14,7 +14,10 @@ export type OrderSummary = {
   createdAt: string;
   customer: { name: string; email: string; phone: string };
   shippingAddress: { name: string; line1: string; line2: string; postalCode: string; city: string; country: string };
-  items: { title: string; variantLabel: string; unitPrice: number; quantity: number; image?: string }[];
+  /** `details` : récapitulatif d'une pièce personnalisée, une ligne par choix. */
+  items: { title: string; variantLabel: string; details?: string[]; unitPrice: number; quantity: number; image?: string }[];
+  /** Mot laissé par le client (pièce personnalisée). */
+  comment?: string;
   totals: { subtotal: number; shipping: number; discount: number; total: number };
   shippingMethod: string;
   stripePaymentIntentId: string;
@@ -52,6 +55,7 @@ export function toOrderSummary(session: Stripe.Checkout.Session): OrderSummary {
       return {
         title: product?.name ?? li.description ?? "Article",
         variantLabel: product?.metadata?.variantLabel ?? "",
+        details: product?.metadata?.details ? product.metadata.details.split("\n") : undefined,
         unitPrice: fromCents(li.price?.unit_amount),
         quantity: li.quantity ?? 1,
         image: product?.images?.[0],
@@ -63,6 +67,7 @@ export function toOrderSummary(session: Stripe.Checkout.Session): OrderSummary {
       discount: fromCents(session.total_details?.amount_discount),
       total: fromCents(session.amount_total),
     },
+    comment: session.metadata?.comment || undefined,
     shippingMethod: typeof rate === "object" && rate ? (rate.display_name ?? "") : "",
     stripePaymentIntentId: typeof pi === "string" ? pi : (pi?.id ?? ""),
   };

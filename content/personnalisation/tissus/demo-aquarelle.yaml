@@ -5,3 +5,10 @@ description: Fleurs pastel façon aquarelle
 image:
   src: /images/personnalisation/tissus/demo-aquarelle/echantillon.jpg
   alt: Tissu écru à fleurs pastel façon aquarelle
+look:
+  motif: flowers
+  background: "#f8f3ee"
+  ground: plain
+  groundColor: ""
+  color: "#e3a3b8"
+  accent: "#9db69a"

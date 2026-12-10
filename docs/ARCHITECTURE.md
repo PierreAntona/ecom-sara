@@ -26,16 +26,15 @@ src/
 │  │  ├─ page.tsx, [slug]/, products/, categories/, collections/, panier/, commande/
 │  ├─ keystatic/             ← admin (layout séparé)
 │  ├─ global-not-found.tsx   ← 404 des URL inconnues
-│  └─ api/{checkout, custom-request, webhooks/stripe, keystatic}
+│  └─ api/{checkout, custom-checkout, webhooks/stripe, keystatic}
 ├─ components/{layout, product, cart, customizer, sections, ui}
 └─ lib/
    ├─ content.ts             ← lit content/ et le convertit vers les types de l'app
    ├─ types.ts               ← types de l'app (indépendants du stockage)
    ├─ catalog.ts             ← API de lecture utilisée par les pages
    ├─ content-validation.ts  ← règles de cohérence (lancées au build)
-   ├─ customization.ts       ← personnalisation : aperçu, validation de la demande, consigne IA
+   ├─ customization.ts       ← personnalisation : prix, tailles, validation du choix
    └─ commerce/              ← panier, argent, checkout, commandes, emails, Stripe
-scripts/generate-previews.mts ← génération des aperçus IA (`pnpm apercus`, en local)
 tests/                       ← Vitest (lancés par `pnpm build`)
 ```
 
@@ -63,26 +62,46 @@ système d'édition (autre CMS, base de données…) ne demanderait de réécrir
 4. **Webhook** : emails client et boutique, puis le paiement Stripe est marqué
    (`metadata.order_notified`) pour ne jamais envoyer deux fois. Le n° `CMD-AAMMJJ-XXXXX`
    est écrit en description du paiement.
-5. **Retour** sur `/commande/confirmation` : le panier est vidé.
+5. **Retour** sur `/commande/confirmation` : le panier est vidé (sauf après le paiement
+   d'une pièce personnalisée, `?panier=conserve` : le panier n'a pas été payé).
 
 `next.config.ts` embarque `content/**` dans la fonction `/api/checkout`
 (`outputFileTracingIncludes`), puisqu'elle lit les fichiers à l'exécution.
 
 ## Personnalisation
 
-- Page statique : formats, tissus et aperçus **validés** sont lus au build ; le choix
-  se fait dans le navigateur (`components/customizer`).
-- Aperçus IA **générés à l'avance** par l'atelier (`pnpm apercus` : API Images d'OpenAI,
-  photo du format + échantillon du tissu → image 4:5), enregistrés non publiés, puis
-  validés dans l'admin. Aucun appel IA depuis le site : pas de coût par visite, aucune
-  image non relue montrée aux visiteurs.
-- Demande : `POST /api/custom-request`. Le serveur relit formats et tissus proposés dans
-  `content/`, puis envoie deux emails Resend (boutique, accusé de réception).
-  L'accusé de réception ne reprend rien de ce que le visiteur a saisi : le formulaire
-  ne peut pas servir à envoyer du texte arbitraire à un tiers. Anti-robots : champ
-  piège invisible (pas de limite de débit, faute de base de données).
-- Sans Resend : en développement, la demande est simulée (log) ; en production, l'API
-  répond 503 et le visiteur voit l'adresse de contact.
+- Page statique : modèles (avec leurs tailles et suppléments), tissus et fils à broder
+  sont lus au build ; le choix se fait dans le navigateur
+  (`components/customizer`), gardé le temps de l'onglet (`sessionStorage`, oublié après
+  paiement) pour ne rien perdre en revenant de Stripe.
+- Parcours : I. modèle → II. taille (guide, dimensions maximales) et mesures du livre
+  (hauteur, largeur, épaisseur) → III. tissu extérieur et doublure → IV. bordure froufrou
+  (dans l'un ou l'autre tissu) → V. broderie (texte + fil, étape masquée sans fil en stock)
+  → VI. mot pour l'atelier et paiement.
+- Prix = prix de la taille + suppléments du modèle (bordure, broderie). La page conseille
+  la plus petite taille où entre le livre ; le serveur refuse un livre plus grand que la
+  taille choisie (`resolveCustomChoice`, partagé page/serveur).
+- Aperçu **dessiné en SVG** (`components/customizer/piece-preview.tsx`), redessiné à
+  chaque choix : silhouette du modèle (`shape` : couverture ou pochette) aux proportions
+  des mesures du livre (à défaut, des maxima de la taille), dos du livre selon
+  l'épaisseur, tissus en motifs vectoriels schématiques (`fabric-motifs.tsx` : couleur de
+  fond, fond à motif facultatif — vichy, rayures, pois — puis motif principal — uni,
+  pois, rayures, vichy, écossais, fleurettes, fleurs, toile, cerises, fraises ; dessinés
+  en cm sur une grille commune de 1,2 cm, donc proportionnels à la pièce), bordure festonnée dans le tissu choisi,
+  broderie dans la couleur du fil sur une pièce unie cousue. Couverture : de face, coin
+  replié sur la doublure, froufrou tout autour ; bascule « Extérieur / Intérieur »
+  (boutons `aria-pressed`) vers la vue dépliée : doublure au centre, plis du dos, rabats
+  en tissu extérieur. Pochette : à l'horizontale (le livre entre couché), ouverte sur le
+  grand côté avec biais et nœud (tissu de la bordure, sinon doublure), froufrou sur les
+  côtés et en bas, livre qui dépasse, vu un peu de dessus (épaisseur du bloc de pages
+  selon celle du livre). SVG plutôt que Canvas : net à
+  toutes les tailles, piloté par React, décrit aux lecteurs d'écran (`role="img"`).
+- Paiement : `POST /api/custom-checkout`. Le navigateur n'envoie que des identifiants et
+  des mesures ; le serveur relit modèle, taille, tissus et fil dans `content/` et
+  recalcule le prix, puis ouvre une session Stripe Checkout d'une seule ligne (hors
+  panier). Le détail des choix est porté par la ligne (`metadata.details`), le mot du
+  client par la session (`metadata.comment`, 500 caractères) : le webhook les reprend
+  dans les emails de commande habituels.
 
 ## Rendu
 

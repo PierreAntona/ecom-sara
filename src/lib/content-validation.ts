@@ -49,12 +49,26 @@ export function validateContent(c: Content): string[] {
   }
 
   // Personnalisation
-  const { formats, fabrics, previews } = c.customization;
-  for (const f of formats) if (!f.image.src || !publicFile(f.image.src)) errors.push(`Format « ${f.slug} » : photo introuvable ${f.image.src}`);
-  for (const t of fabrics) if (!t.image.src || !publicFile(t.image.src)) errors.push(`Tissu « ${t.slug} » : photo introuvable ${t.image.src}`);
-  for (const p of previews) if (!publicFile(p.image.src)) errors.push(`Aperçu ${p.format} + ${p.fabric} : image introuvable ${p.image.src}`);
+  const { models, fabrics, threads } = c.customization;
+  for (const m of models) {
+    const where = `Modèle « ${m.slug} »`;
+    if (!m.image.src || !publicFile(m.image.src)) errors.push(`${where} : photo introuvable ${m.image.src}`);
+    if (!m.sizes.length) errors.push(`${where} : au moins une taille`);
+    for (const id of dup(m.sizes.map((s) => s.id))) errors.push(`${where} : deux tailles portent le même libellé (« ${id} »)`);
+    for (const s of m.sizes) {
+      if (!(s.price > 0)) errors.push(`${where} / taille ${s.label} : prix invalide`);
+      if (Math.round(s.price * 100) !== Math.round(s.price * 1000) / 10) errors.push(`${where} / taille ${s.label} : plus de 2 décimales`);
+    }
+  }
+  const hex = /^#[0-9a-f]{6}$/i;
+  for (const t of fabrics) {
+    if (!t.image.src || !publicFile(t.image.src)) errors.push(`Tissu « ${t.slug} » : photo introuvable ${t.image.src}`);
+    for (const c of [t.look.background, t.look.color, ...(t.look.accent ? [t.look.accent] : [])]) if (!hex.test(c)) errors.push(`Tissu « ${t.slug} » : couleur d'aperçu invalide ${c}`);
+    if (t.look.ground && !hex.test(t.look.ground.color)) errors.push(`Tissu « ${t.slug} » : couleur du fond à motif manquante ou invalide (${t.look.ground.color || "vide"})`);
+  }
+  for (const t of threads) if (!hex.test(t.color)) errors.push(`Fil « ${t.slug} » : couleur invalide ${t.color}`);
   const usesCustomizer = [c.home, ...c.pages].some((page) => page.sections.some((s) => s.type === "customizer"));
-  if (usesCustomizer && (!formats.length || !fabrics.length)) errors.push("Personnalisation : au moins un format proposé et un tissu en stock");
+  if (usesCustomizer && (!models.length || !fabrics.length)) errors.push("Personnalisation : au moins un modèle proposé et un tissu en stock");
 
   if (!c.settings.shippingRates.length) errors.push("Réglages : au moins un tarif de livraison");
   if (c.settings.shippingRates.length > 5) errors.push("Réglages : 5 tarifs de livraison maximum (limite Stripe)");

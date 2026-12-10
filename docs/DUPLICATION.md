@@ -16,7 +16,7 @@ pnpm install
 
 | Fichier | Quoi |
 | --- | --- |
-| `src/config/site.ts` | locale, devise, pays livrés, mention TVA, mise en scène des aperçus IA |
+| `src/config/site.ts` | locale, devise, pays livrés, mention TVA |
 | `src/app/theme.css` | couleurs (revérifier les contrastes indiqués), rayons |
 | `src/app/fonts.ts` | polices Google (garder les noms de variables CSS) |
 | `src/assets/` | logos en SVG (header, footer), bouton cousu de l'étiquette d'accueil (`badge.svg`) |

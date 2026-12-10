@@ -5,3 +5,10 @@ description: Olivier et motifs provençaux rouges
 image:
   src: /images/personnalisation/tissus/demo-provencal/echantillon.jpg
   alt: Tissu provençal à branches d'olivier et bande rouge à motifs
+look:
+  motif: flowers
+  background: "#efe5d2"
+  ground: plain
+  groundColor: ""
+  color: "#9e2a2b"
+  accent: "#5e7c4b"

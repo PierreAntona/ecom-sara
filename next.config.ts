@@ -35,11 +35,11 @@ const nextConfig: NextConfig = {
   // Plusieurs layouts racine (boutique + admin) → 404 globale dédiée
   experimental: { globalNotFound: true },
   // Ces routes lisent content/ à l'exécution (prix au paiement, réglages pour
-  // les emails, formats et tissus d'une demande de personnalisation) : on
+  // les emails, modèles, tissus et fils d'une pièce personnalisée) : on
   // embarque explicitement ces fichiers dans leurs fonctions.
   outputFileTracingIncludes: {
     "/api/checkout": ["./content/**/*"],
-    "/api/custom-request": ["./content/**/*"],
+    "/api/custom-checkout": ["./content/**/*"],
     "/api/webhooks/stripe": ["./content/**/*"],
   },
   images: {

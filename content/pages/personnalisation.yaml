@@ -1,18 +1,18 @@
 title: Personnalisation
 description: >-
-  Choisis un format et un tissu, découvre un aperçu, puis envoie ta demande : Sa.Ra Atelier coud
-  ta pièce sur mesure.
+  Choisis un modèle, une taille, tes tissus et tes finitions : Sa.Ra Atelier coud ta couverture
+  ou ta pochette sur mesure.
 sections:
   - discriminant: customizer
     value:
-      eyebrow: Sur demande
+      eyebrow: Sur mesure
       title: Ta pièce, ton *tissu*
       intro: >-
-        Choisis un format, puis un tissu de l'atelier : un aperçu te donne une idée du résultat.
-        Si l'association te plaît, envoie-moi ta demande, je te réponds par email.
+        Choisis un modèle et sa taille, puis tes tissus, une bordure froufrou et une broderie si
+        le cœur t'en dit. Je couds ta pièce dès la commande passée.
       note: >-
         Aperçu non contractuel : chaque pièce est coupée et cousue à la main, le placement des
         motifs et les teintes varient d'une pièce à l'autre.
-      requestIntro: >-
-        Un mot sur ton projet : la taille de ta bible ou de ton livre, une couleur pour les
-        finitions, une date… Je te réponds par email pour en parler (délais, prix, détails).
+      orderNote: >-
+        Chaque pièce est coupée et cousue à la commande, rien que pour toi : je te préviens par
+        email dès qu'elle quitte l'atelier.

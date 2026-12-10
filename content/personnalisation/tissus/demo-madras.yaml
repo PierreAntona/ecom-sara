@@ -5,3 +5,10 @@ description: Carreaux rose, jaune et bleu
 image:
   src: /images/personnalisation/tissus/demo-madras/echantillon.jpg
   alt: Tissu à carreaux madras rose, jaune et bleu
+look:
+  motif: plaid
+  background: "#f5ecc4"
+  ground: plain
+  groundColor: ""
+  color: "#eda4b6"
+  accent: "#93bde0"

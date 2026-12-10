@@ -5,3 +5,10 @@ description: Fleurs et feuillages bleu marine sur fond écru
 image:
   src: /images/personnalisation/tissus/demo-toile-de-jouy/echantillon.jpg
   alt: Toile de Jouy à fleurs bleu marine sur fond écru
+look:
+  motif: toile
+  background: "#f1ebe0"
+  ground: plain
+  groundColor: ""
+  color: "#3b4f7a"
+  accent: ""

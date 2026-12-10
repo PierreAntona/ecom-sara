@@ -7,6 +7,7 @@
  * redéploiement Vercel (~1 min). Voir docs/CONTENU.md.
  */
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { FABRIC_GROUNDS, FABRIC_MOTIFS } from "./src/lib/customization";
 
 const repo = process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO as `${string}/${string}` | undefined;
 
@@ -14,6 +15,15 @@ const repo = process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO as `${string}/${strin
 
 const markdown = (label: string, description?: string) =>
   fields.mdx.inline({ label, description: description ?? "Gras, italique, listes, liens…" });
+
+/** Couleur saisie en code hexadécimal (aperçu dessiné, pastilles). */
+const colorField = (label: string, defaultValue: string) =>
+  fields.text({
+    label,
+    description: `Code hexadécimal. Ex. ${defaultValue}`,
+    defaultValue,
+    validation: { isRequired: true, pattern: { regex: /^#[0-9a-fA-F]{6}$/, message: "Un code du type #7b2338" } },
+  });
 
 const link = (label: string) =>
   fields.object(
@@ -225,6 +235,7 @@ const sections = fields.blocks(
           }),
           { label: "Valeurs", itemLabel: (p) => p.fields.label.value },
         ),
+        cta: link("Lien « voir plus »"),
       }),
     },
     upcomingEvents: {
@@ -258,7 +269,7 @@ const sections = fields.blocks(
       }),
     },
     customizer: {
-      label: "Personnalisation (format + tissu + demande)",
+      label: "Personnalisation (modèle, taille, tissus, options, paiement)",
       itemLabel: (p) => p.fields.title.value || "Personnalisation",
       schema: fields.object({
         eyebrow,
@@ -270,10 +281,11 @@ const sections = fields.blocks(
           defaultValue:
             "Aperçu non contractuel : chaque pièce est coupée et cousue à la main, le placement des motifs et les teintes varient d'une pièce à l'autre.",
         }),
-        requestIntro: fields.text({
-          label: "Texte au-dessus du formulaire de demande",
+        orderNote: fields.text({
+          label: "Texte au-dessus du bouton de paiement",
+          description: "Ex. délai de fabrication, ce qui se passe après la commande.",
           multiline: true,
-          defaultValue: "Un mot sur ton projet, une couleur pour les finitions, une date… Je te réponds par email pour en parler (délais, prix, détails).",
+          defaultValue: "Chaque pièce est coupée et cousue à la commande, rien que pour toi : je te préviens par email dès qu'elle quitte l'atelier.",
         }),
       }),
     },
@@ -309,7 +321,7 @@ export default config({
       Boutique: ["products", "categories", "collections"],
       Pages: ["homepage", "pages"],
       Atelier: ["events"],
-      Personnalisation: ["customFormats", "fabrics", "customPreviews"],
+      Personnalisation: ["customModels", "fabrics", "embroideryThreads"],
       Réglages: ["settings"],
     },
   },
@@ -447,31 +459,57 @@ export default config({
       },
     }),
 
-    customFormats: collection({
-      label: "Formats personnalisables",
-      path: "content/personnalisation/formats/*",
+    customModels: collection({
+      label: "Modèles personnalisables",
+      path: "content/personnalisation/modeles/*",
       slugField: "title",
       format: { data: "yaml" },
       columns: ["title", "order"],
       schema: {
-        title: fields.slug({ name: { label: "Nom", description: "Ex. Couverture de bible, Trousse matelassée", validation: { isRequired: true } } }),
+        title: fields.slug({ name: { label: "Nom", description: "Ex. Couverture, Pochette", validation: { isRequired: true } } }),
         published: fields.checkbox({ label: "Proposé sur le site", defaultValue: true }),
         order: fields.integer({ label: "Ordre d'affichage", defaultValue: 10 }),
         description: fields.text({ label: "Description courte", multiline: true }),
-        dimensions: fields.text({ label: "Dimensions", description: "Ex. Pour une bible d'environ 15 × 22 cm" }),
-        priceFrom: fields.number({ label: "Prix indicatif « à partir de » (€)", description: "Optionnel.", validation: { min: 0 } }),
+        shape: fields.select({
+          label: "Silhouette de l'aperçu",
+          description: "Forme dessinée dans l'aperçu de la page Personnalisation.",
+          options: [
+            { label: "Couverture (vue de face, dos du livre à gauche)", value: "cover" },
+            { label: "Pochette (à l'horizontale, ouverte sur le grand côté, livre glissé couché)", value: "pouch" },
+          ],
+          defaultValue: "cover",
+        }),
         image: fields.object(
           {
             src: fields.image({
               label: "Photo",
-              directory: "public/images/personnalisation/formats",
-              publicPath: "/images/personnalisation/formats/",
+              directory: "public/images/personnalisation/modeles",
+              publicPath: "/images/personnalisation/modeles/",
               validation: { isRequired: true },
             }),
             alt: fields.text({ label: "Description de la photo" }),
           },
-          { label: "Photo du format", description: "Une pièce déjà cousue, bien de face. Sert aussi de modèle pour les aperçus générés par IA." },
+          { label: "Photo du modèle", description: "Une pièce déjà cousue, bien de face." },
         ),
+        sizes: fields.array(
+          fields.object({
+            label: fields.text({ label: "Taille", description: "Ex. S, M, L", validation: { length: { min: 1, max: 20 } } }),
+            guide: fields.text({ label: "Guide", description: "À quoi elle correspond. Ex. Livre de poche, petit carnet (A6)" }),
+            maxHeight: fields.number({ label: "Hauteur maximale du livre (cm)", description: "Optionnel : au-delà, le site conseille la taille suivante.", validation: { min: 0 } }),
+            maxWidth: fields.number({ label: "Largeur maximale du livre (cm)", validation: { min: 0 } }),
+            maxThickness: fields.number({ label: "Épaisseur maximale du livre (cm)", validation: { min: 0 } }),
+            price: fields.number({ label: "Prix (€)", validation: { isRequired: true, min: 0 } }),
+          }),
+          {
+            label: "Tailles",
+            description: "De la plus petite à la plus grande.",
+            itemLabel: (p) => `${p.fields.label.value || "Taille"}${p.fields.price.value != null ? ` — ${p.fields.price.value} €` : ""}`,
+            validation: { length: { min: 1 } },
+          },
+        ),
+        ruffleExtra: fields.number({ label: "Supplément bordure froufrou (€)", defaultValue: 0, validation: { isRequired: true, min: 0 } }),
+        embroideryExtra: fields.number({ label: "Supplément broderie (€)", defaultValue: 0, validation: { isRequired: true, min: 0 } }),
+        embroideryMaxLength: fields.integer({ label: "Broderie : nombre de caractères maximum", defaultValue: 20, validation: { isRequired: true, min: 1, max: 60 } }),
       },
     }),
 
@@ -496,46 +534,54 @@ export default config({
             }),
             alt: fields.text({ label: "Description de la photo" }),
           },
-          { label: "Échantillon", description: "Photo carrée du tissu à plat, bien éclairée, sans pli. Sert aussi de modèle pour les aperçus IA." },
+          { label: "Échantillon", description: "Photo carrée du tissu à plat, sans pli, bien éclairée : montrée pour choisir le tissu." },
+        ),
+        look: fields.object(
+          {
+            background: colorField("Couleur du fond", "#f3ece0"),
+            ground: fields.select({
+              label: "Fond à motif",
+              description: "Dessiné sur la couleur du fond, sous le motif principal (ex. vichy sous des cerises).",
+              options: FABRIC_GROUNDS.map((m) => ({ ...m })),
+              defaultValue: "plain",
+            }),
+            groundColor: fields.text({
+              label: "Couleur du fond à motif",
+              description: "Si un fond à motif est choisi. Ex. #f2a2b4",
+              validation: { pattern: { regex: /^(#[0-9a-fA-F]{6})?$/, message: "Un code du type #f2a2b4, ou vide" } },
+            }),
+            motif: fields.select({ label: "Motif principal", options: FABRIC_MOTIFS.map((m) => ({ ...m })), defaultValue: "plain" }),
+            color: colorField("Couleur du motif", "#8a2c4a"),
+            accent: fields.text({
+              label: "2e couleur du motif (optionnel)",
+              description: "Cœur des fleurs, feuilles, queues des fruits, 2e rayure… Ex. #5a7a4a",
+              validation: { pattern: { regex: /^(#[0-9a-fA-F]{6})?$/, message: "Un code du type #5a7a4a, ou vide" } },
+            }),
+          },
+          {
+            label: "Rendu dans l'aperçu dessiné",
+            description:
+              "L'aperçu de la page Personnalisation dessine le tissu de façon schématique, en couches : couleur du fond, fond à motif éventuel, puis motif principal. Choisir les plus proches et leurs couleurs.",
+          },
         ),
       },
     }),
 
-    customPreviews: collection({
-      label: "Aperçus (format + tissu)",
-      path: "content/personnalisation/apercus/*",
+    embroideryThreads: collection({
+      label: "Fils à broder",
+      path: "content/personnalisation/fils/*",
       slugField: "title",
       format: { data: "yaml" },
-      columns: ["title", "source", "published"],
+      columns: ["title", "order"],
       schema: {
-        title: fields.slug({ name: { label: "Nom", description: "Ex. Couverture de bible — Vichy cerises" } }),
-        published: fields.checkbox({
-          label: "Validé, visible sur le site",
-          description: "Les aperçus générés par IA arrivent décochés : les regarder avant de les publier.",
-          defaultValue: true,
+        title: fields.slug({ name: { label: "Nom de la couleur", description: "Ex. Bordeaux, Rose thé", validation: { isRequired: true } } }),
+        available: fields.checkbox({ label: "En stock (proposé sur le site)", defaultValue: true }),
+        order: fields.integer({ label: "Ordre d'affichage", defaultValue: 10 }),
+        color: fields.text({
+          label: "Couleur",
+          description: "Code hexadécimal de la couleur du fil, pour la pastille affichée sur le site. Ex. #7b2338",
+          validation: { isRequired: true, pattern: { regex: /^#[0-9a-fA-F]{6}$/, message: "Un code du type #7b2338" } },
         }),
-        format: fields.relationship({ label: "Format", collection: "customFormats", validation: { isRequired: true } }),
-        fabric: fields.relationship({ label: "Tissu", collection: "fabrics", validation: { isRequired: true } }),
-        source: fields.select({
-          label: "Origine",
-          options: [
-            { label: "Photo d'une pièce cousue", value: "photo" },
-            { label: "Image générée par IA", value: "ai" },
-          ],
-          defaultValue: "photo",
-        }),
-        image: fields.object(
-          {
-            src: fields.image({
-              label: "Image",
-              directory: "public/images/personnalisation/apercus",
-              publicPath: "/images/personnalisation/apercus/",
-              validation: { isRequired: true },
-            }),
-            alt: fields.text({ label: "Description de l'image" }),
-          },
-          { label: "Image" },
-        ),
       },
     }),
 

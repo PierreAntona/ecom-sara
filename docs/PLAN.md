@@ -32,8 +32,10 @@ fichiers, admin `/keystatic`, paiement Stripe Checkout, emails Resend), nouvelle
    de la consommation), vérifier la mention de TVA (`src/config/site.ts` → `taxNotice`).
 
 8. **Personnalisation** : remplacer les exemples `demo-*` (admin → Personnalisation :
-   formats, tissus, aperçus) par les vrais, avec des échantillons de tissu photographiés
-   à plat ; puis générer les aperçus manquants (`pnpm apercus`, cf. CONTENU.md).
+   modèles avec leurs tailles, guides et prix, tissus avec leur rendu dessiné, fils à
+   broder) par les vrais, avec des échantillons de tissu photographiés à plat.
+   Appellations des modèles à revoir. CGV : prévoir l'exclusion du droit de rétractation pour les pièces
+   personnalisées (art. L221-28 3° du Code de la consommation), à faire valider.
 
 Pour vérifier qu'il ne reste rien à compléter :
 

@@ -20,13 +20,12 @@ export type EmailContext = {
 };
 
 // Palette de la boutique (src/config/site.ts → emailColors, reprise de theme.css)
-// (exportés pour les autres emails : demande de personnalisation…)
-export const C = siteConfig.emailColors;
-export const SERIF = "Georgia, 'Times New Roman', serif";
-export const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
+const C = siteConfig.emailColors;
+const SERIF = "Georgia, 'Times New Roman', serif";
+const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 
-export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-export const price = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const price = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
 const country = (code: string) => {
   try {
     return new Intl.DisplayNames(["fr"], { type: "region" }).of(code) ?? code;
@@ -56,12 +55,30 @@ function itemsRows(o: OrderSummary) {
         <td valign="top" style="padding:12px 12px;font-family:${SANS};font-size:15px;line-height:1.4;color:${C.foreground};">
           <div style="font-family:${SERIF};font-size:17px;">${esc(i.title)}</div>
           <div style="color:${C.muted};font-size:13px;">${[i.variantLabel, `Quantité : ${i.quantity}`].filter(Boolean).map(esc).join(" · ")}</div>
+          ${i.details?.length ? `<div style="color:${C.muted};font-size:13px;padding-top:4px;">${i.details.map(esc).join("<br>")}</div>` : ""}
         </td>
         <td valign="top" align="right" style="padding:12px 0;font-family:${SANS};font-size:15px;color:${C.foreground};white-space:nowrap;">${price(i.unitPrice * i.quantity)}</td>
       </tr>`,
     )
     .join("");
 }
+
+/** Lignes de texte brut d'un article (récapitulatif de personnalisation en retrait). */
+const itemText = (i: OrderSummary["items"][number]) => [
+  `- ${i.quantity} × ${i.title}${i.variantLabel ? ` (${i.variantLabel})` : ""} : ${price(i.unitPrice * i.quantity)}`,
+  ...(i.details ?? []).map((d) => `    ${d}`),
+];
+
+/** Mot laissé par le client, dans un encadré. */
+const commentBlock = (o: OrderSummary, title: string) =>
+  o.comment
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;background:${C.background};border-radius:12px;">
+        <tr><td style="padding:16px;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.foreground};">
+          <div style="font-family:${SERIF};font-size:18px;padding-bottom:6px;">${title}</div>
+          ${esc(o.comment).replace(/\n/g, "<br>")}
+        </td></tr>
+      </table>`
+    : "";
 
 function totalsRows(o: OrderSummary) {
   const row = (label: string, value: string, strong = false) => `
@@ -120,6 +137,7 @@ export function customerConfirmationEmail(o: OrderSummary, ctx: EmailContext) {
             </td></tr>
             <tr><td style="padding-top:12px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${totalsRows(o)}</table>
+              ${commentBlock(o, "Ton petit mot")}
             </td></tr>
 
             <tr><td style="padding-top:28px;">
@@ -158,10 +176,11 @@ export function customerConfirmationEmail(o: OrderSummary, ctx: EmailContext) {
     ...ctx.texts.intro,
     "",
     `TA COMMANDE · ${o.number}`,
-    ...o.items.map((i) => `- ${i.quantity} × ${i.title}${i.variantLabel ? ` (${i.variantLabel})` : ""} : ${price(i.unitPrice * i.quantity)}`),
+    ...o.items.flatMap(itemText),
     `Livraison${o.shippingMethod ? ` (${o.shippingMethod})` : ""} : ${o.totals.shipping ? price(o.totals.shipping) : "offerte"}`,
     ...(o.totals.discount ? [`Réduction : −${price(o.totals.discount)}`] : []),
     `Total : ${price(o.totals.total)}`,
+    ...(o.comment ? ["", "Ton petit mot :", o.comment] : []),
     "",
     "ET MAINTENANT ?",
     ctx.texts.nextSteps,
@@ -192,6 +211,7 @@ export function shopNotificationEmail(o: OrderSummary) {
       <div style="color:${C.muted};font-size:14px;padding-bottom:16px;">${esc(o.number)} · ${new Date(o.createdAt).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" })}</div>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${C.border};">${itemsRows(o)}</table>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding-top:8px;">${totalsRows(o)}</table>
+      ${commentBlock(o, "Son message")}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;background:${C.background};border-radius:12px;">
         <tr><td style="padding:16px;font-size:14px;line-height:1.6;">
           <strong>À expédier via : ${esc(o.shippingMethod || "—")}</strong><br><br>
@@ -206,8 +226,9 @@ export function shopNotificationEmail(o: OrderSummary) {
   const text = [
     subject,
     "",
-    ...o.items.map((i) => `- ${i.quantity} × ${i.title}${i.variantLabel ? ` (${i.variantLabel})` : ""} : ${price(i.unitPrice * i.quantity)}`),
+    ...o.items.flatMap(itemText),
     `Total : ${price(o.totals.total)}`,
+    ...(o.comment ? ["", "Son message :", o.comment] : []),
     "",
     `À expédier via : ${o.shippingMethod || "—"}`,
     ...addressLines(o),

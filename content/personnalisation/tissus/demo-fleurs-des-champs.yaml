@@ -5,3 +5,10 @@ description: Coton bleu ciel, fleurs des champs
 image:
   src: /images/personnalisation/tissus/demo-fleurs-des-champs/echantillon.jpg
   alt: Tissu bleu ciel à fleurs des champs
+look:
+  motif: smallFlowers
+  background: "#a9cbe8"
+  ground: plain
+  groundColor: ""
+  color: "#c8423a"
+  accent: "#f6efe2"

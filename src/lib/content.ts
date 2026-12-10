@@ -2,12 +2,13 @@ import "server-only";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../keystatic.config";
 import { siteConfig } from "@/config/site";
+import { isFabricGround, isFabricMotif } from "./customization";
 import { selectPast, selectUpcoming, todayIso, type UpcomingSource } from "./events";
 import type {
   Category,
   Collection,
-  CustomFormat,
-  CustomPreview,
+  CustomModel,
+  EmbroideryThread,
   Fabric,
   ImageRef,
   Link,
@@ -52,12 +53,12 @@ export type Content = {
   home: Page;
   /** Rendez-vous et annonces publiés (à venir et passés). */
   events: ShopEvent[];
-  /** Personnalisation : formats proposés, tissus en stock, aperçus validés. */
-  customization: { formats: CustomFormat[]; fabrics: Fabric[]; previews: CustomPreview[] };
+  /** Personnalisation : modèles proposés, tissus et fils en stock. */
+  customization: { models: CustomModel[]; fabrics: Fabric[]; threads: EmbroideryThread[] };
 };
 
 async function load(): Promise<Content> {
-  const [settingsRaw, homeRaw, productEntries, categoryEntries, collectionEntries, pageEntries, eventEntries, formatEntries, fabricEntries, previewEntries] = await Promise.all([
+  const [settingsRaw, homeRaw, productEntries, categoryEntries, collectionEntries, pageEntries, eventEntries, modelEntries, fabricEntries, threadEntries] = await Promise.all([
     reader.singletons.settings.readOrThrow(),
     reader.singletons.homepage.readOrThrow(),
     reader.collections.products.all({ resolveLinkedFiles: true }),
@@ -65,9 +66,9 @@ async function load(): Promise<Content> {
     reader.collections.collections.all(),
     reader.collections.pages.all(),
     reader.collections.events.all(),
-    reader.collections.customFormats.all(),
+    reader.collections.customModels.all(),
     reader.collections.fabrics.all(),
-    reader.collections.customPreviews.all(),
+    reader.collections.embroideryThreads.all(),
   ]);
 
   const categoriesBase = categoryEntries
@@ -142,33 +143,52 @@ async function load(): Promise<Content> {
     });
   const byOrder = <T extends { entry: { order: number | null; title: string } }>(a: T, b: T) =>
     (a.entry.order ?? 10) - (b.entry.order ?? 10) || a.entry.title.localeCompare(b.entry.title);
-  const formats: CustomFormat[] = formatEntries
+  const models: CustomModel[] = modelEntries
     .filter(({ entry }) => entry.published)
     .sort(byOrder)
     .map(({ slug, entry }) => ({
       slug,
       title: entry.title,
       description: opt(entry.description),
-      dimensions: opt(entry.dimensions),
-      priceFrom: entry.priceFrom ?? undefined,
+      shape: entry.shape === "pouch" ? "pouch" : "cover",
       image: toImage(entry.image),
+      sizes: entry.sizes.map((size) => ({
+        id: variantId(size.label),
+        label: size.label.trim(),
+        guide: opt(size.guide),
+        maxHeight: size.maxHeight ?? undefined,
+        maxWidth: size.maxWidth ?? undefined,
+        maxThickness: size.maxThickness ?? undefined,
+        price: size.price ?? 0,
+      })),
+      ruffleExtra: entry.ruffleExtra ?? 0,
+      embroideryExtra: entry.embroideryExtra ?? 0,
+      embroideryMaxLength: entry.embroideryMaxLength ?? 20,
     }));
   const fabrics: Fabric[] = fabricEntries
     .filter(({ entry }) => entry.available)
     .sort(byOrder)
-    .map(({ slug, entry }) => ({ slug, title: entry.title, description: opt(entry.description), image: toImage(entry.image) }));
-  const customization = {
-    formats,
-    fabrics,
-    previews: previewEntries
-      .filter(({ entry }) => entry.published && entry.format && entry.fabric && entry.image.src)
-      .map(({ entry }): CustomPreview => ({
-        format: entry.format ?? "",
-        fabric: entry.fabric ?? "",
-        image: toImage(entry.image),
-        source: entry.source === "ai" ? "ai" : "photo",
-      })),
-  };
+    .map(({ slug, entry }) => ({
+      slug,
+      title: entry.title,
+      description: opt(entry.description),
+      image: toImage(entry.image),
+      look: {
+        motif: isFabricMotif(entry.look.motif) ? entry.look.motif : "plain",
+        background: entry.look.background.trim(),
+        ground:
+          isFabricGround(entry.look.ground) && entry.look.ground !== "plain"
+            ? { motif: entry.look.ground, color: entry.look.groundColor.trim() }
+            : undefined,
+        color: entry.look.color.trim(),
+        accent: opt(entry.look.accent),
+      },
+    }));
+  const threads: EmbroideryThread[] = threadEntries
+    .filter(({ entry }) => entry.available)
+    .sort(byOrder)
+    .map(({ slug, entry }) => ({ slug, title: entry.title, color: entry.color.trim() }));
+  const customization = { models, fabrics, threads };
 
   // « À venir » / « passé » décidé au build (le navigateur masque ensuite ce qui est dépassé)
   const today = todayIso(siteConfig.timeZone);
@@ -250,7 +270,13 @@ async function load(): Promise<Content> {
         }
         case "values": {
           const b = block.value as Extract<RawSections[number], { discriminant: "values" }>["value"];
-          return { type: "values", title: b.title, intro: opt(b.intro), items: b.items.map((i) => ({ label: i.label, text: opt(i.text) })) };
+          return {
+            type: "values",
+            title: b.title,
+            intro: opt(b.intro),
+            items: b.items.map((i) => ({ label: i.label, text: opt(i.text) })),
+            cta: toLink(b.cta),
+          };
         }
         case "manifesto": {
           const b = block.value as Extract<RawSections[number], { discriminant: "manifesto" }>["value"];
@@ -290,9 +316,17 @@ async function load(): Promise<Content> {
         }
         case "customizer": {
           const b = block.value as Extract<RawSections[number], { discriminant: "customizer" }>["value"];
-          // Seulement les aperçus dont le format et le tissu sont encore proposés
-          const previews = customization.previews.filter((p) => formats.some((f) => f.slug === p.format) && fabrics.some((t) => t.slug === p.fabric));
-          return { type: "customizer", eyebrow: opt(b.eyebrow), title: b.title, intro: opt(b.intro), note: b.note.trim(), requestIntro: opt(b.requestIntro), formats, fabrics, previews };
+          return {
+            type: "customizer",
+            eyebrow: opt(b.eyebrow),
+            title: b.title,
+            intro: opt(b.intro),
+            note: b.note.trim(),
+            orderNote: opt(b.orderNote),
+            models,
+            fabrics,
+            threads,
+          };
         }
       }
     });
