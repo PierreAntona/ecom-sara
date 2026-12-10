@@ -1,37 +1,99 @@
 title: L'atelier
 description: >-
-  Sa.Ra Atelier : un atelier de couture où naissent sacs, pochettes, trousses, chouchous et
-  protège-livres, cousus main en petites séries.
+  Sa.Ra Atelier : un atelier de couture où naissent sacs, pochettes, trousses,
+  chouchous et protège-livres, cousus main en petites séries.
 sections:
   - discriminant: hero
     value:
       variant: framed
       title: Derrière chaque pièce, du *fil*, du tissu et beaucoup d'attention
-      text: "À compléter : une phrase d'accroche sur l'atelier."
+      text: >-
+        « Un atelier où la douceur rencontre l’authenticité, et où chaque
+        création célèbre la beauté d’être soi. »
+      cta: {}
       image:
-        src: /images/pages/a-propos/a-propos-sacs-bananes.jpg
+        src: /images/pages/a-propos/sections/0/value/image/src.jpg
         alt: >-
-          Sacs bananes à volants, rayés, à pois, vichy et fleuris, suspendus à un séchoir sous un
-          arbre
+          Sacs bananes à volants, rayés, à pois, vichy et fleuris, suspendus à
+          un séchoir sous un arbre
   - discriminant: textImage
     value:
-      title: La naissance de *Sa.Ra Atelier*
-      body: >-
-        À compléter : l'histoire de l'atelier, la personne derrière Sa.Ra, comment est née l'envie
-        de coudre, d'où vient le nom, la façon de choisir les tissus et de fabriquer chaque pièce.
+      title: 'Il était une fois, une machine à coudre ... '
+      body: >
+        Moi, c’est Safidy, la créatrice derrière Sa.Ra Atelier.
+
+
+        De nature curieuse et amoureuse des loisirs créatifs, j’ai toujours aimé
+        découvrir de nouvelles façons de m’exprimer. Tout a commencé avec une
+        machine à coudre offerte par mes proches pour mon anniversaire.
+
+
+        De mes premiers essais dans un petit coin du salon à l’aménagement de
+        mon propre atelier, la couture est devenue bien plus qu’un loisir : un
+        véritable espace d’expression, de liberté et d’épanouissement.
+
+
+        « Comme de bons dispensateurs des diverses grâces de Dieu, que chacun de
+        vous mette au service des autres le don qu’il a reçu. » - *1 Pierre
+        4:10*
+
+
+        Ce verset est au cœur de la naissance de Sa.Ra Atelier. À travers cet
+        atelier, je souhaite cultiver les dons que Dieu m’a confiés, partager ma
+        passion et mettre ma créativité au service des autres.
+      highlights: []
       image:
-        src: /images/pages/a-propos/accueil-sac-escalier.jpg
+        src: /images/pages/a-propos/sections/1/value/image/src.jpg
         alt: >-
-          Sac matelassé à petites fleurs porté à la main, garni de tulipes blanches, dans un
-          escalier en bois
+          Sac matelassé à petites fleurs porté à la main, garni de tulipes
+          blanches, dans un escalier en bois
       imagePosition: right
+      cta: {}
   - discriminant: productGrid
     value:
-      title: Un aperçu de l'*atelier*
-      body: >-
-        À compléter : les tissus préférés de l'atelier, les couleurs, ce qui rend une pièce Sa.Ra
-        reconnaissable.
+      title: Un atelier qui est aussi Vôtre
+      body: >
+        En tant que créations de Dieu, nous sommes toutes uniques et belles à
+        notre manière. Chacune possède sa propre sensibilité, ses goûts et sa
+        façon d’exprimer la beauté.
+
+
+        À travers la couture, je souhaite prôner l’authenticité et célébrer
+        cette singularité, en faisant de Sa.Ra Atelier un espace d’expression
+        pour chacune.
+
+
+        Grande amoureuse de l’univers cottage, je puise mon inspiration dans le
+        charme de la campagne, la délicatesse du vintage et la beauté des choses
+        simples.
+
+
+        Les motifs fleuris, les carreaux vichy, les teintes douces, les
+        froufrous et les associations de tissus font partie intégrante de
+        l’univers Sa.Ra. Chaque tissu est choisi avec soin, tant pour sa beauté
+        que pour sa qualité et sa durabilité.
+
+
+        Ce qui rend une pièce Sa.Ra reconnaissable, c’est cette recherche
+        d’harmonie entre douceur, authenticité et praticité, jusque dans les
+        moindres détails.
+
+
+        Si mes créations sont le reflet de ma sensibilité, j’aimerais qu’elles
+        puissent aussi devenir le reflet de la vôtre. C’est pourquoi la
+        personnalisation occupe une place particulière au sein de l’atelier :
+        vous laisser la liberté de choisir, d’associer et d’imaginer des pièces
+        qui vous ressemblent.
+
+
+        Parce que la beauté réside aussi dans la liberté d’être pleinement
+        soi-même.
+
+
+        Sa.Ra Atelier est mon espace d’expression, mais j’aimerais qu’il
+        devienne aussi le vôtre.
       source: featured
+      products: []
       limit: 4
       layout: mosaic
       cta:
@@ -42,15 +104,17 @@ sections:
       eyebrow: Sur les marchés
       title: Les derniers *rendez-vous*
       intro: >-
-        L'atelier sort parfois de chez lui : quelques souvenirs des derniers marchés de
-        créateurs.
+        L'atelier sort parfois de chez lui : quelques souvenirs des derniers
+        marchés de créateurs.
       limit: 3
+      cta: {}
   - discriminant: cta
     value:
       title: Une envie, une *question* ?
       text: >-
-        Pour une couleur, une taille ou une commande particulière, écris-moi : je te réponds avec
-        plaisir.
+        Pour une couleur, une taille ou une commande particulière, écris-moi :
+        je te réponds avec plaisir.
       cta:
         label: M'écrire
         href: mailto:contact@exemple.fr
+      secondaryCta: {}
