@@ -4,21 +4,21 @@ sections:
   - discriminant: text
     value:
       title: Mentions légales
-      body: >-
+      body: >
         ## Éditeur du site
 
 
-        - À compléter : forme juridique et nom (ex. EI Prénom NOM), nom commercial « Sa.Ra Atelier »
+        * À compléter : RATSIMBARISON Safidy, nom commercial « Sa.Ra Atelier »
 
-        - SIREN : à compléter
+        * SIREN : 100 854 488
 
-        - Adresse : à compléter
+        * Adresse : 3 Rue Blaise Rigaud 78520 Limay
 
-        - Email : [contact@exemple.fr](mailto:contact@exemple.fr)
+        * Email : sara.atelier00\@gmail.com
 
-        - Directeur ou directrice de la publication : à compléter
+        * Directeur ou directrice de la publication : RATSIMBARISON Safidy
 
-        - TVA non applicable, art. 293 B du CGI (à vérifier selon le statut)
+        * TVA non applicable, art. 293 B du CGI&#x20;
 
 
         ## Hébergement
@@ -31,31 +31,34 @@ sections:
         ## Paiement
 
 
-        Les paiements sont traités par Stripe Payments Europe Ltd. Aucune donnée bancaire n'est
-        stockée par Sa.Ra Atelier.
+        Les paiements sont traités par Stripe Payments Europe Ltd. Aucune donnée
+        bancaire n'est stockée par Sa.Ra Atelier.
 
 
         ## Données personnelles
 
 
-        Les données collectées lors d'une commande (nom, adresse, email) servent uniquement à son
-        traitement et à sa livraison. Voir l'article 10 des [conditions générales de
-        vente](/conditions-generales-de-vente) pour l'exercice de tes droits.
+        Les données collectées lors d'une commande (nom, adresse, email) servent
+        uniquement à son traitement et à sa livraison. Voir l'article 10 des
+        [conditions générales de vente](/conditions-generales-de-vente) pour
+        l'exercice de tes droits.
 
 
-        Ce site n'utilise aucun cookie ni traceur publicitaire. Le panier est enregistré
-        uniquement dans ton navigateur.
+        Ce site n'utilise aucun cookie ni traceur publicitaire. Le panier est
+        enregistré uniquement dans ton navigateur.
 
 
-        La fréquentation et la vitesse du site sont mesurées de façon anonyme et agrégée par
-        Vercel (Web Analytics et Speed Insights), sans cookie ni identifiant permanent : aucune
-        donnée ne permet de t'identifier ni de te suivre sur d'autres sites.
+        La fréquentation et la vitesse du site sont mesurées de façon anonyme et
+        agrégée par Vercel (Web Analytics et Speed Insights), sans cookie ni
+        identifiant permanent : aucune donnée ne permet de t'identifier ni de te
+        suivre sur d'autres sites.
 
 
         ## Propriété intellectuelle
 
 
-        L'ensemble des créations, textes, photos et visuels de ce site sont la propriété de Sa.Ra
-        Atelier et ne peuvent être reproduits sans autorisation écrite.
+        L'ensemble des créations, textes, photos et visuels de ce site sont la
+        propriété de Sa.Ra Atelier et ne peuvent être reproduits sans
+        autorisation écrite.
       layout: default
       toc: false
