@@ -9,7 +9,7 @@ sections:
       title: Derrière chaque pièce, du *fil*, du tissu et beaucoup d'attention
       text: "À compléter : une phrase d'accroche sur l'atelier."
       image:
-        src: /images/pages/a-propos-sacs-bananes.jpg
+        src: /images/pages/a-propos/a-propos-sacs-bananes.jpg
         alt: >-
           Sacs bananes à volants, rayés, à pois, vichy et fleuris, suspendus à un séchoir sous un
           arbre
@@ -20,7 +20,7 @@ sections:
         À compléter : l'histoire de l'atelier, la personne derrière Sa.Ra, comment est née l'envie
         de coudre, d'où vient le nom, la façon de choisir les tissus et de fabriquer chaque pièce.
       image:
-        src: /images/pages/accueil-sac-escalier.jpg
+        src: /images/pages/a-propos/accueil-sac-escalier.jpg
         alt: >-
           Sac matelassé à petites fleurs porté à la main, garni de tulipes blanches, dans un
           escalier en bois

@@ -1,0 +1,98 @@
+diff --git a/dist/index-af84bca7.js b/dist/index-af84bca7.js
+index 4961e40ba609481eccb6bdeb508ea9c3dcfdddd0..049cbde423993739fa52b7282bb26071de9ab074 100644
+--- a/dist/index-af84bca7.js
++++ b/dist/index-af84bca7.js
+@@ -3831,12 +3831,13 @@ function toFormattedFormDataError(error) {
+   return new Error(`Field validation failed:\n` + formatted);
+ }
+ 
+-function clientSideValidateProp(schema, value, slugField) {
++function clientSideValidateProp(schema, value, slugField, onErrors) {
+   try {
+     validateValueWithSchema(schema, value, slugField);
+     return true;
+   } catch (error) {
+     console.warn(toFormattedFormDataError(error));
++    if (onErrors) onErrors(flattenErrors(error));
+     return false;
+   }
+ }
+diff --git a/dist/keystatic-core-ui.js b/dist/keystatic-core-ui.js
+index d16d2e027f1040ef5f2142c17f05eb5916991d33..e920dcdc014b79bcb4c00dfa251cb34d2cd29243 100644
+--- a/dist/keystatic-core-ui.js
++++ b/dist/keystatic-core-ui.js
+@@ -2178,6 +2178,47 @@ const FetchRef = gql`
+   }
+ `;
+ 
++// Patch Sa.Ra : message visible quand la sauvegarde est bloquée par un champ invalide.
++function describeValidationPath(schema, value, path) {
++  const parts = [];
++  for (const portion of path) {
++    if (!schema) break;
++    if (schema.kind === 'array') {
++      parts.push(`n° ${Number(portion) + 1}`);
++      schema = schema.element;
++      value = value === null || value === void 0 ? void 0 : value[portion];
++    } else if (schema.kind === 'object') {
++      schema = schema.fields[portion];
++      value = value === null || value === void 0 ? void 0 : value[portion];
++      if (schema && schema.label) parts.push(schema.label);
++    } else if (schema.kind === 'conditional') {
++      const discriminant = value === null || value === void 0 ? void 0 : value.discriminant;
++      if (portion === 'value') {
++        const options = schema.discriminant.options || [];
++        const option = options.find(o => o.value === discriminant);
++        if (option) parts.push(option.label);
++        schema = schema.values[String(discriminant)];
++        value = value === null || value === void 0 ? void 0 : value.value;
++      } else {
++        schema = schema.discriminant;
++        value = discriminant;
++      }
++    } else break;
++  }
++  return parts.filter((part, i) => part !== parts[i - 1]).join(' › ');
++}
++function notifyValidationErrors(schema, value) {
++  return errors => {
++    const lines = errors.map(error => {
++      const where = error.path ? describeValidationPath(schema, value, error.path) : '';
++      const message = error.cause && error.cause.message ? error.cause.message : String(error);
++      const what = /is required$/.test(message) ? 'champ obligatoire vide' : message;
++      return where ? `${where} : ${what}` : what;
++    });
++    toastQueue.critical(`Enregistrement impossible. À corriger : ${lines.join(' ; ')}`);
++  };
++}
++
+ function useHasChanged(args) {
+   const $ = c(9);
+   let t0;
+@@ -2947,7 +2988,7 @@ function ItemPageInner(props) {
+       if (isSavingDisabled) {
+         return false;
+       }
+-      if (!clientSideValidateProp(schema, props.state, slugInfo)) {
++      if (!clientSideValidateProp(schema, props.state, slugInfo, notifyValidationErrors(schema, props.state))) {
+         setForceValidation(true);
+         return false;
+       }
+@@ -5151,7 +5192,7 @@ function CreateItemInner(props) {
+       if (createResult.kind === "loading") {
+         return;
+       }
+-      if (!clientSideValidateProp(schema, props.state, slugInfo)) {
++      if (!clientSideValidateProp(schema, props.state, slugInfo, notifyValidationErrors(schema, props.state))) {
+         setForceValidation(true);
+         return;
+       }
+@@ -6546,7 +6587,7 @@ function SingletonPageInner(props) {
+       if (props.updateResult.kind === "loading" || !props.hasChanged) {
+         return;
+       }
+-      if (!clientSideValidateProp(schema, props.state, undefined)) {
++      if (!clientSideValidateProp(schema, props.state, undefined, notifyValidationErrors(schema, props.state))) {
+         setForceValidation(true);
+         return;
+       }

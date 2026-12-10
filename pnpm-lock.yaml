@@ -4,10 +4,15 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@keystatic/core@0.6.10':
+    hash: pt2lw5lt7cqqvn7vslrfthwx3m
+    path: patches/@keystatic__core@0.6.10.patch
+
 dependencies:
   '@keystatic/core':
     specifier: 0.6.10
-    version: 0.6.10(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1)
+    version: 0.6.10(patch_hash=pt2lw5lt7cqqvn7vslrfthwx3m)(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1)
   '@keystatic/next':
     specifier: 5.0.5
     version: 5.0.5(@keystatic/core@0.6.10)(next@16.4.6)(react-dom@19.3.1)(react@19.3.1)
@@ -795,7 +800,7 @@ packages:
       react-stately: 3.48.0(react@19.3.1)
     dev: false
 
-  /@keystatic/core@0.6.10(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1):
+  /@keystatic/core@0.6.10(patch_hash=pt2lw5lt7cqqvn7vslrfthwx3m)(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1):
     resolution: {integrity: sha512-9gpW/Ke8+NgSZs6N56tlCuCbUT0orRpP2ZuERah45eBUpBiJI6qB7gezOqLiIKro2Zh7jZyTVCY9bY+CXSsJsw==}
     peerDependencies:
       '@keystar/ui': ~0.10.1
@@ -871,6 +876,7 @@ packages:
     transitivePeerDependencies:
       - supports-color
     dev: false
+    patched: true
 
   /@keystatic/next@5.0.5(@keystatic/core@0.6.10)(next@16.4.6)(react-dom@19.3.1)(react@19.3.1):
     resolution: {integrity: sha512-TgqBD0VHQACvvJ6iymN3kFO1nLntzfzSKzUmFwKxw36gJmW63WAd+GtUhIaevHd2BNJQyCjCc4ESsPxMacP34g==}
@@ -881,7 +887,7 @@ packages:
       react-dom: ^18.2.0 || ^19.0.0
     dependencies:
       '@babel/runtime': 7.29.15
-      '@keystatic/core': 0.6.10(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1)
+      '@keystatic/core': 0.6.10(patch_hash=pt2lw5lt7cqqvn7vslrfthwx3m)(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1)
       '@types/react': 19.3.3
       chokidar: 3.6.0
       next: 16.4.6(@babel/core@7.29.13)(@types/node@24.19.4)(react-dom@19.3.1)(react@19.3.1)

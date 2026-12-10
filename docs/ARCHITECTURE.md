@@ -109,6 +109,20 @@ système d'édition (autre CMS, base de données…) ne demanderait de réécrir
 - `/keystatic` et `/api/*` sont les seules routes dynamiques.
 - Images servies par `next/image` (AVIF/WebP à la bonne taille).
 
+## Admin Keystatic : deux particularités
+
+- **Images d'une fiche** : Keystatic cherche l'image d'une fiche de collection dans
+  `<dossier>/<adresse de la fiche>/` (ex. `/images/pages/a-propos/…`). Rangée ailleurs,
+  il la croit absente et refuse d'enregistrer : `content-validation.ts` le vérifie. Les
+  pages uniques (accueil) n'ont pas de sous-dossier. À l'enregistrement, Keystatic
+  renomme lui-même les images d'après leur place dans la fiche (`sections/0/value/image/src.jpg`).
+- **Correctif `patches/@keystatic__core@0.6.10.patch`** (`pnpm patch`, appliqué à
+  l'installation) : quand « Sauvegarder » est bloqué par un champ invalide, une alerte
+  liste les champs à corriger (« Sections de la page › n° 1 › Bandeau d'ouverture ›
+  Image : champ obligatoire vide ») ; sans lui, l'erreur n'apparaît que dans la
+  console. À reporter si on met à jour `@keystatic/core` (pnpm prévient s'il ne
+  s'applique plus).
+
 ## Accessibilité (objectif WCAG 2.2 AA)
 
 | Sujet | Mise en œuvre |
