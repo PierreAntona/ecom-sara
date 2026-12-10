@@ -1,30 +1,32 @@
 title: Sacs, pochettes et chouchous cousus main
 description: >-
-  Sa.Ra Atelier : sacs, pochettes, trousses, chouchous et protège-livres cousus main, en petites
-  séries. Des pièces pratiques et colorées pour le quotidien.
+  Sa.Ra Atelier : sacs, pochettes, trousses, chouchous et protège-livres cousus
+  main, en petites séries. Des pièces pratiques et colorées pour le quotidien.
 sections:
   - discriminant: hero
     value:
       variant: panel
       title: Des sacs et des petites choses *cousues main*
       text: >-
-        Sacs, pochettes, trousses, chouchous et protège-livres imaginés et fabriqués à l'atelier,
-        pour t'accompagner au quotidien.
+        Sacs, pochettes, trousses, chouchous et protège-livres imaginés et
+        fabriqués à l'atelier, pour t'accompagner au quotidien.
       cta:
         label: Découvrir la boutique
         href: /products
       image:
-        src: /images/pages/accueil-trousses-fleurs.jpg
+        src: /images/pages/sections/0/value/image/src.jpg
         alt: >-
-          Deux trousses matelassées à volants, l'une bleue fleurie, l'autre blanche à motifs
-          d'herbier, au milieu de fleurs roses
+          Deux trousses matelassées à volants, l'une bleue fleurie, l'autre
+          blanche à motifs d'herbier, au milieu de fleurs roses
   - discriminant: categories
     value:
       title: Que cherches-tu *aujourd'hui* ?
   - discriminant: productGrid
     value:
       title: Tout juste *sorties de l'atelier*
+      body: ''
       source: latest
+      products: []
       limit: 4
       layout: grid
       cta:
@@ -39,19 +41,27 @@ sections:
     value:
       title: L'esprit de l'*atelier*
       items:
-        - label: Cousu main
-          text: Chaque pièce est coupée et cousue à l'atelier.
-        - label: Petites séries
-          text: Des modèles fabriqués en quelques exemplaires seulement.
-        - label: Prêt à offrir
-          text: Des petites choses utiles, faciles à glisser dans un cadeau.
+        - label: 'Imaginer '
+          text: >-
+            Des tissus choisis avec soin pour durer, des associations de
+            couleurs et des modèles empreints de douceur et d’authenticité.
+        - label: Confectionner
+          text: >-
+            Un savoir-faire artisanal et une confection française, de la
+            première découpe jusqu’aux dernières finitions.
+        - label: Rendre unique
+          text: >-
+            Des créations en petites séries ou personnalisées selon vos envies,
+            pour vous ou pour ceux que vous aimez.
       cta:
         label: Découvrir l'atelier
         href: /a-propos
   - discriminant: productGrid
     value:
       title: Les *favoris* de l'atelier
+      body: ''
       source: featured
+      products: []
       limit: 8
       layout: carousel
       cta:
