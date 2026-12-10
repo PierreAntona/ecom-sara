@@ -225,6 +225,7 @@ export function CategoriesSection({ section, as }: { section: CategoriesData; as
 // ─── Appel à l'action final ──────────────────────────────────
 
 export function CtaSection({ section, as }: { section: CtaData; as: HeadingTag }) {
+  if (section.size === "compact") return <CompactCta section={section} as={as} />;
   return (
     <section className="container-site py-12 md:py-16">
       <div className="reveal bg-accent text-accent-foreground rounded-card relative mx-auto space-y-5 overflow-hidden px-6 py-14 text-center md:px-16 md:py-20">
@@ -250,6 +251,47 @@ export function CtaSection({ section, as }: { section: CtaData; as: HeadingTag }
             </SmartLink>
           )}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Petit encart discret (ex. lien vers un site ami). Avec image : image en arche,
+ * puis le texte et le bouton dessous ; sans image : texte à gauche, bouton à droite.
+ */
+function CompactCta({ section, as }: { section: CtaData; as: HeadingTag }) {
+  const { image } = section;
+  const actions = (section.cta || section.secondaryCta) && (
+    <div className={`flex shrink-0 flex-wrap items-center justify-center gap-x-6 gap-y-2 ${image ? "pt-2 md:justify-start" : "md:flex-col md:items-end"}`}>
+      {section.cta && (
+        <SmartLink href={section.cta.href} className={buttonClass()}>
+          {section.cta.label}
+        </SmartLink>
+      )}
+      {section.secondaryCta && (
+        <SmartLink href={section.secondaryCta.href} className="link-action inline-flex min-h-11 items-center">
+          {section.secondaryCta.label}
+        </SmartLink>
+      )}
+    </div>
+  );
+  return (
+    <section className="container-site py-10 md:py-12">
+      <div className="reveal bg-secondary rounded-card mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 py-8 text-center md:flex-row md:gap-10 md:px-10 md:text-left">
+        {image && (
+          <div className="arch relative aspect-[4/5] w-32 shrink-0 overflow-hidden md:w-40">
+            <Image src={image.src} alt={image.alt} fill sizes="160px" className="object-cover" />
+          </div>
+        )}
+        <div className="space-y-2 md:flex-1">
+          <SectionTitle as={as} className="text-2xl sm:text-3xl">
+            {section.title}
+          </SectionTitle>
+          {section.text && <p className="text-muted max-w-xl">{section.text}</p>}
+          {image && actions}
+        </div>
+        {!image && actions}
       </div>
     </section>
   );

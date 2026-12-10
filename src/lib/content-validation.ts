@@ -47,7 +47,8 @@ export function validateContent(c: Content): string[] {
 
   for (const page of [c.home, ...c.pages])
     for (const s of page.sections) {
-      const imgs = s.type === "hero" || s.type === "textImage" ? [s.image] : s.type === "offers" ? s.items.map((i) => i.image) : [];
+      const imgs =
+        s.type === "hero" || s.type === "textImage" ? [s.image] : s.type === "offers" ? s.items.map((i) => i.image) : s.type === "cta" && s.image ? [s.image] : [];
       for (const img of imgs) if (!img.src || !publicFile(img.src)) errors.push(`Page « ${page.slug || "accueil"} » : image introuvable ${img.src}`);
       if (page !== c.home) inEntryFolder(`Page « ${page.slug} »`, imgs.map((i) => i.src), "/images/pages/", page.slug);
     }

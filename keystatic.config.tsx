@@ -34,10 +34,10 @@ const link = (label: string) =>
     { label },
   );
 
-const pageImage = (label: string) =>
+const pageImage = (label: string, isRequired = true, description?: string) =>
   fields.object(
     {
-      src: fields.image({ label, directory: "public/images/pages", publicPath: "/images/pages/", validation: { isRequired: true } }),
+      src: fields.image({ label, description, directory: "public/images/pages", publicPath: "/images/pages/", validation: { isRequired } }),
       alt: fields.text({
         label: "Description de l'image",
         description: "Ce que montre la photo, pour les personnes malvoyantes. Laisser vide si purement décorative.",
@@ -297,6 +297,15 @@ const sections = fields.blocks(
         text: fields.text({ label: "Texte", multiline: true }),
         cta: link("Bouton principal"),
         secondaryCta: link("Lien secondaire"),
+        image: pageImage("Petite image", false, "Optionnelle, affichée seulement dans le format « Petit encart » (ex. une création du site ami)."),
+        size: fields.select({
+          label: "Format",
+          options: [
+            { label: "Grand bloc coloré", value: "large" },
+            { label: "Petit encart (ex. lien vers un site ami)", value: "compact" },
+          ],
+          defaultValue: "large",
+        }),
       }),
     },
   },

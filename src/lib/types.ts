@@ -203,7 +203,7 @@ export type ManifestoSection = {
   values: ValueItem[];
 };
 
-export type CtaSection = { type: "cta"; title: string; text?: string; cta?: Link; secondaryCta?: Link };
+export type CtaSection = { type: "cta"; title: string; text?: string; cta?: Link; secondaryCta?: Link; size: "large" | "compact"; image?: ImageRef };
 
 /** Prochains rendez-vous / annonces (déjà sélectionnés au build ; vide → section masquée). */
 export type UpcomingEventsSection = { type: "upcomingEvents"; eyebrow?: string; title?: string; events: ShopEvent[] };

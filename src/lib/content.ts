@@ -292,7 +292,15 @@ async function load(): Promise<Content> {
         }
         case "cta": {
           const b = block.value as Extract<RawSections[number], { discriminant: "cta" }>["value"];
-          return { type: "cta", title: b.title, text: opt(b.text), cta: toLink(b.cta), secondaryCta: toLink(b.secondaryCta) };
+          return {
+            type: "cta",
+            title: b.title,
+            text: opt(b.text),
+            cta: toLink(b.cta),
+            secondaryCta: toLink(b.secondaryCta),
+            size: b.size === "compact" ? "compact" : "large",
+            image: b.image.src ? toImage(b.image) : undefined,
+          };
         }
         case "upcomingEvents": {
           const b = block.value as Extract<RawSections[number], { discriminant: "upcomingEvents" }>["value"];
