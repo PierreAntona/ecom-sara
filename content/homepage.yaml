@@ -67,3 +67,19 @@ sections:
       cta:
         label: Toute la boutique
         href: /products
+  - discriminant: cta
+    value:
+      title: Chez ma sœur, *SaPoésie*
+      text: >-
+        Ma sœur dessine des illustrations chrétiennes pleines de douceur. Viens
+        découvrir son univers sur sapoesie.fr.
+      cta:
+        label: Découvrir SaPoésie
+        href: https://sapoesie.fr
+      secondaryCta: {}
+      image:
+        src: /images/pages/accueil-sapoesie-dessin.jpg
+        alt: >-
+          Main dessinant au crayon bleu une illustration de jeune femme tenant un
+          pot de lys
+      size: compact

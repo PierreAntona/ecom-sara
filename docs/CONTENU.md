@@ -141,7 +141,7 @@ Chaque page est une pile de **sections** (bouton *Add*, glisser-déposer pour r�
 | Offres | 2 ou 3 « vitraux » avec image, texte et lien |
 | Manifeste | une lettre signée avec cachet + les valeurs |
 | Grande phrase / Valeurs | variantes plus simples |
-| Appel à l'action | bloc foncé avec bouton |
+| Appel à l'action | bloc foncé avec bouton ; format « Petit encart » : bandeau rose thé discret, petite image en arche facultative (texte et bouton à côté), sinon texte à gauche et bouton à droite (ex. lien vers SaPoésie en bas de l'accueil) |
 | Prochains rendez-vous / annonces | évènements et/ou annonces à venir (cf. ci-dessus) |
 | Derniers rendez-vous | évènements passés et photos des stands (cf. ci-dessus) |
 
